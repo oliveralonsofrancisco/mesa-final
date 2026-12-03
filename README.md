@@ -1,0 +1,50 @@
+# Mesa Final
+
+Torneos de Texas Hold'em No-Limit contra bots, directamente en el navegador. Mientras juegas, un coach calcula el EV
+de cada jugada; al terminar, un informe evalúa tus decisiones y las suma a tus estadísticas.
+
+**Jugar:** https://oliveralonsofrancisco.github.io/mesa-final/
+
+## Qué incluye
+
+- **Torneos de una mesa** contra 1–8 bots, en cuatro niveles (Principiante, Normal, Difícil, Pro) o con una mesa
+  personalizada. Los bots tienen tres estilos: pasivo, agresivo y sólido. Hay además un modo lectura con los perfiles
+  ocultos, en el que tienes que adivinar cómo juega cada rival.
+- **Coach de EV.** En cada decisión muestra tu equity contra los rangos estimados de los rivales, las pot odds, las outs
+  y el EV de retirarte, pagar o subir, con la opción óptima marcada. Tiene tres modos: siempre visible, a petición o
+  examen (sin ayuda durante la partida).
+- **Informe final.** Nota de A+ a E, precisión, BB perdidas frente al juego óptimo, gráfico de fichas, fugas, tus
+  errores más caros con el porqué de cada uno y tu estilo (VPIP, PFR, AF). La nota mide tus decisiones, no la suerte.
+- **Estadísticas globales.** Torneos, victorias, ITM, ROI, nota media, tendencias e historial.
+- **Herramientas.** Calculadora de equity, outs y pot odds, mano contra mano, rangos por posición y sizing.
+
+Las estadísticas se guardan en el navegador de cada jugador (localStorage). Publicada como artifact de claude.ai, la
+misma página las guarda además en la cuenta del usuario.
+
+## Cómo está hecho
+
+JavaScript sin dependencias ni frameworks. `node build.js` lo junta todo en un único HTML:
+
+| Fichero | Qué hace |
+|---|---|
+| `src/engine.js` | Cartas, evaluador de manos, equity Monte Carlo con rangos, outs, botes laterales |
+| `src/game.js` | Reglas del torneo: ciegas y antes, orden de acción, subidas mínimas, all-in, eliminaciones |
+| `src/ai.js` | Bots (perfil = estilo, skill = calidad) y el análisis de EV del coach |
+| `src/coach.js` | Registro de decisiones, informe final, fugas y estadísticas agregadas |
+| `src/store.js` | Guardado (localStorage, o la base de datos del artifact en claude.ai) |
+| `src/ui-kit.js`, `src/views.js`, `src/app.js` | Interfaz: mesa, lobby, coach, informe, estadísticas, herramientas |
+| `SPEC.md` | Contrato entre módulos |
+
+```sh
+npm install        # solo hace falta para las pruebas de interfaz (playwright-core)
+npm run build      # genera index.html y dist/
+npm test           # 17 baterías: motor, reglas, bots, coach, simulación de 150 torneos e interfaz
+```
+
+Las pruebas de interfaz usan Chromium headless. Si no está en la ruta por defecto de Playwright, indícala con
+`CHROMIUM_PATH=/ruta/al/chrome-headless-shell npm test`.
+
+## Limitaciones conocidas
+
+- El EV se calcula en fichas, sin ICM, así que con pocas ciegas el coach es algo más conservador que el equilibrio.
+- El nivel Pro se distingue de Difícil en el puesto medio, pero poco en número de victorias.

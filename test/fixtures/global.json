@@ -1,0 +1,136 @@
+{
+ "tournaments": 4,
+ "wins": 1,
+ "itm": 2,
+ "itmRate": 0.5,
+ "avgPlace": 2.5,
+ "avgPlacePct": 0.569,
+ "roi": 0.425,
+ "avgScore": 73.3,
+ "bestScore": 86,
+ "totalDecisions": 301,
+ "accuracy": 0.794,
+ "evLossPer100": 22.9,
+ "handsPlayed": 187,
+ "byDifficulty": {
+  "normal": {
+   "n": 1,
+   "wins": 0,
+   "avgScore": 73,
+   "avgPlace": 3
+  },
+  "dificil": {
+   "n": 1,
+   "wins": 1,
+   "avgScore": 86,
+   "avgPlace": 1
+  },
+  "pro": {
+   "n": 1,
+   "wins": 0,
+   "avgScore": 51,
+   "avgPlace": 4
+  },
+  "principiante": {
+   "n": 1,
+   "wins": 0,
+   "avgScore": 83,
+   "avgPlace": 2
+  }
+ },
+ "trend": [
+  {
+   "i": 1,
+   "date": "2026-11-24T18:33:05.000Z",
+   "score": 73,
+   "evLossPer100": 30,
+   "place": 3,
+   "numPlayers": 6
+  },
+  {
+   "i": 2,
+   "date": "2026-11-27T21:22:00.000Z",
+   "score": 86,
+   "evLossPer100": 12,
+   "place": 1,
+   "numPlayers": 9
+  },
+  {
+   "i": 3,
+   "date": "2026-11-29T12:15:40.000Z",
+   "score": 51,
+   "evLossPer100": 75,
+   "place": 4,
+   "numPlayers": 4
+  },
+  {
+   "i": 4,
+   "date": "2026-12-01T22:00:10.000Z",
+   "score": 83,
+   "evLossPer100": 18,
+   "place": 2,
+   "numPlayers": 3
+  }
+ ],
+ "leaks": [
+  {
+   "key": "call_too_loose",
+   "label": "Pagas sin equity suficiente",
+   "tip": "Compara siempre tu equity con la que exige el bote: pagar con menos es regalar fichas, sobre todo en el river.",
+   "count": 14,
+   "evLossBB": 25.3
+  },
+  {
+   "key": "over_bluff",
+   "label": "Faroleas con EV negativo",
+   "tip": "Un farol solo rinde si se retiran con la frecuencia suficiente. Contra rivales que pagan mucho, renuncia a la mano.",
+   "count": 4,
+   "evLossBB": 9
+  },
+  {
+   "key": "missed_value",
+   "label": "Pierdes valor con manos fuertes",
+   "tip": "Con una mano fuerte apuesta o sube: pasar o pagar deja que los rivales vean cartas gratis y no te paguen lo que podrían.",
+   "count": 7,
+   "evLossBB": 8.9
+  },
+  {
+   "key": "bad_sizing",
+   "label": "Tamaños de apuesta mal elegidos",
+   "tip": "El tipo de jugada era correcto, pero el tamaño no: ajústalo al tablero y a lo que quieres que pague el rival.",
+   "count": 8,
+   "evLossBB": 7.4
+  },
+  {
+   "key": "fold_too_much",
+   "label": "Te retiras demasiado",
+   "tip": "Cuando el bote te ofrece buenas cuotas y tienes proyecto o pareja con equity, pagar o subir vale más que tirar la mano.",
+   "count": 6,
+   "evLossBB": 7.3
+  },
+  {
+   "key": "preflop_loose",
+   "label": "Juegas demasiadas manos antes del flop",
+   "tip": "Desde posición temprana el rango debe ser estrecho. Las manos débiles fuera de posición cuestan fichas en cada calle.",
+   "count": 9,
+   "evLossBB": 5.7
+  },
+  {
+   "key": "passive_draw",
+   "label": "Juegas los proyectos en pasivo",
+   "tip": "Con un proyecto fuerte, subir añade fold equity: pagar a secas desperdicia esa vía de ganar el bote.",
+   "count": 4,
+   "evLossBB": 5.2
+  }
+ ],
+ "style": {
+  "vpip": 0.271,
+  "pfr": 0.158,
+  "af": 2.2,
+  "wtsd": 0.273
+ },
+ "streaks": {
+  "currentWin": 0,
+  "bestWin": 1
+ }
+}

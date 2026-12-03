@@ -1,0 +1,803 @@
+{
+ "id": "mf-20261124-1910",
+ "version": 1,
+ "startedAt": "2026-11-24T18:10:00.000Z",
+ "endedAt": "2026-11-24T18:33:05.000Z",
+ "durationSec": 1385,
+ "difficulty": "normal",
+ "coachMode": "peticion",
+ "hiddenProfiles": true,
+ "numPlayers": 6,
+ "startStack": 1500,
+ "startBB": 20,
+ "blindSpeed": "turbo",
+ "place": 3,
+ "won": false,
+ "itm": true,
+ "prizeShare": 0.2,
+ "abandoned": false,
+ "handsPlayed": 41,
+ "decisions": 72,
+ "correct": 54,
+ "accuracy": 0.75,
+ "evLossTotal": 864,
+ "evLossBB": 21.6,
+ "evLossPer100": 30,
+ "score": 73,
+ "grade": "B",
+ "verdict": "Buen torneo: las bases son correctas, pero algunas decisiones caras te frenaron.",
+ "byStreet": {
+  "preflop": {
+   "n": 31,
+   "correct": 26,
+   "evLossBB": 3.4
+  },
+  "flop": {
+   "n": 20,
+   "correct": 14,
+   "evLossBB": 7.1
+  },
+  "turn": {
+   "n": 13,
+   "correct": 8,
+   "evLossBB": 5.2
+  },
+  "river": {
+   "n": 8,
+   "correct": 6,
+   "evLossBB": 5.9
+  }
+ },
+ "byAction": {
+  "fold": {
+   "n": 24,
+   "correct": 20,
+   "evLossBB": 2.7
+  },
+  "check": {
+   "n": 14,
+   "correct": 12,
+   "evLossBB": 3.1
+  },
+  "call": {
+   "n": 16,
+   "correct": 10,
+   "evLossBB": 8.9
+  },
+  "bet": {
+   "n": 8,
+   "correct": 6,
+   "evLossBB": 2.4
+  },
+  "raise": {
+   "n": 7,
+   "correct": 5,
+   "evLossBB": 3.9
+  },
+  "allin": {
+   "n": 3,
+   "correct": 1,
+   "evLossBB": 0.6
+  }
+ },
+ "leaks": [
+  {
+   "key": "call_too_loose",
+   "label": "Pagas sin equity suficiente",
+   "tip": "Compara siempre tu equity con la que exige el bote: pagar con menos es regalar fichas, sobre todo en el river.",
+   "count": 5,
+   "evLossBB": 9.3
+  },
+  {
+   "key": "missed_value",
+   "label": "Pierdes valor con manos fuertes",
+   "tip": "Con una mano fuerte apuesta o sube: pasar o pagar deja que los rivales vean cartas gratis y no te paguen lo que podrían.",
+   "count": 4,
+   "evLossBB": 4.8
+  },
+  {
+   "key": "over_bluff",
+   "label": "Faroleas con EV negativo",
+   "tip": "Un farol solo rinde si se retiran con la frecuencia suficiente. Contra rivales que pagan mucho, renuncia a la mano.",
+   "count": 2,
+   "evLossBB": 3.4
+  },
+  {
+   "key": "fold_too_much",
+   "label": "Te retiras demasiado",
+   "tip": "Cuando el bote te ofrece buenas cuotas y tienes proyecto o pareja con equity, pagar o subir vale más que tirar la mano.",
+   "count": 3,
+   "evLossBB": 2.6
+  },
+  {
+   "key": "preflop_loose",
+   "label": "Juegas demasiadas manos antes del flop",
+   "tip": "Desde posición temprana el rango debe ser estrecho. Las manos débiles fuera de posición cuestan fichas en cada calle.",
+   "count": 4,
+   "evLossBB": 1.5
+  }
+ ],
+ "topMistakes": [
+  {
+   "handNo": 31,
+   "level": 6,
+   "bb": 120,
+   "street": "river",
+   "position": "BTN",
+   "hole": [
+    44,
+    42
+   ],
+   "board": [
+    41,
+    27,
+    4,
+    22,
+    1
+   ],
+   "pot": 2600,
+   "toCall": 900,
+   "stackBB": 24.3,
+   "equity": 0.12,
+   "potOdds": 0.257,
+   "chosen": {
+    "type": "call",
+    "to": 0,
+    "label": "Pagar 900"
+   },
+   "chosenEV": -480,
+   "bestEV": 0,
+   "bestLabel": "Retirarse",
+   "bestType": "fold",
+   "evLoss": 480,
+   "evLossBB": 4,
+   "correct": false,
+   "leak": "call_too_loose",
+   "hintUsed": false,
+   "options": [
+    {
+     "label": "Retirarse",
+     "evBB": 0
+    },
+    {
+     "label": "Pagar 900",
+     "evBB": -4
+    },
+    {
+     "label": "All-in 2.916",
+     "evBB": -9.4
+    }
+   ]
+  },
+  {
+   "handNo": 36,
+   "level": 6,
+   "bb": 120,
+   "street": "river",
+   "position": "BTN",
+   "hole": [
+    23,
+    19
+   ],
+   "board": [
+    48,
+    45,
+    2,
+    28,
+    5
+   ],
+   "pot": 1500,
+   "toCall": 0,
+   "stackBB": 17,
+   "equity": 0.04,
+   "potOdds": 0,
+   "chosen": {
+    "type": "bet",
+    "to": 990,
+    "label": "Apostar 66 % bote"
+   },
+   "chosenEV": -468,
+   "bestEV": 0,
+   "bestLabel": "Pasar",
+   "bestType": "check",
+   "evLoss": 468,
+   "evLossBB": 3.9,
+   "correct": false,
+   "leak": "over_bluff",
+   "hintUsed": true,
+   "options": [
+    {
+     "label": "Pasar",
+     "evBB": 0
+    },
+    {
+     "label": "Apostar 33 % bote",
+     "evBB": -1
+    },
+    {
+     "label": "Apostar 66 % bote",
+     "evBB": -3.9
+    },
+    {
+     "label": "Apostar 100 % bote",
+     "evBB": -5.1
+    },
+    {
+     "label": "All-in 2.040",
+     "evBB": -6.5
+    }
+   ]
+  },
+  {
+   "handNo": 22,
+   "level": 4,
+   "bb": 60,
+   "street": "turn",
+   "position": "CO",
+   "hole": [
+    50,
+    49
+   ],
+   "board": [
+    44,
+    21,
+    3,
+    30
+   ],
+   "pot": 420,
+   "toCall": 0,
+   "stackBB": 38,
+   "equity": 0.86,
+   "potOdds": 0,
+   "chosen": {
+    "type": "check",
+    "to": 0,
+    "label": "Pasar"
+   },
+   "chosenEV": 324,
+   "bestEV": 498,
+   "bestLabel": "Apostar 66 % bote",
+   "bestType": "bet",
+   "evLoss": 174,
+   "evLossBB": 2.9,
+   "correct": false,
+   "leak": "missed_value",
+   "hintUsed": false,
+   "options": [
+    {
+     "label": "Pasar",
+     "evBB": 5.4
+    },
+    {
+     "label": "Apostar 33 % bote",
+     "evBB": 6.7
+    },
+    {
+     "label": "Apostar 66 % bote",
+     "evBB": 8.3
+    },
+    {
+     "label": "Apostar 100 % bote",
+     "evBB": 8
+    },
+    {
+     "label": "All-in 2.280",
+     "evBB": 5.1
+    }
+   ]
+  },
+  {
+   "handNo": 12,
+   "level": 3,
+   "bb": 40,
+   "street": "flop",
+   "position": "BB",
+   "hole": [
+    45,
+    37
+   ],
+   "board": [
+    35,
+    29,
+    8
+   ],
+   "pot": 340,
+   "toCall": 100,
+   "stackBB": 31,
+   "equity": 0.41,
+   "potOdds": 0.227,
+   "chosen": {
+    "type": "fold",
+    "to": 0,
+    "label": "Retirarse"
+   },
+   "chosenEV": 0,
+   "bestEV": 84,
+   "bestLabel": "Subir a 300",
+   "bestType": "raise",
+   "evLoss": 84,
+   "evLossBB": 2.1,
+   "correct": false,
+   "leak": "fold_too_much",
+   "hintUsed": false,
+   "options": [
+    {
+     "label": "Retirarse",
+     "evBB": 0
+    },
+    {
+     "label": "Pagar 100",
+     "evBB": 1.3
+    },
+    {
+     "label": "Subir a 300",
+     "evBB": 2.1
+    },
+    {
+     "label": "All-in 1.240",
+     "evBB": -3.2
+    }
+   ]
+  },
+  {
+   "handNo": 7,
+   "level": 2,
+   "bb": 30,
+   "street": "preflop",
+   "position": "UTG",
+   "hole": [
+    30,
+    4
+   ],
+   "board": [],
+   "pot": 45,
+   "toCall": 30,
+   "stackBB": 50,
+   "equity": 0.3,
+   "potOdds": 0.4,
+   "chosen": {
+    "type": "raise",
+    "to": 90,
+    "label": "Subir a 90"
+   },
+   "chosenEV": -39,
+   "bestEV": 0,
+   "bestLabel": "Retirarse",
+   "bestType": "fold",
+   "evLoss": 39,
+   "evLossBB": 1.3,
+   "correct": false,
+   "leak": "preflop_loose",
+   "hintUsed": false,
+   "options": [
+    {
+     "label": "Retirarse",
+     "evBB": 0
+    },
+    {
+     "label": "Pagar 30",
+     "evBB": -0.5
+    },
+    {
+     "label": "Subir a 90",
+     "evBB": -1.3
+    },
+    {
+     "label": "All-in 1.500",
+     "evBB": -5.8
+    }
+   ]
+  }
+ ],
+ "bestPlays": [
+  {
+   "handNo": 33,
+   "level": 6,
+   "bb": 120,
+   "street": "river",
+   "position": "SB",
+   "hole": [
+    48,
+    41
+   ],
+   "board": [
+    43,
+    38,
+    31,
+    1,
+    15
+   ],
+   "pot": 1900,
+   "toCall": 1100,
+   "stackBB": 21,
+   "equity": 0.18,
+   "potOdds": 0.367,
+   "chosen": {
+    "type": "fold",
+    "to": 0,
+    "label": "Retirarse"
+   },
+   "chosenEV": 0,
+   "bestEV": 0,
+   "bestLabel": "Retirarse",
+   "bestType": "fold",
+   "evLoss": 0,
+   "evLossBB": 0,
+   "correct": true,
+   "leak": null,
+   "hintUsed": false,
+   "options": [
+    {
+     "label": "Retirarse",
+     "evBB": 0
+    },
+    {
+     "label": "Pagar 1.100",
+     "evBB": -4.1
+    },
+    {
+     "label": "All-in 2.520",
+     "evBB": -9
+    }
+   ]
+  },
+  {
+   "handNo": 25,
+   "level": 5,
+   "bb": 80,
+   "street": "turn",
+   "position": "BB",
+   "hole": [
+    34,
+    30
+   ],
+   "board": [
+    26,
+    21,
+    2,
+    44
+   ],
+   "pot": 900,
+   "toCall": 300,
+   "stackBB": 33,
+   "equity": 0.47,
+   "potOdds": 0.25,
+   "chosen": {
+    "type": "call",
+    "to": 0,
+    "label": "Pagar 300"
+   },
+   "chosenEV": 208,
+   "bestEV": 208,
+   "bestLabel": "Pagar 300",
+   "bestType": "call",
+   "evLoss": 0,
+   "evLossBB": 0,
+   "correct": true,
+   "leak": null,
+   "hintUsed": false,
+   "options": [
+    {
+     "label": "Retirarse",
+     "evBB": 0
+    },
+    {
+     "label": "Pagar 300",
+     "evBB": 2.6
+    },
+    {
+     "label": "Subir a 840",
+     "evBB": 1.9
+    },
+    {
+     "label": "All-in 2.640",
+     "evBB": -1.2
+    }
+   ]
+  },
+  {
+   "handNo": 17,
+   "level": 3,
+   "bb": 40,
+   "street": "flop",
+   "position": "BTN",
+   "hole": [
+    36,
+    39
+   ],
+   "board": [
+    37,
+    18,
+    4
+   ],
+   "pot": 240,
+   "toCall": 0,
+   "stackBB": 36,
+   "equity": 0.97,
+   "potOdds": 0,
+   "chosen": {
+    "type": "bet",
+    "to": 160,
+    "label": "Apostar 66 % bote"
+   },
+   "chosenEV": 204,
+   "bestEV": 204,
+   "bestLabel": "Apostar 66 % bote",
+   "bestType": "bet",
+   "evLoss": 0,
+   "evLossBB": 0,
+   "correct": true,
+   "leak": null,
+   "hintUsed": false,
+   "options": [
+    {
+     "label": "Pasar",
+     "evBB": 2.4
+    },
+    {
+     "label": "Apostar 33 % bote",
+     "evBB": 3.5
+    },
+    {
+     "label": "Apostar 66 % bote",
+     "evBB": 5.1
+    },
+    {
+     "label": "Apostar 100 % bote",
+     "evBB": 4.4
+    },
+    {
+     "label": "All-in 1.440",
+     "evBB": 2
+    }
+   ]
+  }
+ ],
+ "style": {
+  "vpip": 0.31,
+  "pfr": 0.12,
+  "af": 1.4,
+  "wtsd": 0.27,
+  "wsd": 0.46,
+  "hands": 41
+ },
+ "chipHistory": [
+  {
+   "handNo": 0,
+   "stack": 1500
+  },
+  {
+   "handNo": 1,
+   "stack": 1540
+  },
+  {
+   "handNo": 2,
+   "stack": 1600
+  },
+  {
+   "handNo": 3,
+   "stack": 1710
+  },
+  {
+   "handNo": 4,
+   "stack": 1790
+  },
+  {
+   "handNo": 5,
+   "stack": 2000
+  },
+  {
+   "handNo": 6,
+   "stack": 1990
+  },
+  {
+   "handNo": 7,
+   "stack": 1790
+  },
+  {
+   "handNo": 8,
+   "stack": 1940
+  },
+  {
+   "handNo": 9,
+   "stack": 2090
+  },
+  {
+   "handNo": 10,
+   "stack": 2130
+  },
+  {
+   "handNo": 11,
+   "stack": 2200
+  },
+  {
+   "handNo": 12,
+   "stack": 2460
+  },
+  {
+   "handNo": 13,
+   "stack": 2420
+  },
+  {
+   "handNo": 14,
+   "stack": 2550
+  },
+  {
+   "handNo": 15,
+   "stack": 2660
+  },
+  {
+   "handNo": 16,
+   "stack": 2490
+  },
+  {
+   "handNo": 17,
+   "stack": 2440
+  },
+  {
+   "handNo": 18,
+   "stack": 2500
+  },
+  {
+   "handNo": 19,
+   "stack": 2620
+  },
+  {
+   "handNo": 20,
+   "stack": 2710
+  },
+  {
+   "handNo": 21,
+   "stack": 2900
+  },
+  {
+   "handNo": 22,
+   "stack": 2800
+  },
+  {
+   "handNo": 23,
+   "stack": 3020
+  },
+  {
+   "handNo": 24,
+   "stack": 3170
+  },
+  {
+   "handNo": 25,
+   "stack": 3150
+  },
+  {
+   "handNo": 26,
+   "stack": 3270
+  },
+  {
+   "handNo": 27,
+   "stack": 3220
+  },
+  {
+   "handNo": 28,
+   "stack": 3090
+  },
+  {
+   "handNo": 29,
+   "stack": 2690
+  },
+  {
+   "handNo": 30,
+   "stack": 2540
+  },
+  {
+   "handNo": 31,
+   "stack": 2180
+  },
+  {
+   "handNo": 32,
+   "stack": 1790
+  },
+  {
+   "handNo": 33,
+   "stack": 1830
+  },
+  {
+   "handNo": 34,
+   "stack": 1880
+  },
+  {
+   "handNo": 35,
+   "stack": 1470
+  },
+  {
+   "handNo": 36,
+   "stack": 1080
+  },
+  {
+   "handNo": 37,
+   "stack": 1080
+  },
+  {
+   "handNo": 38,
+   "stack": 790
+  },
+  {
+   "handNo": 39,
+   "stack": 640
+  },
+  {
+   "handNo": 40,
+   "stack": 480
+  },
+  {
+   "handNo": 41,
+   "stack": 0
+  }
+ ],
+ "opponents": [
+  {
+   "seat": 1,
+   "name": "Nacho_88",
+   "profile": "agresivo",
+   "skill": 0.55,
+   "place": 1,
+   "vpip": 0.38,
+   "pfr": 0.27,
+   "af": 3.1,
+   "hands": 41
+  },
+  {
+   "seat": 2,
+   "name": "LaDoctora",
+   "profile": "solido",
+   "skill": 0.62,
+   "place": 2,
+   "vpip": 0.22,
+   "pfr": 0.17,
+   "af": 2.2,
+   "hands": 41
+  },
+  {
+   "seat": 3,
+   "name": "ElTiburon",
+   "profile": "agresivo",
+   "skill": 0.48,
+   "place": 4,
+   "vpip": 0.35,
+   "pfr": 0.25,
+   "af": 2.9,
+   "hands": 38
+  },
+  {
+   "seat": 4,
+   "name": "Pau.Pocket",
+   "profile": "pasivo",
+   "skill": 0.4,
+   "place": 5,
+   "vpip": 0.47,
+   "pfr": 0.08,
+   "af": 0.7,
+   "hands": 29
+  },
+  {
+   "seat": 5,
+   "name": "RiverRat",
+   "profile": "pasivo",
+   "skill": 0.35,
+   "place": 6,
+   "vpip": 0.5,
+   "pfr": 0.09,
+   "af": 0.8,
+   "hands": 22
+  }
+ ],
+ "reading": {
+  "guesses": {
+   "1": "agresivo",
+   "2": "solido",
+   "3": "pasivo",
+   "4": null,
+   "5": "pasivo"
+  },
+  "correct": 3,
+  "total": 5
+ },
+ "hintsUsed": 4
+}

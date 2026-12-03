@@ -1,0 +1,13 @@
+{
+  "name": "mesa-final",
+  "version": "1.0.0",
+  "description": "Torneos de Texas Hold'em contra bots con coach de EV, informe final y estadísticas",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test/run-all.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
