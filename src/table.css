@@ -638,3 +638,16 @@
   body[data-view="table"] .tbar__cell:has([data-k="next"]) { display: none; }
   body[data-view="table"] .tbar { gap: 4px 10px; }
 }
+
+/* Aviso «Instálala como app» (solo en la web y en el móvil) */
+.install { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-color: var(--brass-lo); background: linear-gradient(90deg, var(--brass-wash), var(--panel) 70%); }
+.install__icon { flex: none; width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); }
+.install__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.install__text > b { font: 800 1.15rem/1.1 var(--f-display); text-transform: uppercase; letter-spacing: 0.03em; color: var(--brass); }
+.install__how { color: var(--ink-2); font-size: 0.86rem; line-height: 1.35; }
+.install__how b { color: var(--ink); font-weight: 600; }
+.install__actions { display: flex; flex-direction: column; gap: 6px; flex: none; }
+@media (max-width: 520px) {
+  .install { flex-wrap: wrap; }
+  .install__actions { flex-direction: row; width: 100%; justify-content: flex-end; }
+}

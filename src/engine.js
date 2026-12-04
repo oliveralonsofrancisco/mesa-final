@@ -9,7 +9,7 @@
 
   const RANKS = '23456789TJQKA';
   const SUITS = 'cdhs';
-  const SUIT_SYMBOLS = ['♣', '♦', '♥', '♠'];
+  const SUIT_SYMBOLS = ['\u2663\uFE0E', '\u2666\uFE0E', '\u2665\uFE0E', '\u2660\uFE0E']; // U+FE0E: como texto, nunca como emoji
   const RANK_NAMES = ['Doses', 'Treses', 'Cuatros', 'Cincos', 'Seises', 'Sietes', 'Ochos', 'Nueves', 'Dieces', 'Jotas', 'Damas', 'Reyes', 'Ases'];
   const RANK_NAME_ONE = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
   const CATEGORY_NAMES = ['Carta alta', 'Pareja', 'Doble pareja', 'Trío', 'Escalera', 'Color', 'Full', 'Póker', 'Escalera de color'];

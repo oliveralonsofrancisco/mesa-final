@@ -18,6 +18,10 @@ de cada jugada; al terminar, un informe evalúa tus decisiones y las suma a tus 
 - **Estadísticas globales.** Torneos, victorias, ITM, ROI, nota media, tendencias e historial.
 - **Herramientas.** Calculadora de equity, outs y pot odds, mano contra mano, rangos por posición y sizing.
 
+**Como app en el móvil:** abre la web y, en Safari, pulsa Compartir → «Añadir a pantalla de inicio» (en Chrome,
+menú ⋮ → «Instalar aplicación»). Se abre a pantalla completa, sin barras del navegador, y funciona sin conexión.
+Con el móvil en horizontal la mesa ocupa toda la pantalla y las acciones quedan en una columna a la derecha.
+
 Las estadísticas se guardan en el navegador de cada jugador (localStorage). Publicada como artifact de claude.ai, la
 misma página las guarda además en la cuenta del usuario.
 
@@ -33,11 +37,12 @@ JavaScript sin dependencias ni frameworks. `node build.js` lo junta todo en un �
 | `src/coach.js` | Registro de decisiones, informe final, fugas y estadísticas agregadas |
 | `src/store.js` | Guardado (localStorage, o la base de datos del artifact en claude.ai) |
 | `src/ui-kit.js`, `src/views.js`, `src/app.js` | Interfaz: mesa, lobby, coach, informe, estadísticas, herramientas |
+| `src/sw.js`, `manifest.webmanifest`, `pwa/` | App instalable (PWA): service worker sin conexión, manifiesto e iconos (`node pwa/make-icons.js`) |
 | `SPEC.md` | Contrato entre módulos |
 
 ```sh
 npm install        # solo hace falta para las pruebas de interfaz (playwright-core)
-npm run build      # genera index.html y dist/
+npm run build      # genera index.html, sw.js y dist/
 npm test           # 17 baterías: motor, reglas, bots, coach, simulación de 150 torneos e interfaz
 ```
 

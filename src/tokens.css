@@ -161,7 +161,7 @@ input[type="range"] { accent-color: var(--brass); width: 100%; }
 input[type="checkbox"] { accent-color: var(--brass); }
 
 /* ---------- Cartas ----------
-   <div class="pk-card" data-suit="h"><span class="pk-card__rank">A</span><span class="pk-card__suit">♥</span><span class="pk-card__pip">♥</span></div>
+   <div class="pk-card" data-suit="h"><span class="pk-card__rank">A</span><span class="pk-card__pip"><svg class="suit">…</svg></span></div>
    Tamaño con --cw (ancho). Variantes: .is-back, .is-dim (no juega), .is-hl (forma la mejor mano), .is-ghost (hueco). */
 .pk-card {
   --cw: 54px;
@@ -182,11 +182,11 @@ input[type="checkbox"] { accent-color: var(--brass); }
 body.two-color .pk-card[data-suit="d"] { color: var(--suit-h); }
 body.two-color .pk-card[data-suit="c"] { color: var(--suit-s); }
 .pk-card__rank { position: absolute; left: 9%; top: 3%; font-size: calc(var(--cw) * 0.5); line-height: 1; letter-spacing: -0.03em; }
-.pk-card__suit { position: absolute; left: 11%; top: 38%; font-size: calc(var(--cw) * 0.3); line-height: 1; }
-.pk-card__pip { position: absolute; right: 7%; bottom: 4%; font-size: calc(var(--cw) * 0.62); line-height: 1; opacity: 0.92; }
+/* Un solo palo grande a la derecha, a media altura: se ve aunque la carta quede medio tapada por la placa */
+.pk-card__pip { position: absolute; right: 7%; top: 35%; width: calc(var(--cw) * 0.52); height: calc(var(--cw) * 0.52); line-height: 0; }
+.suit { display: block; width: 100%; height: 100%; }
 .pk-card.size-xs { --cw: 26px; }
-.pk-card.size-xs .pk-card__suit { display: none; }
-.pk-card.size-xs .pk-card__pip { font-size: calc(var(--cw) * 0.52); right: 6%; bottom: 3%; }
+.pk-card.size-xs .pk-card__pip { width: calc(var(--cw) * 0.5); height: calc(var(--cw) * 0.5); right: 8%; top: auto; bottom: 8%; }
 .pk-card.size-sm { --cw: 38px; }
 .pk-card.size-md { --cw: 54px; }
 .pk-card.size-lg { --cw: 72px; }
@@ -304,6 +304,7 @@ body.two-color .pk-card[data-suit="c"] { color: var(--suit-s); }
 }
 
 /* Carta en línea dentro de texto: <span class="card-inline" data-suit="h">A♥</span> */
+.card-inline .suit { display: inline-block; width: 0.78em; height: 0.78em; margin-left: 1px; vertical-align: -0.04em; }
 .card-inline { display: inline-block; padding: 0 4px; margin: 0 1px; border-radius: 3px; background: var(--card); color: var(--suit-s); font-family: var(--f-cond); font-weight: 700; font-size: 0.92em; line-height: 1.35; letter-spacing: -0.01em; }
 .card-inline[data-suit="h"] { color: var(--suit-h); }
 .card-inline[data-suit="d"] { color: var(--suit-d); }

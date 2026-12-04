@@ -167,7 +167,7 @@ input[type="range"] { accent-color: var(--brass); width: 100%; }
 input[type="checkbox"] { accent-color: var(--brass); }
 
 /* ---------- Cartas ----------
-   <div class="pk-card" data-suit="h"><span class="pk-card__rank">A</span><span class="pk-card__suit">♥</span><span class="pk-card__pip">♥</span></div>
+   <div class="pk-card" data-suit="h"><span class="pk-card__rank">A</span><span class="pk-card__pip"><svg class="suit">…</svg></span></div>
    Tamaño con --cw (ancho). Variantes: .is-back, .is-dim (no juega), .is-hl (forma la mejor mano), .is-ghost (hueco). */
 .pk-card {
   --cw: 54px;
@@ -188,11 +188,11 @@ input[type="checkbox"] { accent-color: var(--brass); }
 body.two-color .pk-card[data-suit="d"] { color: var(--suit-h); }
 body.two-color .pk-card[data-suit="c"] { color: var(--suit-s); }
 .pk-card__rank { position: absolute; left: 9%; top: 3%; font-size: calc(var(--cw) * 0.5); line-height: 1; letter-spacing: -0.03em; }
-.pk-card__suit { position: absolute; left: 11%; top: 38%; font-size: calc(var(--cw) * 0.3); line-height: 1; }
-.pk-card__pip { position: absolute; right: 7%; bottom: 4%; font-size: calc(var(--cw) * 0.62); line-height: 1; opacity: 0.92; }
+/* Un solo palo grande a la derecha, a media altura: se ve aunque la carta quede medio tapada por la placa */
+.pk-card__pip { position: absolute; right: 7%; top: 35%; width: calc(var(--cw) * 0.52); height: calc(var(--cw) * 0.52); line-height: 0; }
+.suit { display: block; width: 100%; height: 100%; }
 .pk-card.size-xs { --cw: 26px; }
-.pk-card.size-xs .pk-card__suit { display: none; }
-.pk-card.size-xs .pk-card__pip { font-size: calc(var(--cw) * 0.52); right: 6%; bottom: 3%; }
+.pk-card.size-xs .pk-card__pip { width: calc(var(--cw) * 0.5); height: calc(var(--cw) * 0.5); right: 8%; top: auto; bottom: 8%; }
 .pk-card.size-sm { --cw: 38px; }
 .pk-card.size-md { --cw: 54px; }
 .pk-card.size-lg { --cw: 72px; }
@@ -310,6 +310,7 @@ body.two-color .pk-card[data-suit="c"] { color: var(--suit-s); }
 }
 
 /* Carta en línea dentro de texto: <span class="card-inline" data-suit="h">A♥</span> */
+.card-inline .suit { display: inline-block; width: 0.78em; height: 0.78em; margin-left: 1px; vertical-align: -0.04em; }
 .card-inline { display: inline-block; padding: 0 4px; margin: 0 1px; border-radius: 3px; background: var(--card); color: var(--suit-s); font-family: var(--f-cond); font-weight: 700; font-size: 0.92em; line-height: 1.35; letter-spacing: -0.01em; }
 .card-inline[data-suit="h"] { color: var(--suit-h); }
 .card-inline[data-suit="d"] { color: var(--suit-d); }
@@ -961,6 +962,19 @@ body.two-color .card-inline[data-suit="c"] { color: var(--suit-s); }
   body[data-view="table"] .tbar { gap: 4px 10px; }
 }
 
+/* Aviso «Instálala como app» (solo en la web y en el móvil) */
+.install { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-color: var(--brass-lo); background: linear-gradient(90deg, var(--brass-wash), var(--panel) 70%); }
+.install__icon { flex: none; width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); }
+.install__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.install__text > b { font: 800 1.15rem/1.1 var(--f-display); text-transform: uppercase; letter-spacing: 0.03em; color: var(--brass); }
+.install__how { color: var(--ink-2); font-size: 0.86rem; line-height: 1.35; }
+.install__how b { color: var(--ink); font-weight: 600; }
+.install__actions { display: flex; flex-direction: column; gap: 6px; flex: none; }
+@media (max-width: 520px) {
+  .install { flex-wrap: wrap; }
+  .install__actions { flex-direction: row; width: 100%; justify-content: flex-end; }
+}
+
 /* ==== views.css ==== */
 /* Mesa Final — views.css: informe, estadísticas y herramientas.
    Lenguaje gráfico de retransmisión: rótulos con corte oblicuo, medidores segmentados, cifras enormes y un único acento latón.
@@ -1279,7 +1293,7 @@ body.two-color .card-inline[data-suit="c"] { color: var(--suit-s); }
 .vw-deck { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; }
 .vw-key { display: grid; place-items: center; gap: 1px; padding: 5px 0 4px; min-height: 38px; background: var(--booth); border: 1px solid var(--line); border-radius: 5px; color: var(--dk-s); cursor: pointer; line-height: 1; font-family: var(--f-cond); transition: background 0.12s, border-color 0.12s, transform 0.08s; }
 .vw-key b { font-size: clamp(11px, 1.45vw, 16px); font-weight: 700; letter-spacing: -0.03em; }
-.vw-key i { font-style: normal; font-size: clamp(10px, 1.25vw, 14px); }
+.vw-key i { display: inline-block; font-style: normal; font-size: clamp(10px, 1.25vw, 14px); width: 1em; height: 1em; }
 .vw-key[data-suit="h"] { color: var(--dk-h); }
 .vw-key[data-suit="d"] { color: var(--dk-d); }
 .vw-key[data-suit="c"] { color: var(--dk-c); }
@@ -1468,7 +1482,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
 
   const RANKS = '23456789TJQKA';
   const SUITS = 'cdhs';
-  const SUIT_SYMBOLS = ['♣', '♦', '♥', '♠'];
+  const SUIT_SYMBOLS = ['\u2663\uFE0E', '\u2666\uFE0E', '\u2665\uFE0E', '\u2660\uFE0E']; // U+FE0E: como texto, nunca como emoji
   const RANK_NAMES = ['Doses', 'Treses', 'Cuatros', 'Cincos', 'Seises', 'Sietes', 'Ochos', 'Nueves', 'Dieces', 'Jotas', 'Damas', 'Reyes', 'Ases'];
   const RANK_NAME_ONE = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
   const CATEGORY_NAMES = ['Carta alta', 'Pareja', 'Doble pareja', 'Trío', 'Escalera', 'Color', 'Full', 'Póker', 'Escalera de color'];
@@ -4456,8 +4470,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     if (c !== null && c !== undefined && !opts.back && !opts.ghost) {
       const rank = E().RANKS[c >> 2], suit = c & 3;
       el.dataset.suit = SUIT_KEYS[suit];
-      const sym = E().SUIT_SYMBOLS[suit];
-      el.append(h('span', { class: 'pk-card__rank', text: rank === 'T' ? '10' : rank }), h('span', { class: 'pk-card__suit', text: sym }), h('span', { class: 'pk-card__pip', text: sym }));
+      el.append(h('span', { class: 'pk-card__rank', text: rank === 'T' ? '10' : rank }), h('span', { class: 'pk-card__pip' }, suitEl(suit)));
       el.setAttribute('aria-label', cardName(c));
       el.setAttribute('role', 'img');
     } else if (opts.back) {
@@ -4466,13 +4479,21 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     if (opts.title) el.title = opts.title;
     return el;
   }
+  // Palos dibujados en SVG: los caracteres ♣♦♥♠ salen como emoji en iOS (con su propio color y forma)
+  const SUIT_PATHS = [
+    'M50 6a19 19 0 0 0-18.6 23A19 19 0 1 0 45 63c-.6 12-4.5 23-13 31h36c-8.5-8-12.4-19-13-31a19 19 0 1 0 13.6-34A19 19 0 0 0 50 6z',
+    'M50 3 87 50 50 97 13 50z',
+    'M50 92C31 77 5 59 5 34 5 18 17 7 31 7c9 0 15.5 5 19 12.5C53.5 12 60 7 69 7c14 0 26 11 26 27 0 25-26 43-45 58z',
+    'M50 4C38 20 6 38 6 62c0 15 11 26 25 26 7 0 12-3 15-7-1 7-5 12-12 16h32c-7-4-11-9-12-16 3 4 8 7 15 7 14 0 25-11 25-26C94 38 62 20 50 4z',
+  ];
+  const suitEl = (suit) => s('svg', { class: 'suit', viewBox: '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' }, s('path', { d: SUIT_PATHS[suit], fill: 'currentColor' }));
   const SUIT_NAMES = ['tréboles', 'diamantes', 'corazones', 'picas'];
   const RANK_WORDS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
   const cardName = (c) => RANK_WORDS[c >> 2] + ' de ' + SUIT_NAMES[c & 3];
   // Texto compacto con símbolo: 'A♥'
   const cardText = (c) => (E().RANKS[c >> 2] === 'T' ? '10' : E().RANKS[c >> 2]) + E().SUIT_SYMBOLS[c & 3];
   // Span coloreado para usar dentro de texto (historial, notas)
-  const cardInline = (c) => h('span', { class: 'card-inline', 'data-suit': SUIT_KEYS[c & 3], text: cardText(c) });
+  const cardInline = (c) => h('span', { class: 'card-inline', 'data-suit': SUIT_KEYS[c & 3], 'aria-label': cardName(c) }, E().RANKS[c >> 2] === 'T' ? '10' : E().RANKS[c >> 2], suitEl(c & 3));
   function cardsEl(cards, opts = {}) {
     const wrap = h('div', { class: 'pk-cards' + (opts.tight ? ' pk-cards--tight' : '') });
     const n = Math.max(cards.length, opts.slots || 0);
@@ -4602,7 +4623,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   PK.UI = {
     h, s, clear, delay, escape,
     fmtChips, fmtBB, fmtNum1, pct, signed, ordinal, fmtDate, fmtDuration,
-    cardEl, cardsEl, cardName, cardText, cardInline, chipStackEl,
+    cardEl, cardsEl, cardName, cardText, cardInline, suitEl, chipStackEl,
     toast, modal, lineChart, niceTicks, lsGet, lsSet, ICONS, icon,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -5288,7 +5309,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
       for (let rank = 12; rank >= 0; rank--) {
         const c = rank * 4 + suit;
         const key = h('button', { type: 'button', class: 'vw-key', 'data-suit': SUIT_KEY[suit], 'data-card': String(c), 'aria-pressed': 'false', 'aria-label': PK.UI.cardName(c), onclick: () => pick(c) },
-          h('b', { text: E().RANKS[rank] === 'T' ? '10' : E().RANKS[rank] }), h('i', { text: E().SUIT_SYMBOLS[suit] }));
+          h('b', { text: E().RANKS[rank] === 'T' ? '10' : E().RANKS[rank] }), h('i', {}, PK.UI.suitEl(suit)));
         keys.set(c, key);
         deck.appendChild(key);
       }
@@ -5822,6 +5843,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     const target = r.id === 'jugar' ? (App.run ? 'view-table' : 'view-lobby') : r.view;
     ['view-lobby', 'view-table', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
     doc.body.dataset.view = target.replace('view-', '');
+    lockLandscape(target === 'view-table');
     setDrawer(null); // al cambiar de sección se cierran el menú y el coach desplegables
     doc.querySelectorAll('.rail__item').forEach((b) => {
       if (b.dataset.route === r.id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -6229,10 +6251,12 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     const dock = h('div', { class: 'lobby__cta' }, summary, cta);
 
     const resume = h('div', { class: 'lobby__resume panel', hidden: true });
+    const install = installCard();
     App.lobby = { resume, stats: h('section', { class: 'lobby__stats', hidden: true }) };
 
     clear(box).append(h('div', { class: 'lobby' },
       resume, // «Reanudar» arriba del todo: con un torneo guardado es lo primero que se ve
+      install,
       h('header', { class: 'lobby__hero' },
         h('div', { class: 'lobby__copy' },
           h('p', { class: 'eyebrow' }, 'Sit & Go · una mesa · contra bots'),
@@ -6249,6 +6273,33 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
       App.lobby.stats, dock));
     syncLobby();
     updateLobbyStats();
+  }
+
+  // Invita a instalar la app en el móvil: pantalla completa, icono propio y sin conexión
+  function installCard() {
+    if (!installable() || installed() || !mq('(pointer: coarse)') || !UI.lsGet('mf.installHint', true)) return null;
+    const ios = /iP(hone|ad|od)/.test(root.navigator.userAgent) || (root.navigator.platform === 'MacIntel' && root.navigator.maxTouchPoints > 1);
+    const close = (card) => { UI.lsSet('mf.installHint', false); card.remove(); };
+    const how = h('p', { class: 'install__how' });
+    const go = h('button', { class: 'btn btn--primary btn--sm', type: 'button', hidden: true }, 'Instalar');
+    const card = h('aside', { class: 'install panel' },
+      h('img', { class: 'install__icon', src: 'pwa/icon-192.png', alt: '', width: 48, height: 48 }),
+      h('div', { class: 'install__text' }, h('b', {}, 'Instálala como app'), how),
+      h('div', { class: 'install__actions' }, go, h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => close(card) }, 'Ahora no')));
+    if (ios) {
+      how.append('En Safari pulsa ', h('b', {}, 'Compartir'), ' y luego ', h('b', {}, 'Añadir a pantalla de inicio'), '. Se abrirá a pantalla completa, sin pestañas ni barra de direcciones.');
+    } else {
+      how.textContent = 'A pantalla completa, sin pestañas ni barra de direcciones, con su icono y también sin conexión.';
+      const offer = (ev) => {
+        ev.preventDefault();
+        go.hidden = false;
+        go.onclick = () => { ev.prompt(); ev.userChoice.then((r) => { if (r.outcome === 'accepted') close(card); }).catch(() => {}); };
+      };
+      if (App.installEvent) offer(App.installEvent);
+      else root.addEventListener('beforeinstallprompt', (ev) => { App.installEvent = ev; offer(ev); }, { once: true });
+      if (!App.installEvent) how.textContent += ' En Chrome: menú ⋮ y «Instalar aplicación» o «Añadir a pantalla de inicio».';
+    }
+    return card;
   }
 
   function refreshLobby() {
@@ -6501,6 +6552,18 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   const LANDSCAPE_Q = '(orientation: landscape) and (max-height: 560px)';
   const landscape = () => mq(LANDSCAPE_Q);
   const compact = () => mq('(max-width: 760px)') && !landscape();
+  // App instalada (PWA): abierta desde la pantalla de inicio, sin barras del navegador
+  const installed = () => mq('(display-mode: standalone)') || mq('(display-mode: fullscreen)') || root.navigator.standalone === true;
+  const installable = () => !!doc.querySelector('link[rel="manifest"]'); // solo la web de GitHub Pages, no el artifact
+  // En Android, con la app instalada, la mesa se juega siempre en horizontal (iOS no permite fijar la orientación)
+  function lockLandscape(on) {
+    const o = root.screen && root.screen.orientation;
+    if (!o || !installed() || !mq('(pointer: coarse)')) return;
+    try {
+      if (on && o.lock) o.lock('landscape').catch(() => {});
+      else if (!on && o.unlock) o.unlock();
+    } catch (e) { /* el navegador no lo permite */ }
+  }
   function openRaise(run) { run.armed = true; if (!run.raiseOpen) { run.raiseOpen = true; syncBar(run); } }
   function onRaiseClick(run) {
     if (compact() && !run.raiseOpen) openRaise(run); else confirmRaise(run);

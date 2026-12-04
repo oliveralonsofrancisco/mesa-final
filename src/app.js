@@ -106,6 +106,7 @@
     const target = r.id === 'jugar' ? (App.run ? 'view-table' : 'view-lobby') : r.view;
     ['view-lobby', 'view-table', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
     doc.body.dataset.view = target.replace('view-', '');
+    lockLandscape(target === 'view-table');
     setDrawer(null); // al cambiar de sección se cierran el menú y el coach desplegables
     doc.querySelectorAll('.rail__item').forEach((b) => {
       if (b.dataset.route === r.id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -513,10 +514,12 @@
     const dock = h('div', { class: 'lobby__cta' }, summary, cta);
 
     const resume = h('div', { class: 'lobby__resume panel', hidden: true });
+    const install = installCard();
     App.lobby = { resume, stats: h('section', { class: 'lobby__stats', hidden: true }) };
 
     clear(box).append(h('div', { class: 'lobby' },
       resume, // «Reanudar» arriba del todo: con un torneo guardado es lo primero que se ve
+      install,
       h('header', { class: 'lobby__hero' },
         h('div', { class: 'lobby__copy' },
           h('p', { class: 'eyebrow' }, 'Sit & Go · una mesa · contra bots'),
@@ -533,6 +536,33 @@
       App.lobby.stats, dock));
     syncLobby();
     updateLobbyStats();
+  }
+
+  // Invita a instalar la app en el móvil: pantalla completa, icono propio y sin conexión
+  function installCard() {
+    if (!installable() || installed() || !mq('(pointer: coarse)') || !UI.lsGet('mf.installHint', true)) return null;
+    const ios = /iP(hone|ad|od)/.test(root.navigator.userAgent) || (root.navigator.platform === 'MacIntel' && root.navigator.maxTouchPoints > 1);
+    const close = (card) => { UI.lsSet('mf.installHint', false); card.remove(); };
+    const how = h('p', { class: 'install__how' });
+    const go = h('button', { class: 'btn btn--primary btn--sm', type: 'button', hidden: true }, 'Instalar');
+    const card = h('aside', { class: 'install panel' },
+      h('img', { class: 'install__icon', src: 'pwa/icon-192.png', alt: '', width: 48, height: 48 }),
+      h('div', { class: 'install__text' }, h('b', {}, 'Instálala como app'), how),
+      h('div', { class: 'install__actions' }, go, h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => close(card) }, 'Ahora no')));
+    if (ios) {
+      how.append('En Safari pulsa ', h('b', {}, 'Compartir'), ' y luego ', h('b', {}, 'Añadir a pantalla de inicio'), '. Se abrirá a pantalla completa, sin pestañas ni barra de direcciones.');
+    } else {
+      how.textContent = 'A pantalla completa, sin pestañas ni barra de direcciones, con su icono y también sin conexión.';
+      const offer = (ev) => {
+        ev.preventDefault();
+        go.hidden = false;
+        go.onclick = () => { ev.prompt(); ev.userChoice.then((r) => { if (r.outcome === 'accepted') close(card); }).catch(() => {}); };
+      };
+      if (App.installEvent) offer(App.installEvent);
+      else root.addEventListener('beforeinstallprompt', (ev) => { App.installEvent = ev; offer(ev); }, { once: true });
+      if (!App.installEvent) how.textContent += ' En Chrome: menú ⋮ y «Instalar aplicación» o «Añadir a pantalla de inicio».';
+    }
+    return card;
   }
 
   function refreshLobby() {
@@ -785,6 +815,18 @@
   const LANDSCAPE_Q = '(orientation: landscape) and (max-height: 560px)';
   const landscape = () => mq(LANDSCAPE_Q);
   const compact = () => mq('(max-width: 760px)') && !landscape();
+  // App instalada (PWA): abierta desde la pantalla de inicio, sin barras del navegador
+  const installed = () => mq('(display-mode: standalone)') || mq('(display-mode: fullscreen)') || root.navigator.standalone === true;
+  const installable = () => !!doc.querySelector('link[rel="manifest"]'); // solo la web de GitHub Pages, no el artifact
+  // En Android, con la app instalada, la mesa se juega siempre en horizontal (iOS no permite fijar la orientación)
+  function lockLandscape(on) {
+    const o = root.screen && root.screen.orientation;
+    if (!o || !installed() || !mq('(pointer: coarse)')) return;
+    try {
+      if (on && o.lock) o.lock('landscape').catch(() => {});
+      else if (!on && o.unlock) o.unlock();
+    } catch (e) { /* el navegador no lo permite */ }
+  }
   function openRaise(run) { run.armed = true; if (!run.raiseOpen) { run.raiseOpen = true; syncBar(run); } }
   function onRaiseClick(run) {
     if (compact() && !run.raiseOpen) openRaise(run); else confirmRaise(run);
