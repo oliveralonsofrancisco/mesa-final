@@ -315,7 +315,7 @@
 .vw-deck { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; }
 .vw-key { display: grid; place-items: center; gap: 1px; padding: 5px 0 4px; min-height: 38px; background: var(--booth); border: 1px solid var(--line); border-radius: 5px; color: var(--dk-s); cursor: pointer; line-height: 1; font-family: var(--f-cond); transition: background 0.12s, border-color 0.12s, transform 0.08s; }
 .vw-key b { font-size: clamp(11px, 1.45vw, 16px); font-weight: 700; letter-spacing: -0.03em; }
-.vw-key i { display: inline-block; font-style: normal; font-size: clamp(10px, 1.25vw, 14px); width: 1em; height: 1em; }
+.vw-key i { font-style: normal; font-weight: 400; font-size: calc(clamp(10px, 1.25vw, 14px) * 0.82); }
 .vw-key[data-suit="h"] { color: var(--dk-h); }
 .vw-key[data-suit="d"] { color: var(--dk-d); }
 .vw-key[data-suit="c"] { color: var(--dk-c); }

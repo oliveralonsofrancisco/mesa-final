@@ -51,10 +51,11 @@
   --chip-4: #1d1f24;
   --chip-5: #6b3fb5;
   --chip-6: #e2b354;
-  /* Tipografía */
-  --f-display: "Big Shoulders Display", "Oswald", "Arial Narrow", Impact, sans-serif;
-  --f-body: "Barlow", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-cond: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  /* Tipografía. «Noto Sans Symbols 2» (solo ♠♥♦♣) va detrás de cada fuente: así los palos se ven igual en todos los
+     dispositivos (en iOS, sin ella, salen como emoji con su propio color) */
+  --f-display: "Big Shoulders Display", "Noto Sans Symbols 2", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --f-body: "Barlow", "Noto Sans Symbols 2", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-cond: "Barlow Condensed", "Noto Sans Symbols 2", "Arial Narrow", "Segoe UI", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --t-xs: 0.72rem;
   --t-s: 0.84rem;
@@ -161,7 +162,7 @@ input[type="range"] { accent-color: var(--brass); width: 100%; }
 input[type="checkbox"] { accent-color: var(--brass); }
 
 /* ---------- Cartas ----------
-   <div class="pk-card" data-suit="h"><span class="pk-card__rank">A</span><span class="pk-card__pip"><svg class="suit">…</svg></span></div>
+   <div class="pk-card" data-suit="h"><span class="pk-card__rank">A</span><span class="pk-card__suit">♥</span><span class="pk-card__pip">♥</span></div>
    Tamaño con --cw (ancho). Variantes: .is-back, .is-dim (no juega), .is-hl (forma la mejor mano), .is-ghost (hueco). */
 .pk-card {
   --cw: 54px;
@@ -182,11 +183,13 @@ input[type="checkbox"] { accent-color: var(--brass); }
 body.two-color .pk-card[data-suit="d"] { color: var(--suit-h); }
 body.two-color .pk-card[data-suit="c"] { color: var(--suit-s); }
 .pk-card__rank { position: absolute; left: 9%; top: 3%; font-size: calc(var(--cw) * 0.5); line-height: 1; letter-spacing: -0.03em; }
-/* Un solo palo grande a la derecha, a media altura: se ve aunque la carta quede medio tapada por la placa */
-.pk-card__pip { position: absolute; right: 7%; top: 35%; width: calc(var(--cw) * 0.52); height: calc(var(--cw) * 0.52); line-height: 0; }
-.suit { display: block; width: 100%; height: 100%; }
+/* Los palos usan Noto Sans Symbols 2, cuyos glifos son más grandes y van más altos que los de Arial Narrow (la fuente con la
+   que se diseñaron): al 82 % y desplazados hacia abajo quedan en el mismo sitio y con el mismo tamaño que antes */
+.pk-card__suit { position: absolute; left: 11%; top: 38%; font-size: calc(var(--cw) * 0.3 * 0.82); line-height: 1; font-weight: 400; transform: translateY(0.21em); }
+.pk-card__pip { position: absolute; right: 7%; bottom: 4%; font-size: calc(var(--cw) * 0.62 * 0.82); line-height: 1; font-weight: 400; opacity: 0.92; transform: translateY(0.015em); }
 .pk-card.size-xs { --cw: 26px; }
-.pk-card.size-xs .pk-card__pip { width: calc(var(--cw) * 0.5); height: calc(var(--cw) * 0.5); right: 8%; top: auto; bottom: 8%; }
+.pk-card.size-xs .pk-card__suit { display: none; }
+.pk-card.size-xs .pk-card__pip { font-size: calc(var(--cw) * 0.52 * 0.82); right: 6%; bottom: 3%; }
 .pk-card.size-sm { --cw: 38px; }
 .pk-card.size-md { --cw: 54px; }
 .pk-card.size-lg { --cw: 72px; }
@@ -304,8 +307,8 @@ body.two-color .pk-card[data-suit="c"] { color: var(--suit-s); }
 }
 
 /* Carta en línea dentro de texto: <span class="card-inline" data-suit="h">A♥</span> */
-.card-inline .suit { display: inline-block; width: 0.78em; height: 0.78em; margin-left: 1px; vertical-align: -0.04em; }
 .card-inline { display: inline-block; padding: 0 4px; margin: 0 1px; border-radius: 3px; background: var(--card); color: var(--suit-s); font-family: var(--f-cond); font-weight: 700; font-size: 0.92em; line-height: 1.35; letter-spacing: -0.01em; }
+.card-inline .sym { font-size: 0.82em; font-weight: 400; }
 .card-inline[data-suit="h"] { color: var(--suit-h); }
 .card-inline[data-suit="d"] { color: var(--suit-d); }
 .card-inline[data-suit="c"] { color: var(--suit-c); }

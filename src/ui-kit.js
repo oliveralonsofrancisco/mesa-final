@@ -93,7 +93,8 @@
     if (c !== null && c !== undefined && !opts.back && !opts.ghost) {
       const rank = E().RANKS[c >> 2], suit = c & 3;
       el.dataset.suit = SUIT_KEYS[suit];
-      el.append(h('span', { class: 'pk-card__rank', text: rank === 'T' ? '10' : rank }), h('span', { class: 'pk-card__pip' }, suitEl(suit)));
+      const sym = E().SUIT_SYMBOLS[suit];
+      el.append(h('span', { class: 'pk-card__rank', text: rank === 'T' ? '10' : rank }), h('span', { class: 'pk-card__suit', text: sym }), h('span', { class: 'pk-card__pip', text: sym }));
       el.setAttribute('aria-label', cardName(c));
       el.setAttribute('role', 'img');
     } else if (opts.back) {
@@ -102,21 +103,14 @@
     if (opts.title) el.title = opts.title;
     return el;
   }
-  // Palos dibujados en SVG: los caracteres ♣♦♥♠ salen como emoji en iOS (con su propio color y forma)
-  const SUIT_PATHS = [
-    'M50 6a19 19 0 0 0-18.6 23A19 19 0 1 0 45 63c-.6 12-4.5 23-13 31h36c-8.5-8-12.4-19-13-31a19 19 0 1 0 13.6-34A19 19 0 0 0 50 6z',
-    'M50 3 87 50 50 97 13 50z',
-    'M50 92C31 77 5 59 5 34 5 18 17 7 31 7c9 0 15.5 5 19 12.5C53.5 12 60 7 69 7c14 0 26 11 26 27 0 25-26 43-45 58z',
-    'M50 4C38 20 6 38 6 62c0 15 11 26 25 26 7 0 12-3 15-7-1 7-5 12-12 16h32c-7-4-11-9-12-16 3 4 8 7 15 7 14 0 25-11 25-26C94 38 62 20 50 4z',
-  ];
-  const suitEl = (suit) => s('svg', { class: 'suit', viewBox: '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' }, s('path', { d: SUIT_PATHS[suit], fill: 'currentColor' }));
   const SUIT_NAMES = ['tréboles', 'diamantes', 'corazones', 'picas'];
   const RANK_WORDS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
   const cardName = (c) => RANK_WORDS[c >> 2] + ' de ' + SUIT_NAMES[c & 3];
   // Texto compacto con símbolo: 'A♥'
   const cardText = (c) => (E().RANKS[c >> 2] === 'T' ? '10' : E().RANKS[c >> 2]) + E().SUIT_SYMBOLS[c & 3];
   // Span coloreado para usar dentro de texto (historial, notas)
-  const cardInline = (c) => h('span', { class: 'card-inline', 'data-suit': SUIT_KEYS[c & 3], 'aria-label': cardName(c) }, E().RANKS[c >> 2] === 'T' ? '10' : E().RANKS[c >> 2], suitEl(c & 3));
+  const cardInline = (c) => h('span', { class: 'card-inline', 'data-suit': SUIT_KEYS[c & 3], 'aria-label': cardName(c) },
+    E().RANKS[c >> 2] === 'T' ? '10' : E().RANKS[c >> 2], h('span', { class: 'sym' }, E().SUIT_SYMBOLS[c & 3]));
   function cardsEl(cards, opts = {}) {
     const wrap = h('div', { class: 'pk-cards' + (opts.tight ? ' pk-cards--tight' : '') });
     const n = Math.max(cards.length, opts.slots || 0);
@@ -246,7 +240,7 @@
   PK.UI = {
     h, s, clear, delay, escape,
     fmtChips, fmtBB, fmtNum1, pct, signed, ordinal, fmtDate, fmtDuration,
-    cardEl, cardsEl, cardName, cardText, cardInline, suitEl, chipStackEl,
+    cardEl, cardsEl, cardName, cardText, cardInline, chipStackEl,
     toast, modal, lineChart, niceTicks, lsGet, lsSet, ICONS, icon,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

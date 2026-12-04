@@ -1,6 +1,7 @@
 <title>Mesa Final</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%A0%E2%99%A3%E2%99%A5%E2%99%A6&display=block">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* ==== tokens.css ==== */
@@ -57,10 +58,11 @@
   --chip-4: #1d1f24;
   --chip-5: #6b3fb5;
   --chip-6: #e2b354;
-  /* Tipografía */
-  --f-display: "Big Shoulders Display", "Oswald", "Arial Narrow", Impact, sans-serif;
-  --f-body: "Barlow", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-cond: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  /* Tipografía. «Noto Sans Symbols 2» (solo ♠♥♦♣) va detrás de cada fuente: así los palos se ven igual en todos los
+     dispositivos (en iOS, sin ella, salen como emoji con su propio color) */
+  --f-display: "Big Shoulders Display", "Noto Sans Symbols 2", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --f-body: "Barlow", "Noto Sans Symbols 2", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-cond: "Barlow Condensed", "Noto Sans Symbols 2", "Arial Narrow", "Segoe UI", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --t-xs: 0.72rem;
   --t-s: 0.84rem;
@@ -167,7 +169,7 @@ input[type="range"] { accent-color: var(--brass); width: 100%; }
 input[type="checkbox"] { accent-color: var(--brass); }
 
 /* ---------- Cartas ----------
-   <div class="pk-card" data-suit="h"><span class="pk-card__rank">A</span><span class="pk-card__pip"><svg class="suit">…</svg></span></div>
+   <div class="pk-card" data-suit="h"><span class="pk-card__rank">A</span><span class="pk-card__suit">♥</span><span class="pk-card__pip">♥</span></div>
    Tamaño con --cw (ancho). Variantes: .is-back, .is-dim (no juega), .is-hl (forma la mejor mano), .is-ghost (hueco). */
 .pk-card {
   --cw: 54px;
@@ -188,11 +190,13 @@ input[type="checkbox"] { accent-color: var(--brass); }
 body.two-color .pk-card[data-suit="d"] { color: var(--suit-h); }
 body.two-color .pk-card[data-suit="c"] { color: var(--suit-s); }
 .pk-card__rank { position: absolute; left: 9%; top: 3%; font-size: calc(var(--cw) * 0.5); line-height: 1; letter-spacing: -0.03em; }
-/* Un solo palo grande a la derecha, a media altura: se ve aunque la carta quede medio tapada por la placa */
-.pk-card__pip { position: absolute; right: 7%; top: 35%; width: calc(var(--cw) * 0.52); height: calc(var(--cw) * 0.52); line-height: 0; }
-.suit { display: block; width: 100%; height: 100%; }
+/* Los palos usan Noto Sans Symbols 2, cuyos glifos son más grandes y van más altos que los de Arial Narrow (la fuente con la
+   que se diseñaron): al 82 % y desplazados hacia abajo quedan en el mismo sitio y con el mismo tamaño que antes */
+.pk-card__suit { position: absolute; left: 11%; top: 38%; font-size: calc(var(--cw) * 0.3 * 0.82); line-height: 1; font-weight: 400; transform: translateY(0.21em); }
+.pk-card__pip { position: absolute; right: 7%; bottom: 4%; font-size: calc(var(--cw) * 0.62 * 0.82); line-height: 1; font-weight: 400; opacity: 0.92; transform: translateY(0.015em); }
 .pk-card.size-xs { --cw: 26px; }
-.pk-card.size-xs .pk-card__pip { width: calc(var(--cw) * 0.5); height: calc(var(--cw) * 0.5); right: 8%; top: auto; bottom: 8%; }
+.pk-card.size-xs .pk-card__suit { display: none; }
+.pk-card.size-xs .pk-card__pip { font-size: calc(var(--cw) * 0.52 * 0.82); right: 6%; bottom: 3%; }
 .pk-card.size-sm { --cw: 38px; }
 .pk-card.size-md { --cw: 54px; }
 .pk-card.size-lg { --cw: 72px; }
@@ -310,8 +314,8 @@ body.two-color .pk-card[data-suit="c"] { color: var(--suit-s); }
 }
 
 /* Carta en línea dentro de texto: <span class="card-inline" data-suit="h">A♥</span> */
-.card-inline .suit { display: inline-block; width: 0.78em; height: 0.78em; margin-left: 1px; vertical-align: -0.04em; }
 .card-inline { display: inline-block; padding: 0 4px; margin: 0 1px; border-radius: 3px; background: var(--card); color: var(--suit-s); font-family: var(--f-cond); font-weight: 700; font-size: 0.92em; line-height: 1.35; letter-spacing: -0.01em; }
+.card-inline .sym { font-size: 0.82em; font-weight: 400; }
 .card-inline[data-suit="h"] { color: var(--suit-h); }
 .card-inline[data-suit="d"] { color: var(--suit-d); }
 .card-inline[data-suit="c"] { color: var(--suit-c); }
@@ -1293,7 +1297,7 @@ body.two-color .card-inline[data-suit="c"] { color: var(--suit-s); }
 .vw-deck { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; }
 .vw-key { display: grid; place-items: center; gap: 1px; padding: 5px 0 4px; min-height: 38px; background: var(--booth); border: 1px solid var(--line); border-radius: 5px; color: var(--dk-s); cursor: pointer; line-height: 1; font-family: var(--f-cond); transition: background 0.12s, border-color 0.12s, transform 0.08s; }
 .vw-key b { font-size: clamp(11px, 1.45vw, 16px); font-weight: 700; letter-spacing: -0.03em; }
-.vw-key i { display: inline-block; font-style: normal; font-size: clamp(10px, 1.25vw, 14px); width: 1em; height: 1em; }
+.vw-key i { font-style: normal; font-weight: 400; font-size: calc(clamp(10px, 1.25vw, 14px) * 0.82); }
 .vw-key[data-suit="h"] { color: var(--dk-h); }
 .vw-key[data-suit="d"] { color: var(--dk-d); }
 .vw-key[data-suit="c"] { color: var(--dk-c); }
@@ -4470,7 +4474,8 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     if (c !== null && c !== undefined && !opts.back && !opts.ghost) {
       const rank = E().RANKS[c >> 2], suit = c & 3;
       el.dataset.suit = SUIT_KEYS[suit];
-      el.append(h('span', { class: 'pk-card__rank', text: rank === 'T' ? '10' : rank }), h('span', { class: 'pk-card__pip' }, suitEl(suit)));
+      const sym = E().SUIT_SYMBOLS[suit];
+      el.append(h('span', { class: 'pk-card__rank', text: rank === 'T' ? '10' : rank }), h('span', { class: 'pk-card__suit', text: sym }), h('span', { class: 'pk-card__pip', text: sym }));
       el.setAttribute('aria-label', cardName(c));
       el.setAttribute('role', 'img');
     } else if (opts.back) {
@@ -4479,21 +4484,14 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     if (opts.title) el.title = opts.title;
     return el;
   }
-  // Palos dibujados en SVG: los caracteres ♣♦♥♠ salen como emoji en iOS (con su propio color y forma)
-  const SUIT_PATHS = [
-    'M50 6a19 19 0 0 0-18.6 23A19 19 0 1 0 45 63c-.6 12-4.5 23-13 31h36c-8.5-8-12.4-19-13-31a19 19 0 1 0 13.6-34A19 19 0 0 0 50 6z',
-    'M50 3 87 50 50 97 13 50z',
-    'M50 92C31 77 5 59 5 34 5 18 17 7 31 7c9 0 15.5 5 19 12.5C53.5 12 60 7 69 7c14 0 26 11 26 27 0 25-26 43-45 58z',
-    'M50 4C38 20 6 38 6 62c0 15 11 26 25 26 7 0 12-3 15-7-1 7-5 12-12 16h32c-7-4-11-9-12-16 3 4 8 7 15 7 14 0 25-11 25-26C94 38 62 20 50 4z',
-  ];
-  const suitEl = (suit) => s('svg', { class: 'suit', viewBox: '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' }, s('path', { d: SUIT_PATHS[suit], fill: 'currentColor' }));
   const SUIT_NAMES = ['tréboles', 'diamantes', 'corazones', 'picas'];
   const RANK_WORDS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
   const cardName = (c) => RANK_WORDS[c >> 2] + ' de ' + SUIT_NAMES[c & 3];
   // Texto compacto con símbolo: 'A♥'
   const cardText = (c) => (E().RANKS[c >> 2] === 'T' ? '10' : E().RANKS[c >> 2]) + E().SUIT_SYMBOLS[c & 3];
   // Span coloreado para usar dentro de texto (historial, notas)
-  const cardInline = (c) => h('span', { class: 'card-inline', 'data-suit': SUIT_KEYS[c & 3], 'aria-label': cardName(c) }, E().RANKS[c >> 2] === 'T' ? '10' : E().RANKS[c >> 2], suitEl(c & 3));
+  const cardInline = (c) => h('span', { class: 'card-inline', 'data-suit': SUIT_KEYS[c & 3], 'aria-label': cardName(c) },
+    E().RANKS[c >> 2] === 'T' ? '10' : E().RANKS[c >> 2], h('span', { class: 'sym' }, E().SUIT_SYMBOLS[c & 3]));
   function cardsEl(cards, opts = {}) {
     const wrap = h('div', { class: 'pk-cards' + (opts.tight ? ' pk-cards--tight' : '') });
     const n = Math.max(cards.length, opts.slots || 0);
@@ -4623,7 +4621,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   PK.UI = {
     h, s, clear, delay, escape,
     fmtChips, fmtBB, fmtNum1, pct, signed, ordinal, fmtDate, fmtDuration,
-    cardEl, cardsEl, cardName, cardText, cardInline, suitEl, chipStackEl,
+    cardEl, cardsEl, cardName, cardText, cardInline, chipStackEl,
     toast, modal, lineChart, niceTicks, lsGet, lsSet, ICONS, icon,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -5309,7 +5307,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
       for (let rank = 12; rank >= 0; rank--) {
         const c = rank * 4 + suit;
         const key = h('button', { type: 'button', class: 'vw-key', 'data-suit': SUIT_KEY[suit], 'data-card': String(c), 'aria-pressed': 'false', 'aria-label': PK.UI.cardName(c), onclick: () => pick(c) },
-          h('b', { text: E().RANKS[rank] === 'T' ? '10' : E().RANKS[rank] }), h('i', {}, PK.UI.suitEl(suit)));
+          h('b', { text: E().RANKS[rank] === 'T' ? '10' : E().RANKS[rank] }), h('i', { text: E().SUIT_SYMBOLS[suit] }));
         keys.set(c, key);
         deck.appendChild(key);
       }

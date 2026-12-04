@@ -677,7 +677,7 @@
       for (let rank = 12; rank >= 0; rank--) {
         const c = rank * 4 + suit;
         const key = h('button', { type: 'button', class: 'vw-key', 'data-suit': SUIT_KEY[suit], 'data-card': String(c), 'aria-pressed': 'false', 'aria-label': PK.UI.cardName(c), onclick: () => pick(c) },
-          h('b', { text: E().RANKS[rank] === 'T' ? '10' : E().RANKS[rank] }), h('i', {}, PK.UI.suitEl(suit)));
+          h('b', { text: E().RANKS[rank] === 'T' ? '10' : E().RANKS[rank] }), h('i', { text: E().SUIT_SYMBOLS[suit] }));
         keys.set(c, key);
         deck.appendChild(key);
       }
