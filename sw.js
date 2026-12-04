@@ -1,8 +1,8 @@
 /* Mesa Final — service worker: la app funciona sin conexión una vez instalada.
    La página va «red primero» (así llegan las actualizaciones) y el resto «caché primero». */
-const VERSION = '58af9be086';
+const VERSION = 'b4b129876f';
 const CACHE = 'mesa-final-' + VERSION;
-const CORE = ['./', './index.html', './manifest.webmanifest', './pwa/icon-192.png', './pwa/icon-512.png', './pwa/apple-touch-icon.png'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './pwa/icon-192-v2.png', './pwa/icon-512-v2.png', './pwa/apple-touch-icon-v2.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

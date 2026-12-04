@@ -546,7 +546,7 @@
     const how = h('p', { class: 'install__how' });
     const go = h('button', { class: 'btn btn--primary btn--sm', type: 'button', hidden: true }, 'Instalar');
     const card = h('aside', { class: 'install panel' },
-      h('img', { class: 'install__icon', src: 'pwa/icon-192.png', alt: '', width: 48, height: 48 }),
+      h('img', { class: 'install__icon', src: 'pwa/icon-192-v2.png', alt: '', width: 48, height: 48 }),
       h('div', { class: 'install__text' }, h('b', {}, 'Instálala como app'), how),
       h('div', { class: 'install__actions' }, go, h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => close(card) }, 'Ahora no')));
     if (ios) {

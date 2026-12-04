@@ -17,8 +17,8 @@ fs.writeFileSync(path.join(__dirname, 'dist', 'preview.html'), full);
 const version = require('crypto').createHash('sha1').update(html).digest('hex').slice(0, 10);
 const pwaHead = [
   '<link rel="manifest" href="manifest.webmanifest">',
-  '<link rel="icon" type="image/png" sizes="192x192" href="pwa/icon-192.png">',
-  '<link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">',
+  '<link rel="icon" type="image/png" sizes="192x192" href="pwa/icon-192-v2.png">',
+  '<link rel="apple-touch-icon" href="pwa/apple-touch-icon-v2.png">',
   '<meta name="theme-color" content="#06080a">',
   '<meta name="mobile-web-app-capable" content="yes">',
   '<meta name="apple-mobile-web-app-capable" content="yes">',
