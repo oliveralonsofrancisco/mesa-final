@@ -146,7 +146,7 @@ async function scenario(browser, viewport, label) {
   check(await noHScroll(page), tag + ': mesa en examen sin scroll horizontal');
   await shot(page, 'examen' + label);
   await page.click('#view-table .seat:not(.is-hero):not(.is-out) .seat__prof.is-guess:not([hidden])');
-  await page.click('.tbar .btn'); // Abandonar
+  await page.click('.tbar__quit'); // Abandonar
   await page.waitForSelector('.modal', { timeout: 4000 });
   await shot(page, 'abandonar' + label);
   await page.click('.modal .btn--fold');

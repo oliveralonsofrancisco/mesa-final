@@ -55,7 +55,7 @@ async function playAndAbandon(page) {
   await page.waitForSelector('#view-table .seat', { timeout: 8000 });
   const play = await playTournament(page, { maxDecisions: 3, nit: true });
   check(play.decisions >= 2 && !play.ended, 'se juegan ' + play.decisions + ' decisiones sin que acabe el torneo');
-  await page.click('.tbar .btn');
+  await page.click('.tbar__quit');
   await page.waitForSelector('.modal', { timeout: 4000 });
   await page.click('.modal .btn--fold');
   await page.waitForSelector('#view-report .vw-hero', { timeout: 8000 });

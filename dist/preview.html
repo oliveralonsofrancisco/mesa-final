@@ -835,6 +835,132 @@ body.two-color .card-inline[data-suit="c"] { color: var(--suit-s); }
   .tbl { --plate-w: 74px; --plate-fs: 10.5px; --board-cw: 33px; }
 }
 
+/* ======================================================================
+   Móvil en horizontal (pantalla baja y apaisada)
+   Mesa a pantalla completa a la izquierda, acciones en columna a la derecha,
+   y el coach y el menú como paneles que se deslizan por encima.
+   ====================================================================== */
+.tbar__land, .coach__close, .drawer-scrim, .rotate-hint { display: none; }
+.coach-wrap { display: contents; }
+
+/* Aviso en vertical: girar el móvil */
+.rotate-hint { align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--brass-lo); border-radius: 10px; background: var(--brass-wash); color: var(--ink-2); font-size: 0.82rem; line-height: 1.3; }
+.rotate-hint p { flex: 1; min-width: 0; }
+.rotate-hint b { color: var(--brass); font-weight: 700; }
+.rotate-hint .btn { flex: none; }
+.rotate-hint__icon { flex: none; width: 16px; height: 26px; border: 2px solid var(--brass); border-radius: 4px; animation: mf-rotate 2.6s var(--ease) infinite; }
+@keyframes mf-rotate { 0%, 30% { transform: rotate(0); } 55%, 85% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+@media (max-width: 760px) and (orientation: portrait) and (pointer: coarse) {
+  .rotate-hint { display: flex; }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  /* Fuera de la mesa todo sigue igual; en la mesa desaparece la navegación y no hay scroll */
+  body[data-view="table"] .app { grid-template-columns: minmax(0, 1fr); }
+  body[data-view="table"] .rail { display: none; }
+  body[data-view="table"] .stage {
+    padding-block: max(6px, env(safe-area-inset-top, 0px)) max(6px, env(safe-area-inset-bottom, 0px));
+    padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px));
+  }
+  body[data-view="table"] #toast-root { top: 8px; bottom: auto; }
+
+  body[data-view="table"] .tview {
+    grid-template-columns: minmax(0, 1fr) clamp(176px, 25vw, 228px);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 6px 10px; padding-bottom: 0; align-items: stretch;
+    height: calc(100dvh - max(6px, env(safe-area-inset-top, 0px)) - max(6px, env(safe-area-inset-bottom, 0px)));
+  }
+  body[data-view="table"] .tview__main { display: contents; }
+  body[data-view="table"] .rotate-hint, body[data-view="table"] .hist { display: none; }
+
+  /* Barra superior: una sola línea */
+  body[data-view="table"] .tbar { grid-column: 1; grid-row: 1; flex-wrap: nowrap; gap: 4px 14px; padding: 4px 8px 4px 14px; min-width: 0; border-radius: 10px; }
+  body[data-view="table"] .tbar::before { top: 7px; bottom: 7px; }
+  body[data-view="table"] .tbar__cell b { font-size: 0.92rem; white-space: nowrap; }
+  body[data-view="table"] .tbar__cell .eyebrow { font-size: 0.56rem; letter-spacing: 0.1em; }
+  body[data-view="table"] .tbar__cell--opt, body[data-view="table"] .tbar__ante { display: none; }
+  body[data-view="table"] .tbar .btn { min-height: 30px; padding: 0 10px; font-size: 0.74rem; }
+  body[data-view="table"] .tbar__land { display: inline-flex; }
+  .tbar__menu { flex-direction: column; justify-content: center; gap: 4px; width: 30px; height: 30px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: var(--r-s); background: var(--raise); cursor: pointer; }
+  .tbar__menu span { display: block; height: 2px; border-radius: 1px; background: var(--ink-2); }
+  .tbar__coach { gap: 6px; border-color: var(--brass-lo); color: var(--brass); }
+  .tbar__coach .icon { width: 1.1em; height: 1.1em; }
+
+  /* Tapete: ocupa todo el alto disponible y mantiene su óvalo */
+  body[data-view="table"] .tbl {
+    grid-column: 1; grid-row: 2; align-self: center; justify-self: center; margin: 0;
+    width: min(100%, calc((100dvh - 64px) * 1.78)); aspect-ratio: 1.78 / 1;
+    --rx: 41%; --ry: 36%; --cy: 47%;
+    --rail-t: clamp(10px, 2.2cqw, 18px);
+    --plate-w: clamp(84px, 15cqw, 132px);
+    --plate-fs: clamp(9.5px, 1.6cqw, 13px);
+    --card-hero: clamp(36px, 6.4cqw, 58px);
+    --card-opp: clamp(19px, 3.1cqw, 30px);
+    --board-cw: clamp(30px, 6.3cqw, 54px);
+    --chip-sz: clamp(12px, 1.9cqw, 16px);
+  }
+  body[data-view="table"] .tbl__rail { left: 3%; right: 3%; top: 10%; bottom: 14%; }
+  body[data-view="table"] .tbl::before { inset: -6% 0 0; } /* el foco no debe asomar por debajo y crear scroll */
+  body[data-view="table"] .seat.is-hero { width: calc(var(--plate-w) * 1.14); }
+  body[data-view="table"] .seat:not(.is-hero) .seat__bb { display: none; }
+  body[data-view="table"] .bet[data-h="1"] { --lat: 15%; }
+  body[data-view="table"] .banner { min-width: 0; max-width: 70cqw; top: auto; }
+
+  /* Acciones: columna a la derecha, botones abajo al alcance del pulgar */
+  body[data-view="table"] .abar {
+    position: static; grid-column: 2; grid-row: 1 / -1; z-index: auto;
+    display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden;
+    padding: 8px; border-radius: 12px; border-width: 1px; backdrop-filter: none;
+    background: linear-gradient(180deg, var(--panel), var(--booth));
+  }
+  body[data-view="table"] .abar__top { min-height: 0; align-items: flex-start; gap: 6px; }
+  body[data-view="table"] .abar--hint .abar__top { min-height: 0; }
+  body[data-view="table"] .abar__info { font-size: 0.72rem; line-height: 1.25; letter-spacing: 0.05em; }
+  body[data-view="table"] .abar__hint { min-height: 30px; padding: 0 10px; font-size: 0.78rem; }
+  body[data-view="table"] .abar__eq { min-height: 1.2em; font-size: 0.78rem; letter-spacing: 0.02em; }
+  body[data-view="table"] .abar .abar__raise-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  body[data-view="table"] .abar.is-wait .abar__raise-box,
+  body[data-view="table"] .abar .abar__raise-box.is-off .abar__quick,
+  body[data-view="table"] .abar .abar__raise-box.is-off .abar__slide { display: none; }
+  body[data-view="table"] .abar__quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; min-height: 0; }
+  body[data-view="table"] .abar__quick .btn { min-height: 32px; padding: 0 4px; font-size: 0.76rem; }
+  body[data-view="table"] .abar__slide { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  body[data-view="table"] .abar__slide .input { display: none; }
+  body[data-view="table"] .abar__note { display: block; grid-column: auto; justify-self: start; margin: 0; font-size: 0.64rem; letter-spacing: 0.03em; }
+  body[data-view="table"] .abar__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: auto; }
+  body[data-view="table"] .abar .btn--lg { min-height: 44px; padding: 0 8px; font-size: 0.98rem; letter-spacing: 0.04em; }
+
+  /* Paneles deslizantes: coach (derecha) y menú de secciones (izquierda) */
+  body[data-view="table"] .drawer-scrim { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(3, 5, 7, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.25s var(--ease); }
+  body.drawer-coach .drawer-scrim, body.drawer-menu .drawer-scrim { opacity: 1; pointer-events: auto; }
+  body[data-view="table"] .coach-wrap {
+    display: block; position: fixed; z-index: 60; top: 0; right: 0; bottom: 0; width: min(380px, 64vw); overflow: auto; overscroll-behavior: contain;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) 0;
+    background: var(--panel); border-left: 1px solid var(--line-strong); box-shadow: -24px 0 50px rgba(0, 0, 0, 0.6);
+    transform: translateX(105%); visibility: hidden; transition: transform 0.28s var(--ease), visibility 0s linear 0.28s;
+  }
+  body.drawer-coach .coach-wrap { transform: none; visibility: visible; transition: transform 0.28s var(--ease); }
+  body[data-view="table"] .coach-wrap .coach { border: 0; border-radius: 0; background: transparent; position: static; max-height: none; overflow: visible; padding: 14px 14px 18px; }
+  body[data-view="table"] .coach__close {
+    display: grid; place-items: center; position: sticky; top: 8px; z-index: 2; float: right; margin: 8px 10px -44px 0;
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--raise); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer;
+  }
+  body[data-view="table"].drawer-menu .rail {
+    display: flex; position: fixed; z-index: 60; top: 0; bottom: 0; left: 0; right: auto; width: var(--rail-w); height: 100dvh;
+    flex-direction: column; justify-content: flex-start; overflow: auto;
+    padding: max(10px, env(safe-area-inset-top, 0px)) 8px 10px max(8px, env(safe-area-inset-left, 0px));
+    border-top: 0; border-right: 1px solid var(--line-strong); box-shadow: 24px 0 50px rgba(0, 0, 0, 0.6);
+  }
+  body[data-view="table"].drawer-menu .rail__item { flex: none; padding: 10px 4px; font-size: 0.7rem; }
+  body[data-view="table"].drawer-menu .rail__brand { display: grid; }
+  body[data-view="table"].drawer-menu .rail__item[aria-current="page"]::before { left: -8px; right: auto; top: 12px; bottom: 12px; width: 3px; height: auto; border-radius: 0 3px 3px 0; }
+}
+/* Móviles en horizontal muy estrechos (iPhone SE): fuera la celda «Sube en» */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 700px) {
+  body[data-view="table"] .tbar__cell:has([data-k="next"]) { display: none; }
+  body[data-view="table"] .tbar { gap: 4px 10px; }
+}
+
 /* ==== views.css ==== */
 /* Mesa Final — views.css: informe, estadísticas y herramientas.
    Lenguaje gráfico de retransmisión: rótulos con corte oblicuo, medidores segmentados, cifras enormes y un único acento latón.
@@ -5695,6 +5821,8 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     App.route = r.id;
     const target = r.id === 'jugar' ? (App.run ? 'view-table' : 'view-lobby') : r.view;
     ['view-lobby', 'view-table', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
+    doc.body.dataset.view = target.replace('view-', '');
+    setDrawer(null); // al cambiar de sección se cierran el menú y el coach desplegables
     doc.querySelectorAll('.rail__item').forEach((b) => {
       if (b.dataset.route === r.id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       const badge = $('.badge', b);
@@ -6239,14 +6367,22 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     run.ui = ui;
     const cell = (key, label, opt) => [h('div', { class: 'tbar__cell' + (opt ? ' tbar__cell--opt' : '') }, h('span', { class: 'eyebrow' }, label), h('b', { class: 'num', 'data-k': key }))];
     const tbar = h('div', { class: 'tbar' },
+      h('button', { class: 'tbar__land tbar__menu', type: 'button', 'aria-label': 'Menú', onclick: () => setDrawer('menu') }, h('span'), h('span'), h('span')),
       cell('hand', 'Mano', true), cell('level', 'Nivel'), cell('blinds', 'Ciegas'), cell('next', 'Sube en'), cell('left', 'Quedan'), cell('rank', 'En fichas', true),
       h('span', { class: 'tbar__spacer' }),
-      h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => confirmAbandon(run) }, 'Abandonar'));
+      h('button', { class: 'btn btn--sm tbar__land tbar__coach', type: 'button', 'aria-label': 'Abrir la cabina del coach', onclick: () => setDrawer('coach') }, icon('coach'), h('span', {}, 'Coach')),
+      h('button', { class: 'btn btn--ghost btn--sm tbar__quit', type: 'button', onclick: () => confirmAbandon(run) }, 'Abandonar'));
+    const rotate = UI.lsGet('mf.rotateHint', true) ? h('div', { class: 'rotate-hint', role: 'note' },
+      h('span', { class: 'rotate-hint__icon', 'aria-hidden': 'true' }),
+      h('p', {}, h('b', {}, 'Gira el móvil'), ' para jugar en horizontal: la mesa se ve entera y los botones quedan a mano.'),
+      h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: (e) => { UI.lsSet('mf.rotateHint', false); e.target.closest('.rotate-hint').remove(); } }, 'Entendido')) : null;
     const bar = buildActionBar(run);
     const hist = h('details', { class: 'hist panel' }, h('summary', {}, 'Historial de la mano'), h('div', { class: 'hist__body' }));
     const coach = h('aside', { class: 'coach panel', 'aria-label': 'Cabina del coach', tabindex: '0' });
     run.dom = { tbar, bar, hist: $('.hist__body', hist), coach, histBox: hist };
-    clear(box).append(h('div', { class: 'tview' }, h('div', { class: 'tview__main' }, tbar, ui.el, bar.el, hist), coach));
+    const coachClose = h('button', { class: 'coach__close', type: 'button', 'aria-label': 'Cerrar el coach', onclick: () => setDrawer(null) }, '×');
+    clear(box).append(h('div', { class: 'tview' }, h('div', { class: 'tview__main' }, rotate, tbar, ui.el, bar.el, hist), h('div', { class: 'coach-wrap' }, coachClose, coach)),
+      h('div', { class: 'drawer-scrim', onclick: () => setDrawer(null) }));
     renderCoach(run);
   }
 
@@ -6278,6 +6414,18 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     const order = [null, 'agresivo', 'pasivo', 'solido'];
     run.guesses[seat] = order[(order.indexOf(run.guesses[seat] || null) + 1) % order.length];
     paintRun(run);
+  }
+
+  // Paneles desplegables del modo horizontal: 'menu' (secciones) o 'coach'; null cierra
+  function setDrawer(which) {
+    const b = doc.body;
+    cls(b, 'drawer-menu', which === 'menu');
+    cls(b, 'drawer-coach', which === 'coach');
+  }
+  function onOrientation() {
+    if (!landscape()) setDrawer(null);
+    const run = App.run;
+    if (run && !run.dead && run.dom) { if (!compact()) run.raiseOpen = false; syncBar(run); }
   }
 
   // ---------- Barra de acciones del héroe ----------
@@ -6348,7 +6496,11 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     syncBar(run, null, fromInput);
   }
   // En pantallas pequeñas el primer toque en Subir abre el deslizador y el segundo confirma
-  const compact = () => !!(root.matchMedia && root.matchMedia('(max-width: 760px)').matches);
+  const mq = (q) => !!(root.matchMedia && root.matchMedia(q).matches);
+  // Móvil en horizontal: pantalla baja y apaisada. Tiene su propio diseño de mesa (ver table.css)
+  const LANDSCAPE_Q = '(orientation: landscape) and (max-height: 560px)';
+  const landscape = () => mq(LANDSCAPE_Q);
+  const compact = () => mq('(max-width: 760px)') && !landscape();
   function openRaise(run) { run.armed = true; if (!run.raiseOpen) { run.raiseOpen = true; syncBar(run); } }
   function onRaiseClick(run) {
     if (compact() && !run.raiseOpen) openRaise(run); else confirmRaise(run);
@@ -6433,11 +6585,13 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     run.hintShown = true;
     try { run.session.markHint(); } catch (e) { /* sin sesión */ }
     renderCoach(run);
+    if (landscape()) setDrawer('coach');
     paintRun(run); // la placa del héroe pasa a enseñar también el percentil de su mano
     syncBar(run);
   }
 
   function onKey(e) {
+    if (e.key === 'Escape' && (doc.body.classList.contains('drawer-menu') || doc.body.classList.contains('drawer-coach'))) { setDrawer(null); return; }
     const run = App.run;
     if (!run || run.dead || App.route !== 'jugar' || e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('#modal-root').childElementCount) return;
@@ -6886,6 +7040,10 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     buildRail();
     buildLobby();
     root.addEventListener('hashchange', route);
+    if (root.matchMedia) {
+      const m = root.matchMedia(LANDSCAPE_Q);
+      if (m.addEventListener) m.addEventListener('change', onOrientation); else if (m.addListener) m.addListener(onOrientation);
+    }
     doc.addEventListener('keydown', onKey);
     route();
     updateStoreIndicator();

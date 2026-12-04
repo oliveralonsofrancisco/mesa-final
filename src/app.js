@@ -105,6 +105,8 @@
     App.route = r.id;
     const target = r.id === 'jugar' ? (App.run ? 'view-table' : 'view-lobby') : r.view;
     ['view-lobby', 'view-table', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
+    doc.body.dataset.view = target.replace('view-', '');
+    setDrawer(null); // al cambiar de sección se cierran el menú y el coach desplegables
     doc.querySelectorAll('.rail__item').forEach((b) => {
       if (b.dataset.route === r.id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       const badge = $('.badge', b);
@@ -649,14 +651,22 @@
     run.ui = ui;
     const cell = (key, label, opt) => [h('div', { class: 'tbar__cell' + (opt ? ' tbar__cell--opt' : '') }, h('span', { class: 'eyebrow' }, label), h('b', { class: 'num', 'data-k': key }))];
     const tbar = h('div', { class: 'tbar' },
+      h('button', { class: 'tbar__land tbar__menu', type: 'button', 'aria-label': 'Menú', onclick: () => setDrawer('menu') }, h('span'), h('span'), h('span')),
       cell('hand', 'Mano', true), cell('level', 'Nivel'), cell('blinds', 'Ciegas'), cell('next', 'Sube en'), cell('left', 'Quedan'), cell('rank', 'En fichas', true),
       h('span', { class: 'tbar__spacer' }),
-      h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => confirmAbandon(run) }, 'Abandonar'));
+      h('button', { class: 'btn btn--sm tbar__land tbar__coach', type: 'button', 'aria-label': 'Abrir la cabina del coach', onclick: () => setDrawer('coach') }, icon('coach'), h('span', {}, 'Coach')),
+      h('button', { class: 'btn btn--ghost btn--sm tbar__quit', type: 'button', onclick: () => confirmAbandon(run) }, 'Abandonar'));
+    const rotate = UI.lsGet('mf.rotateHint', true) ? h('div', { class: 'rotate-hint', role: 'note' },
+      h('span', { class: 'rotate-hint__icon', 'aria-hidden': 'true' }),
+      h('p', {}, h('b', {}, 'Gira el móvil'), ' para jugar en horizontal: la mesa se ve entera y los botones quedan a mano.'),
+      h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: (e) => { UI.lsSet('mf.rotateHint', false); e.target.closest('.rotate-hint').remove(); } }, 'Entendido')) : null;
     const bar = buildActionBar(run);
     const hist = h('details', { class: 'hist panel' }, h('summary', {}, 'Historial de la mano'), h('div', { class: 'hist__body' }));
     const coach = h('aside', { class: 'coach panel', 'aria-label': 'Cabina del coach', tabindex: '0' });
     run.dom = { tbar, bar, hist: $('.hist__body', hist), coach, histBox: hist };
-    clear(box).append(h('div', { class: 'tview' }, h('div', { class: 'tview__main' }, tbar, ui.el, bar.el, hist), coach));
+    const coachClose = h('button', { class: 'coach__close', type: 'button', 'aria-label': 'Cerrar el coach', onclick: () => setDrawer(null) }, '×');
+    clear(box).append(h('div', { class: 'tview' }, h('div', { class: 'tview__main' }, rotate, tbar, ui.el, bar.el, hist), h('div', { class: 'coach-wrap' }, coachClose, coach)),
+      h('div', { class: 'drawer-scrim', onclick: () => setDrawer(null) }));
     renderCoach(run);
   }
 
@@ -688,6 +698,18 @@
     const order = [null, 'agresivo', 'pasivo', 'solido'];
     run.guesses[seat] = order[(order.indexOf(run.guesses[seat] || null) + 1) % order.length];
     paintRun(run);
+  }
+
+  // Paneles desplegables del modo horizontal: 'menu' (secciones) o 'coach'; null cierra
+  function setDrawer(which) {
+    const b = doc.body;
+    cls(b, 'drawer-menu', which === 'menu');
+    cls(b, 'drawer-coach', which === 'coach');
+  }
+  function onOrientation() {
+    if (!landscape()) setDrawer(null);
+    const run = App.run;
+    if (run && !run.dead && run.dom) { if (!compact()) run.raiseOpen = false; syncBar(run); }
   }
 
   // ---------- Barra de acciones del héroe ----------
@@ -758,7 +780,11 @@
     syncBar(run, null, fromInput);
   }
   // En pantallas pequeñas el primer toque en Subir abre el deslizador y el segundo confirma
-  const compact = () => !!(root.matchMedia && root.matchMedia('(max-width: 760px)').matches);
+  const mq = (q) => !!(root.matchMedia && root.matchMedia(q).matches);
+  // Móvil en horizontal: pantalla baja y apaisada. Tiene su propio diseño de mesa (ver table.css)
+  const LANDSCAPE_Q = '(orientation: landscape) and (max-height: 560px)';
+  const landscape = () => mq(LANDSCAPE_Q);
+  const compact = () => mq('(max-width: 760px)') && !landscape();
   function openRaise(run) { run.armed = true; if (!run.raiseOpen) { run.raiseOpen = true; syncBar(run); } }
   function onRaiseClick(run) {
     if (compact() && !run.raiseOpen) openRaise(run); else confirmRaise(run);
@@ -843,11 +869,13 @@
     run.hintShown = true;
     try { run.session.markHint(); } catch (e) { /* sin sesión */ }
     renderCoach(run);
+    if (landscape()) setDrawer('coach');
     paintRun(run); // la placa del héroe pasa a enseñar también el percentil de su mano
     syncBar(run);
   }
 
   function onKey(e) {
+    if (e.key === 'Escape' && (doc.body.classList.contains('drawer-menu') || doc.body.classList.contains('drawer-coach'))) { setDrawer(null); return; }
     const run = App.run;
     if (!run || run.dead || App.route !== 'jugar' || e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('#modal-root').childElementCount) return;
@@ -1296,6 +1324,10 @@
     buildRail();
     buildLobby();
     root.addEventListener('hashchange', route);
+    if (root.matchMedia) {
+      const m = root.matchMedia(LANDSCAPE_Q);
+      if (m.addEventListener) m.addEventListener('change', onOrientation); else if (m.addListener) m.addListener(onOrientation);
+    }
     doc.addEventListener('keydown', onKey);
     route();
     updateStoreIndicator();
