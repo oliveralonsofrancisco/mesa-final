@@ -13,6 +13,13 @@ de cada jugada; al terminar, un informe evalúa tus decisiones y las suma a tus 
 - **Coach de EV.** En cada decisión muestra tu equity contra los rangos estimados de los rivales, las pot odds, las outs
   y el EV de retirarte, pagar o subir, con la opción óptima marcada. Tiene tres modos: siempre visible, a petición o
   examen (sin ayuda durante la partida).
+- **Entrenar (gimnasio de póker).** Ejercicios sacados de manos reales: la app simula torneos con los bots, elige
+  decisiones con una respuesta clara y el coach corrige la tuya con el EV de cada opción. Incluye:
+  - **reto diario**: las mismas 10 manos para todos cada día, con racha y puntos extra;
+  - **plan personalizado** con tus fugas;
+  - **temas**: preflop, push/fold, pagar o retirarse, proyectos, valor y river;
+  - **repaso de los errores** más caros de tus torneos;
+  - **nivel** de Novato a Leyenda, que sube con los aciertos y baja con los errores.
 - **Informe final.** Nota de A+ a E, precisión, BB perdidas frente al juego óptimo, gráfico de fichas, fugas, tus
   errores más caros con el porqué de cada uno y tu estilo (VPIP, PFR, AF). La nota mide tus decisiones, no la suerte.
 - **Estadísticas globales.** Torneos, victorias, ITM, ROI, nota media, tendencias e historial.
@@ -35,6 +42,7 @@ JavaScript sin dependencias ni frameworks. `node build.js` lo junta todo en un �
 | `src/game.js` | Reglas del torneo: ciegas y antes, orden de acción, subidas mínimas, all-in, eliminaciones |
 | `src/ai.js` | Bots (perfil = estilo, skill = calidad) y el análisis de EV del coach |
 | `src/coach.js` | Registro de decisiones, informe final, fugas y estadísticas agregadas |
+| `src/train.js`, `src/train-ui.js` | Modo entrenamiento: generador de ejercicios, corrección, nivel, reto diario, plan y repaso |
 | `src/store.js` | Guardado (localStorage, o la base de datos del artifact en claude.ai) |
 | `src/ui-kit.js`, `src/views.js`, `src/app.js` | Interfaz: mesa, lobby, coach, informe, estadísticas, herramientas |
 | `src/sw.js`, `manifest.webmanifest`, `pwa/` | App instalable (PWA): service worker sin conexión, manifiesto e iconos (`node pwa/make-icons.js`) |
@@ -43,7 +51,7 @@ JavaScript sin dependencias ni frameworks. `node build.js` lo junta todo en un �
 ```sh
 npm install        # solo hace falta para las pruebas de interfaz (playwright-core)
 npm run build      # genera index.html, sw.js y dist/
-npm test           # 17 baterías: motor, reglas, bots, coach, simulación de 150 torneos e interfaz
+npm test           # 20 baterías: motor, reglas, bots, coach, simulación de 150 torneos e interfaz
 ```
 
 Las pruebas de interfaz usan Chromium headless. Si no está en la ruta por defecto de Playwright, indícala con

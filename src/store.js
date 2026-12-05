@@ -8,7 +8,7 @@
   'use strict';
   const PK = (root.PK = root.PK || {});
 
-  const KEYS = { reports: 'mf.reports', settings: 'mf.settings', progress: 'mf.progress' };
+  const KEYS = { reports: 'mf.reports', settings: 'mf.settings', progress: 'mf.progress', training: 'mf.training' };
   const MAX_DOC_BYTES = 200 * 1024; // margen bajo el límite de 256 KiB por documento
   // Códigos de error de db tras los que la nube ya no sirve en esta carga de página
   const DEAD_CODES = ['revoked', 'not_granted', 'capability_disabled', 'capability_removed'];
@@ -116,6 +116,7 @@
     });
   }
   const collection = () => ctx.db.doc('data/users/' + ctx.uid + '/profile').collection('tournaments');
+  const trainingDoc = () => ctx.db.doc('data/users/' + ctx.uid + '/profile').collection('training').doc('state');
   // Los ids de documento solo admiten letras, cifras y _ - . ~ : @ +
   const docId = (id) => {
     const s = String(id).replace(/[^A-Za-z0-9_\-.~:@+]/g, '_').slice(0, 200);
@@ -286,6 +287,34 @@
         toast('No se han podido borrar todos los informes de tu cuenta. Inténtalo de nuevo más tarde.', 'bad');
         return false;
       }
+    },
+
+    // Progreso de entrenamiento (nivel, racha, reto diario): un documento por persona, en la nube y en local.
+    // Gana la copia con `updatedAt` más reciente; si la local era más nueva, se sube.
+    async getTraining() {
+      const local = lsRead(KEYS.training, null);
+      await Store.init();
+      if (!cloudReady()) return local ? clone(local) : null;
+      try {
+        const snap = await enqueue(() => cloudCall(() => trainingDoc().get()));
+        const cloud = snap && snap.exists ? snap.data() : null;
+        if (cloud && (!local || (cloud.updatedAt || 0) >= (local.updatedAt || 0))) { lsWrite(KEYS.training, cloud); return clone(cloud); }
+        if (local) enqueue(() => cloudCall(() => trainingDoc().set(clone(local)), { silent: true })).catch(() => {});
+        return local ? clone(local) : null;
+      } catch (e) {
+        return local ? clone(local) : null;
+      }
+    },
+    async saveTraining(st) {
+      const res = { local: false, cloud: false };
+      if (!st) return res;
+      const data = clone(Object.assign({}, st, { updatedAt: Date.now() }));
+      res.local = lsWrite(KEYS.training, data);
+      await Store.init();
+      if (cloudReady()) {
+        try { await enqueue(() => cloudCall(() => trainingDoc().set(data), { silent: true })); res.cloud = true; } catch (e) { /* queda la copia local */ }
+      }
+      return res;
     },
 
     // Ajustes (solo en este navegador). saveSettings fusiona con lo guardado.

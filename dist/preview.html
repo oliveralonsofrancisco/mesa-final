@@ -1493,12 +1493,169 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   .vw-cam__eq { padding-inline: 22px 20px; }
 }
 
+/* ==== train.css ==== */
+/* Mesa Final — Entrenar: portada (nivel, reto diario, plan, temas, repaso) y el entrenador de ejercicios */
+.trn { display: grid; gap: 34px; min-width: 0; }
+.trn .brass { color: var(--brass); }
+.trn h2 { font-size: var(--t-xl); }
+.trn__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.trn__sec { display: grid; gap: 14px; }
+.trn__sechead { display: grid; gap: 4px; }
+.trn__sechead p { max-width: 70ch; }
+.trn__empty { padding: 20px 22px; display: grid; gap: 14px; color: var(--ink-2); }
+
+/* Cargando: tres dorsos que se barajan */
+.trn--loading { min-height: 50vh; place-content: center; justify-items: center; gap: 18px; }
+.trn__shuffle { display: flex; }
+.trn__shuffle .pk-card { margin-left: -18px; animation: trn-shuffle 1.1s var(--ease) infinite alternate; }
+.trn__shuffle .pk-card:nth-child(2) { animation-delay: 0.15s; }
+.trn__shuffle .pk-card:nth-child(3) { animation-delay: 0.3s; }
+@keyframes trn-shuffle { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-14px) rotate(6deg); } }
+.trn__prog { color: var(--brass); font-size: 1.3rem; }
+
+/* Portada: reto diario + nivel */
+.trn__top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+.trn__daily {
+  position: relative; display: grid; align-content: start; gap: 14px; padding: 30px 32px 32px; border-radius: var(--r-l); overflow: hidden;
+  border: 1px solid rgba(226, 179, 84, 0.35);
+  background:
+    radial-gradient(ellipse 70% 60% at 70% 30%, rgba(255, 246, 216, 0.14), transparent 70%),
+    radial-gradient(ellipse at 60% 40%, var(--felt-hi) 0%, var(--felt) 45%, var(--felt-lo) 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 0 80px rgba(0, 0, 0, 0.45), var(--shadow-1);
+}
+.trn__daily h2 { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 0.9; }
+.trn__daily .btn { justify-self: start; margin-top: 4px; }
+.trn__daily .muted, .trn__dailytxt { color: rgba(238, 241, 243, 0.82); max-width: 46ch; }
+.trn__corner { position: absolute; width: 26px; height: 26px; border: 0 solid var(--brass); opacity: 0.85; }
+.trn__corner.c1 { left: 12px; top: 12px; border-left-width: 2px; border-top-width: 2px; }
+.trn__corner.c2 { right: 12px; top: 12px; border-right-width: 2px; border-top-width: 2px; }
+.trn__corner.c3 { left: 12px; bottom: 12px; border-left-width: 2px; border-bottom-width: 2px; }
+.trn__corner.c4 { right: 12px; bottom: 12px; border-right-width: 2px; border-bottom-width: 2px; }
+.trn__dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.trn__dots i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.trn__dots i.is-ok { background: var(--good); box-shadow: 0 0 10px rgba(79, 210, 138, 0.5); }
+.trn__dots i.is-ko { background: var(--bad); }
+.trn__dots i.is-now { background: var(--brass); box-shadow: 0 0 0 3px var(--brass-wash), 0 0 12px rgba(226, 179, 84, 0.6); }
+
+.trn__level { display: grid; align-content: start; gap: 12px; padding: 24px 26px; }
+.trn__rank { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.trn__rankname { font-size: clamp(2rem, 3.6vw, 2.8rem); }
+.trn__rating { font-size: clamp(2.4rem, 4.4vw, 3.4rem); color: var(--brass); text-shadow: 0 0 24px rgba(226, 179, 84, 0.35); }
+.trn__bar { height: 8px; border-radius: 4px; background: var(--booth); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.trn__bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--brass-lo), var(--brass), var(--brass-hi)); box-shadow: 0 0 12px rgba(226, 179, 84, 0.5); }
+.trn__next { font-size: var(--t-s); }
+.trn__spark { margin: 2px -4px 0; }
+.trn__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.trn__kpis div { display: grid; gap: 3px; }
+.trn__kpis dd { margin: 0; font-size: 1.35rem; font-weight: 700; }
+
+/* Plan */
+.trn__plan { display: grid; gap: 16px; padding: 18px 22px 22px; }
+.trn__plan .btn { justify-self: start; }
+.trn__leaks { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.trn__leaks li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.trn__leaks li:last-child { border-bottom: 0; }
+.trn__leakn { font-size: 2rem; color: var(--brass); }
+.trn__leaks b { font: 700 1.1rem var(--f-cond); letter-spacing: 0.03em; text-transform: uppercase; }
+.trn__leaks p { margin-top: 2px; font-size: var(--t-s); max-width: 72ch; }
+
+/* Temas */
+.trn__themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.trn__theme {
+  display: grid; gap: 6px; align-content: start; text-align: left; padding: 16px 18px; min-height: 128px;
+  border-radius: var(--r-m); border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer;
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease), transform 0.12s var(--ease);
+}
+.trn__theme:hover { border-color: var(--brass-lo); background: linear-gradient(180deg, var(--brass-wash), var(--panel) 70%); transform: translateY(-2px); }
+.trn__theme b { font: 800 1.35rem/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.trn__theme span { font-size: var(--t-s); line-height: 1.35; }
+.trn__theme em { margin-top: auto; font-style: normal; font-size: var(--t-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); }
+
+/* Repaso */
+.trn__review { display: grid; gap: 14px; padding: 14px 22px 22px; }
+.trn__review .btn { justify-self: start; }
+.trn__revlist { list-style: none; margin: 0; padding: 0; display: grid; }
+.trn__revlist li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.trn__revlist li.is-done { opacity: 0.6; }
+.trn__revcards { display: inline-flex; gap: 2px; }
+
+/* ---------- Entrenador ---------- */
+.trn-run__view { align-items: start; }
+.trn-run__bar { gap: 8px 22px; }
+.trn__dots--run i { width: 12px; height: 12px; }
+.trn-run__lvl b { color: var(--brass); }
+.trn-run__sit { display: grid; gap: 4px; padding: 4px 4px 0; }
+.trn-run__q { font: 800 clamp(1.6rem, 2.6vw, 2.2rem)/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.trn-run__sit .muted { font-size: 1.02rem; max-width: 80ch; }
+.trn-run__opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.trn-opt { min-height: 58px; padding: 8px 12px; font-size: 1.05rem; line-height: 1.15; text-align: center; gap: 10px; }
+.trn-opt .kbd { flex: none; }
+.trn-opt:disabled { opacity: 0.45; }
+.trn-opt.is-mine { opacity: 1; box-shadow: 0 0 0 2px var(--ink-2); }
+.trn-opt.is-best { opacity: 1; border-color: var(--brass); color: var(--brass-hi); background: var(--brass-wash); box-shadow: 0 0 0 2px var(--brass), 0 0 22px rgba(226, 179, 84, 0.35); }
+.trn-next { justify-self: end; min-width: 240px; }
+.trn-next .kbd { margin-left: 8px; }
+.trn-verdict {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-radius: var(--r-m);
+  border: 1px solid var(--line-strong); background: var(--panel); animation: trn-in 0.35s var(--ease) both;
+}
+.trn-verdict > div { display: grid; gap: 2px; }
+.trn-verdict b { font: 800 1.6rem/1 var(--f-display); text-transform: uppercase; }
+.trn-verdict.is-good { border-color: rgba(79, 210, 138, 0.5); background: linear-gradient(90deg, var(--good-wash), var(--panel) 70%); }
+.trn-verdict.is-good b { color: var(--good); }
+.trn-verdict.is-warn { border-color: rgba(255, 159, 77, 0.5); background: linear-gradient(90deg, var(--warn-wash), var(--panel) 70%); }
+.trn-verdict.is-warn b { color: var(--warn); }
+.trn-verdict.is-bad { border-color: rgba(255, 103, 103, 0.5); background: linear-gradient(90deg, var(--bad-wash), var(--panel) 70%); }
+.trn-verdict.is-bad b { color: var(--bad); }
+.trn-verdict__pts { font-size: 1.6rem; font-weight: 700; }
+@keyframes trn-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Ficha de un error de torneo (repaso) */
+.trn-card { display: grid; gap: 18px; padding: 26px 28px; border-radius: var(--r-l); border: 1px solid var(--line); background: radial-gradient(ellipse at 70% 0%, rgba(27, 128, 98, 0.35), transparent 60%), var(--panel); }
+.trn-card__cards { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
+.trn-card__cards > div { display: grid; gap: 8px; }
+.trn-card__pre { font: 600 1.1rem var(--f-cond); color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.08em; padding-bottom: 20px; }
+.trn-card__stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.trn-card__stats div { display: grid; gap: 3px; }
+.trn-card__stats dd { margin: 0; font: 700 1.2rem var(--f-cond); }
+
+/* Resultado de la tanda */
+.trn-end { justify-items: center; }
+.trn-end__card { width: min(100%, 760px); display: grid; gap: 16px; padding: 30px 32px; }
+.trn-end__score { font-size: clamp(3rem, 8vw, 5.4rem); }
+.trn-end__score b { color: var(--brass); text-shadow: 0 0 30px rgba(226, 179, 84, 0.35); }
+.trn-end__score span { color: var(--ink-2); }
+.trn-end__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.trn-end__list li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: var(--t-s); }
+
+@media (max-width: 1100px) {
+  .trn__top { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .trn { gap: 26px; }
+  .trn__daily { padding: 24px 22px; }
+  .trn__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trn__leaks li { grid-template-columns: 30px minmax(0, 1fr); }
+  .trn__leaks li .pill { grid-column: 2; justify-self: start; }
+  .trn-card__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trn-run__opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trn-next { justify-self: stretch; }
+  .trn-end__list li { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .trn-end__list li > span:nth-child(2) { display: none; }
+  .trn-run .tview { padding-bottom: 20px; }
+  .trn-run__bar .trn__dots--run { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trn__shuffle .pk-card, .trn-verdict { animation: none; }
+}
+
 </style>
 <div id="app" class="app">
   <nav class="rail" id="rail" aria-label="Secciones"></nav>
   <main class="stage" id="stage">
     <section id="view-lobby" class="view" hidden></section>
     <section id="view-table" class="view" hidden></section>
+    <section id="view-train" class="view" hidden></section>
     <section id="view-report" class="view" hidden></section>
     <section id="view-stats" class="view" hidden></section>
     <section id="view-tools" class="view" hidden></section>
@@ -4095,6 +4252,325 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
+/* ==== train.js ==== */
+/* Mesa Final — train.js
+ * Modo entrenamiento: ejercicios sacados de manos reales (torneos simulados con los bots y analizados por el coach),
+ * plan según tus fugas, reto diario con semilla por fecha, nivel con puntuación tipo Elo y repaso de tus errores.
+ * Sin DOM: se puede probar en Node.
+ */
+(function (root) {
+  'use strict';
+  const PK = (root.PK = root.PK || {});
+  const E = () => PK.Engine;
+  const AI = () => PK.AI;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const AGGRESSIVE = new Set(['bet', 'raise', 'allin']);
+
+  // ---------- Niveles ----------
+  const RANKS = [
+    { min: 0, name: 'Novato' },
+    { min: 900, name: 'Aficionado' },
+    { min: 1100, name: 'Regular' },
+    { min: 1300, name: 'Grinder' },
+    { min: 1500, name: 'Tiburón' },
+    { min: 1700, name: 'Leyenda' },
+  ];
+  function rankOf(rating) {
+    let i = 0;
+    while (i + 1 < RANKS.length && rating >= RANKS[i + 1].min) i++;
+    const cur = RANKS[i], next = RANKS[i + 1] || null;
+    const progress = next ? clamp((rating - cur.min) / (next.min - cur.min), 0, 1) : 1;
+    return { name: cur.name, min: cur.min, next: next ? next.name : null, nextMin: next ? next.min : null, progress, index: i };
+  }
+
+  // ---------- Temas de ejercicios ----------
+  // test(spot) decide si un ejercicio pertenece al tema
+  const THEMES = {
+    mix: { label: 'Variado', desc: 'Un poco de todo, como en una mesa real.', test: () => true },
+    preflop: { label: 'Preflop', desc: 'Abrir, pagar o resubir antes del flop con stacks normales.', test: (s) => s.street === 'preflop' && s.effBB > 15 },
+    short: { label: 'Push / fold', desc: 'Con 15 BB o menos: all-in o retirarse, sin término medio.', test: (s) => s.street === 'preflop' && s.effBB <= 15 },
+    facing: { label: '¿Pagas o te retiras?', desc: 'Después del flop, con una apuesta delante.', test: (s) => s.street !== 'preflop' && s.toCall > 0 },
+    draws: { label: 'Proyectos', desc: 'Color o escalera por ligar: cuándo pagar, cuándo semifarolear.', test: (s) => s.draw >= 2 && (s.street === 'flop' || s.street === 'turn') },
+    value: { label: 'Apostar por valor', desc: 'Tienes buena mano: cuánto y cuándo cobrar.', test: (s) => s.street !== 'preflop' && s.made >= 3 },
+    river: { label: 'River', desc: 'La última decisión: valor, farol o pagar.', test: (s) => s.street === 'river' },
+  };
+  // Qué fuga entrena cada ejercicio (las claves de PK.Coach.LEAKS)
+  function leaksOf(s) {
+    const out = [];
+    const best = s.bestType;
+    const aggBest = AGGRESSIVE.has(best);
+    if (s.street === 'preflop') {
+      if (best === 'fold' && s.topPct < 0.65) out.push('preflop_loose');
+      if (best !== 'fold' && best !== 'check') out.push('preflop_tight');
+    } else if (s.toCall > 0) {
+      if (best === 'fold') out.push('call_too_loose');
+      else out.push('fold_too_much');
+      if (aggBest && s.made >= 4) out.push('missed_value');
+    } else {
+      if (aggBest && s.made >= 3) out.push('missed_value');
+      if (best === 'check' && s.made <= 1 && s.draw < 2) out.push('over_bluff');
+    }
+    if (s.draw >= 2 && s.street !== 'river' && aggBest) out.push('passive_draw');
+    if (s.sizing) out.push('bad_sizing');
+    return out;
+  }
+
+  // ---------- Generador de ejercicios ----------
+  // Configuraciones de mesa para variar la profundidad de stacks (en BB) y el número de rivales
+  const TABLES = [
+    { numBots: 5, startStack: 1500, startBB: 50, difficulty: 'normal' }, // 30 BB
+    { numBots: 5, startStack: 3000, startBB: 50, difficulty: 'dificil' }, // 60 BB
+    { numBots: 3, startStack: 1500, startBB: 100, difficulty: 'normal' }, // 15 BB
+    { numBots: 5, startStack: 1000, startBB: 100, difficulty: 'dificil' }, // 10 BB
+    { numBots: 2, startStack: 2000, startBB: 50, difficulty: 'normal' }, // 40 BB, 3 jugadores
+  ];
+
+  // Convierte un turno del héroe en un ejercicio, o null si no enseña nada (respuesta ambigua o demasiado obvia)
+  function makeSpot(view, rng, iters) {
+    const an = AI().analyze(view, 0, { iters: iters || 2500, rng, useProfiles: true });
+    const opts = an.options || [];
+    if (opts.length < 2) return null;
+    const bb = an.bb || view.bb || 1;
+    const sorted = opts.slice().sort((a, b) => b.ev - a.ev);
+    const best = sorted[0], second = sorted[1];
+    const gapBB = (best.ev - second.ev) / bb;
+    if (gapBB < 0.25) return null; // varias opciones casi iguales: no hay una respuesta clara que enseñar
+    const hero = view.players[0];
+    const topPct = E().topPct(hero.hole[0], hero.hole[1]);
+    const strength = an.strength || {};
+    const effBB = Math.min(hero.stack + hero.bet, Math.max(...view.players.filter((p, i) => i !== 0 && !p.out && !p.folded && p.inHand).map((p) => p.stack + p.bet), 0)) / bb;
+    // Basura preflop sin apuesta delante: obvia, se queda una de cada seis
+    if (an.street === 'preflop' && best.type === 'fold' && an.toCall <= bb && topPct > 0.5 && rng() > 0.16) return null;
+    if (best.type === 'check' && an.toCall === 0 && gapBB < 0.6 && rng() > 0.4) return null;
+    const aggOpts = opts.filter((o) => AGGRESSIVE.has(o.type));
+    const sizing = AGGRESSIVE.has(best.type) && aggOpts.length >= 2 && (best.ev - Math.min(...aggOpts.map((o) => o.ev))) / bb >= 0.4;
+    const spot = {
+      id: 's' + Math.floor(rng() * 1e9).toString(36) + (view.handNo || 0),
+      view, analysis: an,
+      street: an.street, position: an.position, toCall: an.toCall, pot: an.pot, bb,
+      effBB: Math.round(effBB * 10) / 10, topPct, made: strength.made || 0, draw: strength.draw || 0,
+      bestKey: best.key, bestType: best.type, gapBB: Math.round(gapBB * 100) / 100, sizing,
+      difficulty: gapBB >= 3 ? 1 : gapBB >= 1 ? 2 : 3, // 1 fácil, 2 media, 3 difícil
+    };
+    spot.leaks = leaksOf(spot);
+    spot.themes = Object.keys(THEMES).filter((k) => k !== 'mix' && THEMES[k].test(spot));
+    return spot;
+  }
+
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+
+  // Juega torneos de bots (el héroe también lo lleva la IA) y recoge ejercicios de sus turnos.
+  // opts: {count, seed, accept(spot) → bool, maxMs, onProgress(n), signal:{cancelled}}
+  async function generate(opts) {
+    const want = opts.count || 10;
+    const rng = E().makeRng((opts.seed >>> 0) || 1);
+    const accept = opts.accept || (() => true);
+    const maxMs = opts.maxMs || 9000;
+    const t0 = Date.now();
+    const found = [], spare = [];
+    let round = 0;
+    while (found.length < want && Date.now() - t0 < maxMs) {
+      if (opts.signal && opts.signal.cancelled) break;
+      const cfg = Object.assign({}, (opts.tables || TABLES)[round % (opts.tables || TABLES).length]);
+      round++;
+      const tSeed = Math.floor(rng() * 4294967296) >>> 0;
+      const bots = AI().makeBots(cfg.numBots, cfg.difficulty, rng);
+      const t = new PK.Game.Tournament({ seed: tSeed, heroName: 'Tú', numBots: cfg.numBots, startStack: cfg.startStack, startBB: cfg.startBB, blindSpeed: 'rapido', bots, hiddenProfiles: false, difficulty: cfg.difficulty },
+        { decide: (view, seat) => AI().decide(view, seat, { rng, difficulty: cfg.difficulty }) });
+      let events = 0, hands = 0;
+      for (;;) {
+        const ev = t.advance();
+        if (!ev || ev.type === 'tournamentEnd') break;
+        if (ev.type === 'handEnd' && ++hands >= 14) break; // pocas manos por torneo: más variedad de mesas
+        if (ev.type === 'heroTurn') {
+          const view = t.getView(0);
+          if (rng() < (opts.sampleRate || 0.6)) {
+            const spot = makeSpot(JSON.parse(JSON.stringify(view)), rng, opts.iters);
+            if (spot) {
+              if (accept(spot)) { found.push(spot); if (opts.onProgress) opts.onProgress(found.length); }
+              else spare.push(spot);
+              if (found.length >= want) break;
+            }
+          }
+          // El héroe sigue jugando con la IA (perfil sólido y skill alta) para que la partida avance de forma realista
+          const hv = t.getView(0);
+          hv.players[0].profile = 'solido';
+          hv.players[0].skill = 0.9;
+          t.act(0, AI().decide(hv, 0, { rng, difficulty: cfg.difficulty }));
+        }
+        if (++events % 60 === 0) await tick();
+      }
+      await tick();
+    }
+    return { spots: found, spare };
+  }
+
+  // Variado equilibrado: como mucho un 40 % de preflop y al menos algún river y alguna apuesta delante
+  function mixAccept() {
+    const n = { total: 0, preflop: 0 };
+    return (spot) => {
+      if (spot.street === 'preflop' && n.preflop >= Math.max(2, Math.ceil((n.total + 1) * 0.4))) return false;
+      n.total++;
+      if (spot.street === 'preflop') n.preflop++;
+      return true;
+    };
+  }
+
+  // ---------- Corrección ----------
+  // Misma tolerancia que el coach: correcta si su EV está a menos de máx(0,1 BB, 2 % del bote) de la óptima
+  function score(spot, optionKey) {
+    const an = spot.analysis;
+    const opt = an.options.find((o) => o.key === optionKey);
+    const best = an.options.find((o) => o.key === an.bestKey) || an.options[0];
+    const bb = an.bb || 1;
+    let tol = Math.max(0.1 * bb, 0.02 * an.pot);
+    if (AGGRESSIVE.has(opt.type) && AGGRESSIVE.has(best.type)) tol = Math.max(tol, 0.2 * Math.max(0, best.ev));
+    const correct = opt.ev >= best.ev - tol;
+    const evLoss = correct ? 0 : best.ev - opt.ev;
+    return {
+      correct, chosen: { type: opt.type, to: opt.to, label: opt.label },
+      chosenEV: opt.ev, bestEV: best.ev, bestLabel: best.label, bestType: best.type,
+      evLoss, evLossBB: Math.round((evLoss / bb) * 100) / 100,
+    };
+  }
+
+  // ---------- Progreso ----------
+  function newState() {
+    return {
+      v: 1, rating: 1000, best: 1000, answered: 0, correct: 0, evLostBB: 0,
+      streak: { days: 0, last: null },
+      daily: null, // {date, done, score, total, answers:[bool]}
+      history: [], // [{t, rating}] últimas 120
+      byLeak: {}, // {leak: {n, correct}}
+      byTheme: {}, // {theme: {n, correct}}
+      reviewed: {}, // {id: {n, mastered}}
+      updatedAt: 0,
+    };
+  }
+  function normalize(st) {
+    const base = newState();
+    if (!st || typeof st !== 'object') return base;
+    return Object.assign(base, st, { streak: Object.assign(base.streak, st.streak || {}) });
+  }
+  // Puntos por respuesta: acertar da más cuanto más difícil; fallar quita según lo que cuesta el error
+  function ratingDelta(spot, res) {
+    if (res.correct) return Math.round(6 + 2 * ((spot.difficulty || 2) - 1));
+    return -Math.round(clamp(5 + 3 * res.evLossBB, 5, 20));
+  }
+  function applyAnswer(st, spot, res, ctx) {
+    const delta = ratingDelta(spot, res);
+    st.rating = Math.max(0, st.rating + delta);
+    st.best = Math.max(st.best, st.rating);
+    st.answered++;
+    if (res.correct) st.correct++;
+    st.evLostBB = Math.round((st.evLostBB + res.evLossBB) * 100) / 100;
+    for (const l of spot.leaks || []) { const b = st.byLeak[l] || (st.byLeak[l] = { n: 0, correct: 0 }); b.n++; if (res.correct) b.correct++; }
+    for (const th of spot.themes || []) { const b = st.byTheme[th] || (st.byTheme[th] = { n: 0, correct: 0 }); b.n++; if (res.correct) b.correct++; }
+    st.history.push({ t: (ctx && ctx.now) || Date.now(), rating: st.rating });
+    if (st.history.length > 120) st.history.splice(0, st.history.length - 120);
+    return delta;
+  }
+
+  // ---------- Reto diario ----------
+  const DAILY_SIZE = 10;
+  function dayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  const dailySeed = (key) => Number(String(key).replace(/-/g, '')) * 2654435761 >>> 0;
+  function prevDay(key) {
+    const [y, m, d] = key.split('-').map(Number);
+    return dayKey(new Date(y, m - 1, d - 1));
+  }
+  // Cierra el reto del día: racha y bonus. Devuelve el bonus de puntos.
+  function finishDaily(st, key, answers) {
+    const scoreN = answers.filter(Boolean).length;
+    st.daily = { date: key, done: true, score: scoreN, total: answers.length, answers };
+    st.streak.days = st.streak.last === prevDay(key) ? st.streak.days + 1 : st.streak.last === key ? st.streak.days : 1;
+    st.streak.last = key;
+    const bonus = scoreN >= 9 ? 25 : scoreN >= 7 ? 15 : scoreN >= 5 ? 5 : 0;
+    st.rating += bonus;
+    st.best = Math.max(st.best, st.rating);
+    return bonus;
+  }
+  // Racha viva: el último reto fue hoy o ayer
+  function streakAlive(st, key) {
+    key = key || dayKey();
+    return st.streak.last === key || st.streak.last === prevDay(key) ? st.streak.days : 0;
+  }
+
+  // ---------- Plan personalizado ----------
+  // Las fugas que más BB te cuestan en tus torneos (aggregate de PK.Coach) y, si aún no hay torneos, tus fallos en ejercicios
+  function planFocus(reports, st) {
+    const out = [];
+    const LEAKS = (PK.Coach && PK.Coach.LEAKS) || {};
+    if (reports && reports.length && PK.Coach) {
+      const g = PK.Coach.aggregate(reports);
+      for (const l of g.leaks || []) if (LEAKS[l.key] && out.length < 3) out.push({ key: l.key, label: LEAKS[l.key].label, tip: LEAKS[l.key].tip, count: l.count, evLossBB: l.evLossBB, source: 'torneos' });
+    }
+    if (out.length < 2 && st) {
+      const weak = Object.entries(st.byLeak).filter(([k, b]) => LEAKS[k] && b.n >= 3 && b.correct / b.n < 0.7).sort((a, b) => a[1].correct / a[1].n - b[1].correct / b[1].n);
+      for (const [k, b] of weak) if (!out.some((o) => o.key === k) && out.length < 3) out.push({ key: k, label: LEAKS[k].label, tip: LEAKS[k].tip, count: b.n - b.correct, source: 'ejercicios' });
+    }
+    return out;
+  }
+  // Filtro del plan: la mitad de la fuga principal, el resto de las otras o variado
+  function planAccept(focus) {
+    const keys = focus.map((f) => f.key);
+    let n = 0;
+    return (spot) => {
+      n++;
+      if (!keys.length) return true;
+      const want = n % 2 === 1 ? [keys[0]] : keys;
+      return spot.leaks.some((l) => want.includes(l)) || (n % 5 === 0);
+    };
+  }
+
+  // ---------- Repaso de errores ----------
+  // Los errores más caros de tus torneos (Report.topMistakes), los no dominados primero
+  function reviewItems(reports, st) {
+    const items = [];
+    for (const r of reports || []) {
+      (r.topMistakes || []).forEach((d, i) => {
+        if (!d || !d.options || d.options.length < 2 || !d.hole || d.hole.length < 2) return;
+        const id = (r.id || 'r') + ':' + i;
+        const rv = (st && st.reviewed[id]) || { n: 0, mastered: false };
+        items.push({ id, decision: d, report: { id: r.id, endedAt: r.endedAt, difficulty: r.difficulty }, mastered: !!rv.mastered, tries: rv.n });
+      });
+    }
+    items.sort((a, b) => (a.mastered - b.mastered) || (b.decision.evLossBB || 0) - (a.decision.evLossBB || 0));
+    return items;
+  }
+  // Un error de torneo convertido en ejercicio: las opciones y EV que guardó el coach
+  function reviewSpot(item) {
+    const d = item.decision;
+    const bb = d.bb || 1;
+    const options = d.options.map((o, i) => ({ key: 'o' + i + (o.key ? '-' + o.key : ''), type: o.type, to: o.to, label: o.label, ev: o.ev !== undefined ? o.ev : (o.evBB || 0) * bb, evBB: o.evBB !== undefined ? o.evBB : (o.ev || 0) / bb }));
+    const best = options.slice().sort((a, b) => b.ev - a.ev)[0];
+    return {
+      id: item.id, review: true, decision: d,
+      analysis: { options, bestKey: best.key, bestEV: best.ev, bb, pot: d.pot || 0, toCall: d.toCall || 0, hole: d.hole, board: d.board || [], equity: d.equity, potOdds: d.potOdds, requiredEquity: d.potOdds, street: d.street, position: d.position, notes: d.why ? [d.why] : [] },
+      street: d.street, position: d.position, toCall: d.toCall || 0, pot: d.pot || 0, bb, effBB: d.stackBB,
+      bestKey: best.key, bestType: best.type, leaks: d.leak ? [d.leak] : [], themes: [], difficulty: 2,
+    };
+  }
+  function markReviewed(st, id, correct) {
+    const rv = st.reviewed[id] || (st.reviewed[id] = { n: 0, mastered: false });
+    rv.n++;
+    if (correct) rv.mastered = true;
+  }
+
+  PK.Train = {
+    RANKS, rankOf, THEMES, TABLES, DAILY_SIZE,
+    makeSpot, generate, mixAccept, score, leaksOf,
+    newState, normalize, ratingDelta, applyAnswer,
+    dayKey, dailySeed, prevDay, finishDaily, streakAlive,
+    planFocus, planAccept, reviewItems, reviewSpot, markReviewed,
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PK.Train;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
 /* ==== store.js ==== */
 /* Mesa Final — store.js
  * Persistencia: informes de torneo en la cuenta del usuario (capacidad `db` del artifact, un documento por torneo en
@@ -4106,7 +4582,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   'use strict';
   const PK = (root.PK = root.PK || {});
 
-  const KEYS = { reports: 'mf.reports', settings: 'mf.settings', progress: 'mf.progress' };
+  const KEYS = { reports: 'mf.reports', settings: 'mf.settings', progress: 'mf.progress', training: 'mf.training' };
   const MAX_DOC_BYTES = 200 * 1024; // margen bajo el límite de 256 KiB por documento
   // Códigos de error de db tras los que la nube ya no sirve en esta carga de página
   const DEAD_CODES = ['revoked', 'not_granted', 'capability_disabled', 'capability_removed'];
@@ -4214,6 +4690,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     });
   }
   const collection = () => ctx.db.doc('data/users/' + ctx.uid + '/profile').collection('tournaments');
+  const trainingDoc = () => ctx.db.doc('data/users/' + ctx.uid + '/profile').collection('training').doc('state');
   // Los ids de documento solo admiten letras, cifras y _ - . ~ : @ +
   const docId = (id) => {
     const s = String(id).replace(/[^A-Za-z0-9_\-.~:@+]/g, '_').slice(0, 200);
@@ -4384,6 +4861,34 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
         toast('No se han podido borrar todos los informes de tu cuenta. Inténtalo de nuevo más tarde.', 'bad');
         return false;
       }
+    },
+
+    // Progreso de entrenamiento (nivel, racha, reto diario): un documento por persona, en la nube y en local.
+    // Gana la copia con `updatedAt` más reciente; si la local era más nueva, se sube.
+    async getTraining() {
+      const local = lsRead(KEYS.training, null);
+      await Store.init();
+      if (!cloudReady()) return local ? clone(local) : null;
+      try {
+        const snap = await enqueue(() => cloudCall(() => trainingDoc().get()));
+        const cloud = snap && snap.exists ? snap.data() : null;
+        if (cloud && (!local || (cloud.updatedAt || 0) >= (local.updatedAt || 0))) { lsWrite(KEYS.training, cloud); return clone(cloud); }
+        if (local) enqueue(() => cloudCall(() => trainingDoc().set(clone(local)), { silent: true })).catch(() => {});
+        return local ? clone(local) : null;
+      } catch (e) {
+        return local ? clone(local) : null;
+      }
+    },
+    async saveTraining(st) {
+      const res = { local: false, cloud: false };
+      if (!st) return res;
+      const data = clone(Object.assign({}, st, { updatedAt: Date.now() }));
+      res.local = lsWrite(KEYS.training, data);
+      await Store.init();
+      if (cloudReady()) {
+        try { await enqueue(() => cloudCall(() => trainingDoc().set(data), { silent: true })); res.cloud = true; } catch (e) { /* queda la copia local */ }
+      }
+      return res;
     },
 
     // Ajustes (solo en este navegador). saveSettings fusiona con lo guardado.
@@ -4646,6 +5151,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6.5"/><ellipse cx="12" cy="12" rx="6.5" ry="3.6" opacity=".5"/></svg>',
     report: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
     stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    train: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>',
     tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/></svg>',
     coach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 20h5"/></svg>',
   };
@@ -5806,6 +6312,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   // ---------- Estado de la aplicación ----------
   const ROUTES = [
     { id: 'jugar', label: 'Jugar', icon: 'play', view: 'view-lobby' },
+    { id: 'entrenar', label: 'Entrenar', icon: 'train', view: 'view-train' },
     { id: 'informe', label: 'Informe', icon: 'report', view: 'view-report' },
     { id: 'estadisticas', label: 'Estadísticas', icon: 'stats', view: 'view-stats' },
     { id: 'herramientas', label: 'Herramientas', icon: 'tools', view: 'view-tools' },
@@ -5872,7 +6379,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     const r = ROUTES.find((x) => x.id === id) || ROUTES[0];
     App.route = r.id;
     const target = r.id === 'jugar' ? (App.run ? 'view-table' : 'view-lobby') : r.view;
-    ['view-lobby', 'view-table', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
+    ['view-lobby', 'view-table', 'view-train', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
     doc.body.dataset.view = target.replace('view-', '');
     lockLandscape(target === 'view-table');
     setDrawer(null); // al cambiar de sección se cierran el menú y el coach desplegables
@@ -5887,6 +6394,8 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     if (r.id === 'informe') renderReportView();
     if (r.id === 'estadisticas') renderStatsView();
     if (r.id === 'herramientas') renderToolsView();
+    if (r.id === 'entrenar' && PK.TrainUI) PK.TrainUI.show($('#view-train'));
+    else if (PK.TrainUI && PK.TrainUI.hide) PK.TrainUI.hide();
     root.scrollTo(0, 0);
   }
 
@@ -7174,8 +7683,403 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     });
   }
 
-  PK.App = { boot, go, state: App };
+  // Piezas que reutiliza el modo entrenamiento (train-ui.js): la mesa y la cabina del coach
+  PK.App = { boot, go, state: App, refreshReports, parts: { TableUI, coachCam, coachOdds, coachEv, verdictText } };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+/* ==== train-ui.js ==== */
+/* Mesa Final — train-ui.js: la sección «Entrenar» (DOM).
+ * Portada con tu nivel, el reto diario, tu plan y los temas; y el entrenador de ejercicios, que reutiliza la mesa y
+ * la cabina del coach de app.js (PK.App.parts) y la lógica de train.js (PK.Train).
+ */
+(function (root) {
+  'use strict';
+  const PK = (root.PK = root.PK || {});
+  const doc = root.document;
+  const UI = PK.UI;
+  const { h, clear, fmtChips, fmtBB, pct, signed } = UI;
+  const T = () => PK.Train;
+  const P = () => (PK.App && PK.App.parts) || {};
+  const app = () => (PK.App && PK.App.state) || {};
+  const SESSION = 10;
+
+  const S = { box: null, st: null, loaded: false, run: null, gen: null };
+
+  // ---------- Progreso (nube + local) ----------
+  function loadState() {
+    if (S.loaded) return Promise.resolve(S.st);
+    return Promise.resolve(PK.Store.getTraining()).catch(() => null).then((raw) => {
+      S.st = T().normalize(raw);
+      S.loaded = true;
+      return S.st;
+    });
+  }
+  let saving = Promise.resolve();
+  const save = () => { saving = saving.then(() => PK.Store.saveTraining(S.st)).catch(() => {}); return saving; };
+
+  // ---------- Entrada desde el enrutado ----------
+  function show(box) {
+    S.box = box;
+    if (S.run && !S.run.done) return; // una tanda en curso se queda como estaba
+    renderLoading('Cargando tu progreso…');
+    loadState().then(() => {
+      if (!(app().reports || []).length && PK.App.refreshReports) return PK.App.refreshReports();
+    }).then(() => { if (!S.run || S.run.done) { S.run = null; renderHome(); } });
+  }
+  function hide() { /* la tanda sigue en memoria: al volver se continúa */ }
+
+  function renderLoading(msg, progress) {
+    clear(S.box).append(h('div', { class: 'trn trn--loading' },
+      h('div', { class: 'trn__shuffle', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => UI.cardEl(null, { back: true, size: 'md' }))),
+      h('p', { class: 'eyebrow' }, msg),
+      progress !== undefined ? h('p', { class: 'trn__prog num' }, progress) : null));
+  }
+
+  // ======================================================================
+  //  Portada
+  // ======================================================================
+  function renderHome() {
+    const st = S.st;
+    const Tr = T();
+    const rank = Tr.rankOf(st.rating);
+    const today = Tr.dayKey();
+    const daily = st.daily && st.daily.date === today ? st.daily : null;
+    const reports = app().reports || [];
+    const focus = Tr.planFocus(reports, st);
+    const review = Tr.reviewItems(reports, st);
+    const pending = review.filter((r) => !r.mastered);
+    const acc = st.answered ? st.correct / st.answered : null;
+    const streak = Tr.streakAlive(st, today);
+
+    // Nivel
+    const pts = rank.nextMin ? rank.nextMin - st.rating : 0;
+    const level = h('section', { class: 'trn__level panel' },
+      h('p', { class: 'eyebrow' }, 'Tu nivel'),
+      h('div', { class: 'trn__rank' },
+        h('h2', { class: 'trn__rankname' }, rank.name),
+        h('b', { class: 'big-num trn__rating' }, String(st.rating))),
+      h('div', { class: 'trn__bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(rank.progress * 100)) }, h('i', { style: { width: rank.progress * 100 + '%' } })),
+      h('p', { class: 'trn__next muted' }, rank.next ? 'Te faltan ' + pts + ' puntos para ' + rank.next + '.' : 'Has llegado a lo más alto. Defiéndelo.'),
+      st.history.length >= 3 ? h('div', { class: 'trn__spark' }, UI.lineChart(st.history.map((p, i) => ({ x: i + 1, y: p.rating })), { height: 120, yFmt: (v) => String(Math.round(v)), xFmt: () => '', label: 'Evolución de tu nivel', endLabel: String(st.rating) })) : null,
+      h('dl', { class: 'trn__kpis' },
+        kpi('Ejercicios', String(st.answered)),
+        kpi('Aciertos', acc === null ? '—' : pct(acc)),
+        kpi('Racha', streak ? streak + (streak === 1 ? ' día' : ' días') : '—'),
+        kpi('Récord', String(st.best))));
+
+    // Reto diario
+    const dateTxt = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    const started = daily && !daily.done && daily.answers && daily.answers.length;
+    const dailyCard = h('section', { class: 'trn__daily' + (daily && daily.done ? ' is-done' : '') },
+      h('span', { class: 'trn__corner c1' }), h('span', { class: 'trn__corner c2' }), h('span', { class: 'trn__corner c3' }), h('span', { class: 'trn__corner c4' }),
+      h('p', { class: 'eyebrow brass' }, 'Reto de hoy · ' + dateTxt),
+      h('h2', {}, daily && daily.done ? daily.score + ' de ' + daily.total : '10 manos'),
+      daily && daily.done
+        ? h('div', { class: 'trn__dots' }, daily.answers.map((ok) => h('i', { class: ok ? 'is-ok' : 'is-ko' })))
+        : h('p', { class: 'trn__dailytxt' }, 'Las mismas diez decisiones para todos, sacadas de manos reales. Acierta 7 o más y ganas puntos extra.'),
+      daily && daily.done
+        ? h('p', { class: 'muted' }, 'Vuelve mañana para el siguiente.' + (streak > 1 ? ' Llevas ' + streak + ' días seguidos.' : ''))
+        : h('button', { class: 'btn btn--primary btn--lg', type: 'button', onclick: startDaily }, started ? 'Seguir el reto (' + daily.answers.length + '/10)' : 'Empezar el reto'));
+
+    // Plan
+    const plan = h('section', { class: 'trn__sec' },
+      secHead('Tu plan', focus.length ? 'Ejercicios elegidos para lo que más fichas te cuesta.' : 'Cuando juegues torneos, aquí aparecerán tus fugas y ejercicios para corregirlas.'),
+      focus.length
+        ? h('div', { class: 'trn__plan panel' },
+          h('ol', { class: 'trn__leaks' }, focus.map((f, i) => h('li', {},
+            h('span', { class: 'trn__leakn big-num' }, String(i + 1)),
+            h('div', {}, h('b', {}, f.label), h('p', { class: 'muted' }, f.tip)),
+            f.evLossBB ? h('span', { class: 'pill pill--bad' }, signed(-f.evLossBB, 1) + ' BB') : h('span', { class: 'pill' }, f.count + ' fallos')))),
+          h('button', { class: 'btn btn--primary', type: 'button', onclick: () => startPlan(focus) }, 'Entrenar mis fugas · 10 manos'))
+        : h('div', { class: 'trn__plan panel trn__empty' },
+          h('p', {}, 'Aún no hay datos de tus fugas. Juega un torneo o haz unos ejercicios y el plan se ajustará solo.'),
+          h('div', { class: 'trn__row' },
+            h('button', { class: 'btn', type: 'button', onclick: () => PK.App.go('jugar') }, 'Jugar un torneo'),
+            h('button', { class: 'btn btn--primary', type: 'button', onclick: () => startTheme('mix') }, 'Ejercicios variados'))));
+
+    // Temas
+    const themes = h('section', { class: 'trn__sec' },
+      secHead('Por temas', 'Elige qué quieres trabajar. Cada tanda son 10 manos con su corrección.'),
+      h('div', { class: 'trn__themes' }, Object.entries(Tr.THEMES).map(([key, th]) => {
+        const b = st.byTheme[key];
+        return h('button', { class: 'trn__theme', type: 'button', onclick: () => startTheme(key) },
+          h('b', {}, th.label), h('span', { class: 'muted' }, th.desc),
+          h('em', { class: 'num' }, b && b.n ? pct(b.correct / b.n) + ' de aciertos · ' + b.n : 'Sin empezar'));
+      })));
+
+    // Repaso de errores
+    const rev = h('section', { class: 'trn__sec' },
+      secHead('Repasa tus errores', 'Las decisiones que más EV te costaron en tus torneos. Vuelve a decidir y fíjalas.'),
+      review.length
+        ? h('div', { class: 'trn__review panel' },
+          h('ul', { class: 'trn__revlist' }, review.slice(0, 4).map((it) => {
+            const d = it.decision;
+            return h('li', { class: it.mastered ? 'is-done' : '' },
+              h('span', { class: 'trn__revcards' }, d.hole.map((c) => UI.cardInline(c))),
+              h('span', { class: 'muted' }, streetName(d.street) + (d.position ? ' · ' + d.position : '')),
+              it.mastered ? h('span', { class: 'pill pill--good' }, 'Dominado') : h('span', { class: 'pill pill--bad' }, signed(-(d.evLossBB || 0), 1) + ' BB'));
+          })),
+          h('button', { class: 'btn btn--primary', type: 'button', onclick: () => startReview(review), disabled: !review.length }, pending.length ? 'Repasar ' + Math.min(SESSION, pending.length) + ' errores' : 'Repasar otra vez'))
+        : h('div', { class: 'trn__review panel trn__empty' }, h('p', {}, 'Todavía no hay errores guardados. Al terminar un torneo, sus errores más caros aparecerán aquí para repasarlos.')));
+
+    clear(S.box).append(h('div', { class: 'trn' },
+      h('header', { class: 'view-head' }, h('div', {},
+        h('p', { class: 'eyebrow brass' }, 'Gimnasio de póker'),
+        h('h1', {}, 'Entrenar'),
+        h('p', { class: 'sub' }, 'Decisiones de manos reales, corregidas por el coach con el EV de cada opción. Cada acierto sube tu nivel; cada error te enseña cuánto cuesta.'))),
+      h('div', { class: 'trn__top' }, dailyCard, level),
+      plan, themes, rev));
+  }
+  const kpi = (label, val) => h('div', {}, h('dt', { class: 'eyebrow' }, label), h('dd', { class: 'num' }, val));
+  const secHead = (title, sub) => h('div', { class: 'trn__sechead' }, h('h2', {}, title), h('p', { class: 'muted' }, sub));
+  const STREET = { preflop: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River' };
+  const streetName = (s) => STREET[s] || s || '';
+
+  // ======================================================================
+  //  Tandas de ejercicios
+  // ======================================================================
+  function newSeed() { return (Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0; }
+
+  async function prepare(kind, title, genOpts) {
+    const run = { kind, title, spots: [], i: 0, results: [], delta: 0, done: false };
+    S.run = run;
+    renderLoading('Barajando 10 manos…', '0 / ' + SESSION);
+    const sig = { cancelled: false };
+    S.gen = sig;
+    const out = await T().generate(Object.assign({ count: SESSION, signal: sig, onProgress: (n) => { if (S.run === run) { const p = S.box.querySelector('.trn__prog'); if (p) p.textContent = n + ' / ' + SESSION; } } }, genOpts));
+    if (S.run !== run) return null;
+    run.spots = out.spots.length ? out.spots : out.spare.slice(0, SESSION);
+    if (!run.spots.length) { UI.toast('No se pudieron preparar los ejercicios. Prueba otra vez.', 'bad'); S.run = null; renderHome(); return null; }
+    return run;
+  }
+
+  async function startDaily() {
+    const key = T().dayKey();
+    const st = S.st;
+    if (!st.daily || st.daily.date !== key) st.daily = { date: key, done: false, answers: [] };
+    const run = await prepare('daily', 'Reto de hoy', { seed: T().dailySeed(key), accept: T().mixAccept(), count: T().DAILY_SIZE });
+    if (!run) return;
+    run.dailyKey = key;
+    run.i = Math.min(st.daily.answers.length, run.spots.length - 1);
+    run.results = st.daily.answers.map((ok) => ({ correct: ok, resumed: true }));
+    renderSpot();
+  }
+  async function startTheme(key) {
+    const th = T().THEMES[key];
+    const run = await prepare('theme', th.label, { seed: newSeed(), accept: key === 'mix' ? T().mixAccept() : (s) => th.test(s) });
+    if (run) renderSpot();
+  }
+  async function startPlan(focus) {
+    const run = await prepare('plan', 'Tu plan · ' + focus[0].label, { seed: newSeed(), accept: T().planAccept(focus) });
+    if (run) renderSpot();
+  }
+  function startReview(items) {
+    const pend = items.filter((i) => !i.mastered);
+    const pick = (pend.length ? pend : items).slice(0, SESSION);
+    S.run = { kind: 'review', title: 'Repaso de errores', spots: pick.map((it) => T().reviewSpot(it)), i: 0, results: [], delta: 0, done: false };
+    renderSpot();
+  }
+  function quit() {
+    if (S.gen) S.gen.cancelled = true;
+    S.run = null;
+    renderHome();
+  }
+
+  // ---------- Un ejercicio ----------
+  function flagOf(a) {
+    if (a.type === 'fold') return { text: 'Retirado', kind: 'fold' };
+    if (a.type === 'check') return { text: 'Pasa', kind: 'check' };
+    if (a.allIn || a.type === 'allin') return { text: 'All-in ' + fmtChips(a.to || a.amount), kind: 'allin' };
+    if (a.type === 'call') return { text: 'Paga ' + fmtChips(a.amount), kind: 'call' };
+    if (a.type === 'bet') return { text: 'Apuesta ' + fmtChips(a.to), kind: 'bet' };
+    return { text: 'Sube a ' + fmtChips(a.to), kind: 'raise' };
+  }
+  // Una frase con lo que ha pasado en la calle antes de tu turno
+  function storyOf(view) {
+    const pos = (seat) => (PK.AI.positionName ? PK.AI.positionName(view, seat) : '') || 'Rival';
+    const acts = (view.actions || []).filter((a) => a.street === view.street && a.type !== 'fold' && a.seat !== 0);
+    const verb = (a) => (a.allIn || a.type === 'allin' ? 'va all-in' : a.type === 'call' ? 'paga' : a.type === 'check' ? 'pasa' : a.type === 'bet' ? 'apuesta ' + fmtChips(a.to) : 'sube a ' + fmtChips(a.to));
+    if (!acts.length) return view.street === 'preflop' ? 'Todos se han retirado hasta ti.' : 'Nadie ha apostado todavía.';
+    return acts.map((a) => pos(a.seat) + ' ' + verb(a)).join(' · ') + '.';
+  }
+
+  function renderSpot() {
+    const run = S.run;
+    const spot = run.spots[run.i];
+    const an = spot.analysis;
+    const bb = an.bb || 1;
+    const top = h('div', { class: 'tbar trn-run__bar' },
+      h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: quit }, '← Salir'),
+      h('div', { class: 'tbar__cell' }, h('span', { class: 'eyebrow' }, run.title), h('b', { class: 'num' }, 'Mano ' + (run.i + 1) + ' de ' + run.spots.length)),
+      h('div', { class: 'trn__dots trn__dots--run' }, run.spots.map((_, i) => {
+        const r = run.results[i];
+        return h('i', { class: r ? (r.correct ? 'is-ok' : 'is-ko') : i === run.i ? 'is-now' : '' });
+      })),
+      h('span', { class: 'tbar__spacer' }),
+      h('div', { class: 'tbar__cell trn-run__lvl' }, h('span', { class: 'eyebrow' }, 'Nivel'), h('b', { class: 'num' }, String(S.st.rating))));
+
+    // Escena: la mesa de verdad para manos generadas, o la ficha del error para el repaso
+    let scene;
+    if (spot.review) scene = reviewScene(spot);
+    else {
+      const view = spot.view;
+      const ui = P().TableUI(view.players.length);
+      ui.speed = 0.6;
+      const flags = {};
+      for (const a of view.actions || []) if (a.street === view.street || a.type === 'fold') flags[a.seat] = flagOf(a);
+      scene = ui.el;
+      root.requestAnimationFrame(() => ui.paint(view, { flags, acting: 0, dealt: true, hint: false, hidden: false, winners: new Set(), guesses: {} }));
+    }
+    const hero = spot.review ? null : spot.view.players[0];
+    const effTxt = spot.effBB ? String(spot.effBB).replace('.', ',') + ' BB' : '';
+    const situation = h('div', { class: 'trn-run__sit' },
+      h('p', { class: 'trn-run__q' }, '¿Qué haces?'),
+      h('p', { class: 'muted' },
+        'Estás en ' + (spot.position || '—') + (effTxt ? ' con ' + effTxt + ' efectivas' : '') + '. ' + (spot.review ? '' : storyOf(spot.view) + ' ') +
+        'Bote ' + fmtChips(an.pot) + (an.toCall > 0 ? ' · para pagar ' + fmtChips(an.toCall) + '.' : ' · nadie te obliga a pagar.')));
+    const optsBox = h('div', { class: 'trn-run__opts' }, an.options.map((o, idx) =>
+      h('button', { class: 'btn btn--lg trn-opt' + (o.type === 'fold' ? ' btn--fold' : ''), type: 'button', dataset: { key: o.key }, onclick: () => answer(o.key) },
+        h('span', { class: 'kbd' }, String(idx + 1)), o.label)));
+    const side = h('aside', { class: 'coach panel trn-run__coach' },
+      h('div', { class: 'coach__head' }, h('div', {}, h('p', { class: 'eyebrow' }, 'Cabina del coach'), h('h3', {}, 'Piensa tu jugada')), UI.icon('coach')),
+      h('p', { class: 'coach__empty' }, 'Elige una opción. Después verás tu equity, lo que necesitabas y el EV de cada opción en ciegas grandes.'),
+      hero && hero.hole ? h('p', { class: 'coach__small muted' }, 'Pista: piensa en tu posición, el precio y qué manos te paga o te sube cada rival.') : null);
+    run.dom = { optsBox, side, situation };
+    clear(S.box).append(h('div', { class: 'trn-run' },
+      h('div', { class: 'tview trn-run__view' },
+        h('div', { class: 'tview__main' }, top, scene, situation, optsBox),
+        side)));
+    root.scrollTo(0, 0);
+  }
+
+  function reviewScene(spot) {
+    const d = spot.decision;
+    const board = d.board || [];
+    return h('section', { class: 'trn-card' },
+      h('p', { class: 'eyebrow brass' }, 'Error de tu torneo' + (d.handNo ? ' · mano ' + d.handNo : '')),
+      h('div', { class: 'trn-card__cards' },
+        h('div', {}, h('span', { class: 'eyebrow' }, 'Tu mano'), UI.cardsEl(d.hole, { size: 'lg' })),
+        h('div', {}, h('span', { class: 'eyebrow' }, 'Tablero'), board.length ? UI.cardsEl(board, { size: 'md' }) : h('p', { class: 'trn-card__pre' }, 'Antes del flop'))),
+      h('dl', { class: 'trn-card__stats' },
+        kpi('Calle', streetName(d.street)), kpi('Posición', d.position || '—'), kpi('Stack', d.stackBB !== undefined ? String(d.stackBB).replace('.', ',') + ' BB' : '—'),
+        kpi('Bote', fmtChips(d.pot || 0)), kpi('A pagar', d.toCall ? fmtChips(d.toCall) : '—')));
+  }
+
+  function answer(key) {
+    const run = S.run;
+    if (!run || run.answered) return;
+    run.answered = true;
+    const spot = run.spots[run.i];
+    const res = T().score(spot, key);
+    const delta = T().applyAnswer(S.st, spot, res);
+    run.delta += delta;
+    run.results[run.i] = Object.assign({ delta, spot }, res);
+    if (spot.review) T().markReviewed(S.st, spot.id, res.correct);
+    if (run.kind === 'daily' && S.st.daily && S.st.daily.date === run.dailyKey) S.st.daily.answers[run.i] = res.correct;
+    save();
+    // Botones: la tuya y la óptima marcadas
+    run.dom.optsBox.querySelectorAll('.trn-opt').forEach((b) => {
+      b.disabled = true;
+      if (b.dataset.key === key) b.classList.add('is-mine');
+      if (b.dataset.key === spot.analysis.bestKey) b.classList.add('is-best');
+    });
+    // Veredicto y cabina del coach con el análisis completo
+    const an = spot.analysis;
+    const dec = { chosen: res.chosen, chosenEV: res.chosenEV, evLossBB: res.evLossBB, bestLabel: res.bestLabel, correct: res.correct };
+    const v = P().verdictText(dec);
+    const last = run.i >= run.spots.length - 1;
+    const next = h('button', { class: 'btn btn--primary btn--lg trn-next', type: 'button', onclick: nextSpot }, last ? 'Ver resultado' : 'Siguiente mano', h('span', { class: 'kbd' }, '↵'));
+    run.dom.situation.after(h('div', { class: 'trn-verdict is-' + v.kind },
+      h('div', {}, h('b', {}, res.correct ? (res.evLossBB < 0.05 ? 'Óptima' : 'Correcta') : 'Mejorable'), h('span', {}, res.correct ? 'Elegiste ' + res.chosen.label + '.' : v.text + '.')),
+      h('span', { class: 'trn-verdict__pts num ' + (delta >= 0 ? 'good' : 'bad') }, (delta >= 0 ? '+' : '−') + Math.abs(delta) + ' pts')));
+    run.dom.optsBox.after(next);
+    const side = clear(run.dom.side);
+    side.append(h('div', { class: 'coach__head' }, h('div', {}, h('p', { class: 'eyebrow' }, 'Cabina del coach'), h('h3', {}, 'La jugada')), UI.icon('coach')));
+    if (!spot.review && an.win !== undefined) side.append(P().coachCam(an));
+    if (an.toCall > 0 || an.equity !== undefined) side.append(P().coachOdds(Object.assign({ requiredEquity: an.potOdds || 0, equity: an.equity || 0 }, an)));
+    side.append(P().coachEv(an, dec));
+    if (an.notes && an.notes.length) side.append(h('section', { class: 'coach__sec' }, h('h4', {}, 'Por qué'), h('ul', { class: 'coach__notes' }, an.notes.map((x) => h('li', {}, x)))));
+    if (spot.leaks && spot.leaks.length && PK.Coach && PK.Coach.LEAKS[spot.leaks[0]]) {
+      const L = PK.Coach.LEAKS[spot.leaks[0]];
+      side.append(h('p', { class: 'coach__small muted' }, h('b', {}, 'Entrena: '), L.label.toLowerCase() + '.'));
+    }
+    next.focus({ preventScroll: true });
+    if (root.matchMedia && root.matchMedia('(max-width: 1179px)').matches) run.dom.situation.nextSibling.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function nextSpot() {
+    const run = S.run;
+    if (!run) return;
+    run.answered = false;
+    if (run.i < run.spots.length - 1) { run.i++; renderSpot(); return; }
+    finish();
+  }
+
+  function finish() {
+    const run = S.run;
+    run.done = true;
+    let bonus = 0;
+    if (run.kind === 'daily') {
+      bonus = T().finishDaily(S.st, run.dailyKey, run.results.map((r) => !!(r && r.correct)));
+      save();
+    }
+    const ok = run.results.filter((r) => r && r.correct).length;
+    const lost = run.results.reduce((a, r) => a + ((r && r.evLossBB) || 0), 0);
+    const rank = T().rankOf(S.st.rating);
+    const total = run.delta + bonus;
+    clear(S.box).append(h('div', { class: 'trn trn-end' },
+      h('section', { class: 'trn-end__card panel' },
+        h('p', { class: 'eyebrow brass' }, run.title),
+        h('h1', { class: 'trn-end__score' }, h('b', {}, String(ok)), h('span', {}, ' de ' + run.spots.length)),
+        h('p', { class: 'muted' }, ok >= 9 ? 'Mesa final de verdad.' : ok >= 7 ? 'Muy bien: decisiones sólidas.' : ok >= 5 ? 'Vas por buen camino: repasa los fallos.' : 'Mano a mano se aprende: mira el porqué de cada fallo.'),
+        h('dl', { class: 'trn__kpis' },
+          kpi('Puntos', (total >= 0 ? '+' : '−') + Math.abs(total)),
+          bonus ? kpi('Bonus del reto', '+' + bonus) : null,
+          kpi('EV perdido', fmtNum(lost) + ' BB'),
+          kpi('Nivel', rank.name + ' · ' + S.st.rating)),
+        h('ol', { class: 'trn-end__list' }, run.results.map((r, i) => {
+          if (!r || r.resumed) return h('li', { class: 'muted' }, 'Mano ' + (i + 1) + (r ? (r.correct ? ' · acertada' : ' · fallada') + ' (sesión anterior)' : ''));
+          const s = r.spot, hole = s.review ? s.decision.hole : s.view.players[0].hole;
+          return h('li', { class: r.correct ? 'is-ok' : 'is-ko' },
+            h('span', { class: 'trn__revcards' }, hole.map((c) => UI.cardInline(c))),
+            h('span', {}, streetName(s.street) + ' · ' + (s.position || '')),
+            h('span', { class: 'muted' }, r.correct ? r.chosen.label : r.chosen.label + ' → ' + r.bestLabel),
+            h('b', { class: 'num ' + (r.correct ? 'good' : 'bad') }, r.correct ? '✓' : signed(-r.evLossBB, 1) + ' BB'));
+        })),
+        h('div', { class: 'trn__row' },
+          h('button', { class: 'btn', type: 'button', onclick: () => { S.run = null; renderHome(); } }, 'Volver a Entrenar'),
+          run.kind !== 'daily' ? h('button', { class: 'btn btn--primary', type: 'button', onclick: () => again(run) }, 'Otra tanda') : null))));
+    root.scrollTo(0, 0);
+  }
+  const fmtNum = (x) => (Math.round(x * 10) / 10).toFixed(1).replace('.', ',');
+  function again(run) {
+    S.run = null;
+    if (run.kind === 'review') startReview(T().reviewItems(app().reports || [], S.st));
+    else if (run.kind === 'plan') startPlan(T().planFocus(app().reports || [], S.st).length ? T().planFocus(app().reports || [], S.st) : [{ key: 'fold_too_much', label: 'Variado' }]);
+    else {
+      const key = Object.keys(T().THEMES).find((k) => T().THEMES[k].label === run.title) || 'mix';
+      startTheme(key);
+    }
+  }
+
+  // Teclado: 1–6 eligen opción, Intro o Espacio pasan a la siguiente mano
+  doc.addEventListener('keydown', (e) => {
+    const run = S.run;
+    if (!run || run.done || !S.box || S.box.hidden || !run.dom || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+    if (!run.answered && /^[1-6]$/.test(e.key)) {
+      const opt = run.spots[run.i].analysis.options[Number(e.key) - 1];
+      if (opt) { e.preventDefault(); answer(opt.key); }
+    } else if (run.answered && (e.key === 'Enter' || e.key === ' ')) {
+      if (e.target && e.target.classList && e.target.classList.contains('trn-next')) return; // el propio botón ya lo hace
+      e.preventDefault();
+      nextSpot();
+    }
+  });
+
+  PK.TrainUI = { show, hide };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

@@ -38,6 +38,7 @@
   // ---------- Estado de la aplicación ----------
   const ROUTES = [
     { id: 'jugar', label: 'Jugar', icon: 'play', view: 'view-lobby' },
+    { id: 'entrenar', label: 'Entrenar', icon: 'train', view: 'view-train' },
     { id: 'informe', label: 'Informe', icon: 'report', view: 'view-report' },
     { id: 'estadisticas', label: 'Estadísticas', icon: 'stats', view: 'view-stats' },
     { id: 'herramientas', label: 'Herramientas', icon: 'tools', view: 'view-tools' },
@@ -104,7 +105,7 @@
     const r = ROUTES.find((x) => x.id === id) || ROUTES[0];
     App.route = r.id;
     const target = r.id === 'jugar' ? (App.run ? 'view-table' : 'view-lobby') : r.view;
-    ['view-lobby', 'view-table', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
+    ['view-lobby', 'view-table', 'view-train', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
     doc.body.dataset.view = target.replace('view-', '');
     lockLandscape(target === 'view-table');
     setDrawer(null); // al cambiar de sección se cierran el menú y el coach desplegables
@@ -119,6 +120,8 @@
     if (r.id === 'informe') renderReportView();
     if (r.id === 'estadisticas') renderStatsView();
     if (r.id === 'herramientas') renderToolsView();
+    if (r.id === 'entrenar' && PK.TrainUI) PK.TrainUI.show($('#view-train'));
+    else if (PK.TrainUI && PK.TrainUI.hide) PK.TrainUI.hide();
     root.scrollTo(0, 0);
   }
 
@@ -1406,6 +1409,7 @@
     });
   }
 
-  PK.App = { boot, go, state: App };
+  // Piezas que reutiliza el modo entrenamiento (train-ui.js): la mesa y la cabina del coach
+  PK.App = { boot, go, state: App, refreshReports, parts: { TableUI, coachCam, coachOdds, coachEv, verdictText } };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
 })(typeof window !== 'undefined' ? window : globalThis);
