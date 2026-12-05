@@ -153,6 +153,7 @@
         chosenEV: round(chosenEV, 2), bestEV: round(bestEV, 2), bestLabel: bestOpt.label, bestType: bestOpt.type,
         evLoss: round(evLoss, 2), evLossBB: round(evLoss / bb, 3), correct, leak, hintUsed: this.hintPending,
         options: an.options.map((o) => dropUndef({ key: o.key, type: o.type, to: o.to, label: o.label, ev: round(o.ev, 2), evBB: round(o.evBB, 3) })),
+        table: tableSnapshot(state),
       };
       d.chosenEVBB = round(chosenEV / bb, 3);
       d.bestEVBB = round(bestEV / bb, 3);
@@ -192,6 +193,18 @@
     const others = d.options.filter((o) => !(o.type === d.chosen.type && (o.to === undefined || o.to === d.chosen.to)));
     if (!others.length) return 0;
     return (d.chosenEV - Math.max(...others.map((o) => o.ev))) / d.bb;
+  }
+  // Instantánea compacta de la mesa en el momento de decidir (para repasar el error viendo quién había y qué hizo).
+  // seats: n nombre, pos posición, st stack, b apuesta en la calle, f retirado, ai all-in, o eliminado, ih en la mano, pr perfil visible.
+  // acts: [asiento, calle (p/f/t/r), tipo, fichas añadidas, apuesta total, all-in]
+  function tableSnapshot(v) {
+    if (!v || !Array.isArray(v.players)) return null;
+    const pos = (i) => { try { return (PK.Game && PK.Game.positionName && PK.Game.positionName(v, i)) || ''; } catch (e) { return ''; } };
+    return {
+      v: 1, button: v.button, bb: v.bb, street: v.street,
+      seats: v.players.map((p, i) => dropUndef({ n: p.name, pos: pos(i), st: p.stack, b: p.bet || 0, f: p.folded ? 1 : 0, ai: p.allIn ? 1 : 0, o: p.out ? 1 : 0, ih: p.inHand ? 1 : 0, pr: p.profile || undefined })),
+      acts: (v.actions || []).map((a) => [a.seat, (a.street || 'p')[0], a.type, a.amount || 0, a.to || 0, a.allIn ? 1 : 0]),
+    };
   }
   const slim = (d, margins) => Object.assign({}, d, margins ? { marginBB: round(margin(d), 2) } : {});
 
@@ -358,6 +371,6 @@
     return g;
   }
 
-  PK.Coach = { Session, buildReport, aggregate, LEAKS, grade, MIN_DECISIONS };
+  PK.Coach = { Session, buildReport, aggregate, LEAKS, grade, MIN_DECISIONS, tableSnapshot };
   if (typeof module !== 'undefined' && module.exports) module.exports = PK.Coach;
 })(typeof window !== 'undefined' ? window : globalThis);

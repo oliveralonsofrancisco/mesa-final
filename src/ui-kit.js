@@ -218,6 +218,83 @@
     return out;
   }
 
+  // ---------- Mesa de una decisión: línea de acción y frase con lo que ha pasado ----------
+  const STREET_KEY = { p: 'preflop', f: 'flop', t: 'turn', r: 'river' };
+  // Reconstruye una vista de mesa (la forma de Game.getView) a partir de la instantánea que guarda el coach (d.table)
+  function viewFromTable(d) {
+    const T = d && d.table;
+    if (!T || !Array.isArray(T.seats)) return null;
+    return {
+      button: T.button, bb: T.bb || d.bb, street: T.street || d.street, board: (d.board || []).slice(), pot: d.pot || 0, handNo: d.handNo,
+      players: T.seats.map((s, i) => ({ seat: i, name: s.n || s.pos || 'Rival', pos: s.pos, stack: s.st || 0, bet: s.b || 0, folded: !!s.f, allIn: !!s.ai, out: !!s.o, inHand: !!s.ih, profile: s.pr || null, isHero: i === 0, hole: i === 0 ? (d.hole || []).slice() : [] })),
+      actions: (T.acts || []).map((a) => ({ seat: a[0], street: STREET_KEY[a[1]] || a[1], type: a[2], amount: a[3], to: a[4], allIn: !!a[5] })),
+    };
+  }
+  const posOf = (view, i) => (view.players[i] && view.players[i].pos) || (PK.Game && PK.Game.positionName ? PK.Game.positionName(view, i) : '') || '';
+  // Asientos vivos en orden de acción de la calle: preflop UTG → … → BTN → SB → BB; después SB → BB → … → BTN
+  function actionOrder(view) {
+    const n = view.players.length, alive = [];
+    for (let k = 0; k < n; k++) { const i = (view.button + k) % n; if (!view.players[i].out) alive.push(i); }
+    if (view.street === 'preflop') return alive.length <= 2 ? alive : alive.slice(3).concat(alive.slice(0, 3));
+    return alive.slice(1).concat(alive.slice(0, 1));
+  }
+  const bbTxt = (chips, bb) => { const x = chips / (bb || 1); return (Math.abs(x) >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toString().replace('.', ',') + ' BB'; };
+  function actText(a, bb) {
+    if (a.type === 'fold') return 'fuera';
+    if (a.type === 'check') return 'pasa';
+    if (a.allIn || a.type === 'allin') return 'all-in ' + bbTxt(a.to || a.amount, bb);
+    if (a.type === 'call') return 'paga ' + bbTxt(a.to || a.amount, bb);
+    if (a.type === 'bet') return 'apuesta ' + bbTxt(a.to, bb);
+    return 'sube a ' + bbTxt(a.to, bb);
+  }
+  // Una tira con los asientos en orden de acción: tu posición en latón, retirados atenuados y lo que hizo cada uno
+  function actionStrip(view, opts = {}) {
+    const bb = view.bb || 1, order = actionOrder(view);
+    const last = {};
+    for (const a of view.actions || []) if (a.street === view.street || a.type === 'fold') last[a.seat] = a;
+    const wrap = h('ol', { class: 'astrip', 'aria-label': 'Orden de acción en esta calle' });
+    let reached = false;
+    for (const i of order) {
+      const p = view.players[i], a = last[i];
+      const hero = i === 0;
+      let txt, kind = '';
+      if (hero) { txt = 'te toca'; kind = 'is-hero'; reached = true; }
+      else if (p.folded || (a && a.type === 'fold')) { txt = 'fuera'; kind = 'is-folded'; }
+      else if (a) { txt = actText(a, bb); kind = a.type === 'raise' || a.type === 'bet' || a.allIn || a.type === 'allin' ? 'is-aggr' : 'is-call'; }
+      else if (p.bet > 0) { txt = 'ciega ' + bbTxt(p.bet, bb); kind = 'is-blind'; }
+      else { txt = reached ? 'por hablar' : 'espera'; kind = 'is-wait'; }
+      wrap.append(h('li', { class: 'astrip__seat ' + kind },
+        h('b', { class: 'astrip__pos' }, hero ? 'Tú · ' + (posOf(view, i) || '—') : posOf(view, i) || '—'),
+        h('span', { class: 'astrip__stack num' }, bbTxt(p.stack + (p.bet || 0), bb)),
+        h('span', { class: 'astrip__act' }, txt)));
+    }
+    if (opts.note) wrap.append(h('li', { class: 'astrip__note' }, opts.note));
+    return h('div', { class: 'astrip-wrap' }, wrap);
+  }
+  // Errores antiguos sin mesa guardada: solo la posición, entre las de una mesa de n jugadores
+  function legacyStrip(position, n) {
+    for (let k = Math.min(9, Math.max(2, n || 6)); k >= 2; k--) {
+      const fake = { button: 0, street: 'preflop', players: Array.from({ length: k }, () => ({ out: false })) };
+      const names = Array.from({ length: k }, (_, i) => (PK.Game && PK.Game.positionName ? PK.Game.positionName(fake, i) : ''));
+      const heroIdx = names.indexOf(position);
+      if (heroIdx < 0) continue;
+      const order = actionOrder(fake);
+      return h('div', { class: 'astrip-wrap' }, h('ol', { class: 'astrip is-legacy', 'aria-label': 'Tu posición en la mesa' },
+        order.map((i) => h('li', { class: 'astrip__seat ' + (i === heroIdx ? 'is-hero' : 'is-wait') },
+          h('b', { class: 'astrip__pos' }, i === heroIdx ? 'Tú · ' + names[i] : names[i]),
+          h('span', { class: 'astrip__act' }, i === heroIdx ? 'te toca' : '¿?')))),
+        h('p', { class: 'astrip__legacy' }, 'Mano anterior a esta función: solo se guardó tu posición, no lo que hicieron los rivales.'));
+    }
+    return null;
+  }
+  // Frase con la acción de la calle antes de tu turno: «UTG sube a 3 BB · CO va all-in 12 BB · SB paga 12 BB»
+  function storyLine(view) {
+    const bb = view.bb || 1;
+    const acts = (view.actions || []).filter((a) => a.street === view.street && a.type !== 'fold' && a.seat !== 0);
+    if (!acts.length) return view.street === 'preflop' ? 'Todos se han retirado hasta ti.' : 'Nadie ha apostado todavía.';
+    return acts.map((a) => (posOf(view, a.seat) || 'Rival') + ' ' + (a.allIn || a.type === 'allin' ? 'va ' : '') + actText(a, bb)).join(' · ') + '.';
+  }
+
   // ---------- Almacenamiento local seguro ----------
   function lsGet(key, def) {
     try { const v = localStorage.getItem(key); return v === null ? def : JSON.parse(v); } catch (e) { return def; }
@@ -243,5 +320,6 @@
     fmtChips, fmtBB, fmtNum1, pct, signed, ordinal, fmtDate, fmtDuration,
     cardEl, cardsEl, cardName, cardText, cardInline, chipStackEl,
     toast, modal, lineChart, niceTicks, lsGet, lsSet, ICONS, icon,
+    viewFromTable, actionOrder, actionStrip, legacyStrip, storyLine,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

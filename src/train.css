@@ -152,3 +152,77 @@
 @media (prefers-reduced-motion: reduce) {
   .trn__shuffle .pk-card, .trn-verdict { animation: none; }
 }
+
+/* ---------- Línea de acción (UI.actionStrip): asientos en orden de juego ---------- */
+.astrip-wrap { display: grid; gap: 6px; min-width: 0; }
+.astrip { list-style: none; margin: 0; padding: 2px 2px 6px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+.astrip__seat {
+  flex: 0 0 auto; display: grid; gap: 1px; min-width: 76px; padding: 7px 10px 8px; border-radius: 8px;
+  background: var(--panel); border: 1px solid var(--line); font-family: var(--f-cond);
+}
+.astrip__pos { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.astrip__stack { font-size: 0.8rem; color: var(--ink-3); }
+.astrip__act { font-size: 0.86rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.astrip__seat.is-hero { border-color: var(--brass); background: linear-gradient(180deg, var(--brass-wash), var(--panel)); box-shadow: 0 0 0 1px var(--brass-lo), 0 0 16px rgba(226, 179, 84, 0.25); }
+.astrip__seat.is-hero .astrip__pos, .astrip__seat.is-hero .astrip__act { color: var(--brass-hi); }
+.astrip__seat.is-aggr { border-color: rgba(255, 159, 77, 0.45); }
+.astrip__seat.is-aggr .astrip__act { color: var(--warn); }
+.astrip__seat.is-call .astrip__act { color: var(--ink); }
+.astrip__seat.is-blind .astrip__act { color: var(--ink-2); }
+.astrip__seat.is-folded { opacity: 0.45; }
+.astrip__seat.is-wait .astrip__act { color: var(--ink-3); font-weight: 500; }
+.astrip.is-legacy .astrip__seat:not(.is-hero) { opacity: 0.55; }
+.astrip__legacy { font-size: var(--t-s); color: var(--ink-3); }
+.trn-run__sit .astrip-wrap { margin-top: 8px; }
+
+/* ---------- Escena del ejercicio ---------- */
+.trn-tablewrap { min-width: 0; }
+.trn-scene { display: grid; gap: 12px; min-width: 0; }
+.trn-scene--review { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 18px; align-items: start; }
+.trn-scene--review.is-legacy { grid-template-columns: minmax(0, 1fr); }
+.trn-scene__side { display: grid; gap: 8px; min-width: 0; }
+.trn-mini .tbl { width: 100%; }
+.trn-mesa { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--booth); }
+.trn-mesa summary { padding: 11px 14px; cursor: pointer; font: 700 0.9rem var(--f-cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+.trn-mesa[open] summary { border-bottom: 1px solid var(--line); }
+.trn-mesa .trn-tablewrap { padding: 10px 6px 14px; }
+@media (max-width: 1100px) {
+  .trn-scene--review { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px), (orientation: landscape) and (max-height: 560px) {
+  /* 6 asientos caben en 360 px sin desplazar; con 7–9 la tira se desliza */
+  .astrip { gap: 4px; }
+  .astrip__seat { flex: 1 0 52px; min-width: 0; padding: 6px 6px 7px; }
+  .astrip__pos { font-size: 0.8rem; letter-spacing: 0.03em; }
+  .astrip__stack { font-size: 0.72rem; }
+  .astrip__act { font-size: 0.74rem; white-space: normal; line-height: 1.1; }
+}
+
+/* Móvil en horizontal: durante una tanda, sin menú lateral (se sale con «Salir») y todo más compacto */
+@media (orientation: landscape) and (max-height: 560px) {
+  body.trn-drill .app { grid-template-columns: minmax(0, 1fr); }
+  body.trn-drill .rail { display: none; }
+  body.trn-drill .stage {
+    padding-block: max(8px, env(safe-area-inset-top, 0px)) 16px;
+    padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+  }
+  .trn-run .tview { gap: 10px; }
+  .trn-run .tview__main { gap: 8px; }
+  .trn-run__bar { padding-block: 4px; }
+  .trn-card { padding: 12px 16px; gap: 10px; }
+  .trn-card > .eyebrow:first-child { display: none; }
+  .trn-card__cards { gap: 18px; }
+  .trn-card .pk-card.size-lg { --cw: 46px; }
+  .trn-card .pk-card.size-md { --cw: 38px; }
+  .trn-card__pre { padding-bottom: 8px; font-size: 0.95rem; }
+  .trn-card__stats { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 8px; }
+  .trn-card__stats dd { font-size: 1rem; }
+  .trn-run__q { font-size: 1.35rem; }
+  .trn-run__sit .muted { font-size: 0.9rem; }
+  .trn-run__opts { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  .trn-opt { min-height: 46px; font-size: 0.95rem; }
+  .trn-verdict { padding: 10px 14px; }
+  .trn-verdict b, .trn-verdict__pts { font-size: 1.25rem; }
+  .trn-scene { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 10px; }
+  .trn-scene > .trn-card { grid-row: span 2; }
+}

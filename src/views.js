@@ -368,9 +368,17 @@
           stat('Stack', fmtNum1(num(d.stackBB)) + ' BB'),
           stat('Tu equity', fmtPct(d.equity)),
           stat('Necesitabas', num(d.potOdds) > 0 ? fmtPct(d.potOdds) : '—'))),
+      decisionTable(d),
       rows.length ? h('div', { class: 'vw-dec__ev' }, h('span', { class: 'eyebrow', text: 'EV de cada opción, en ciegas grandes' }), evBars(rows)) : null,
       verdictLine(d, miss, chosenTxt, best, lead),
       miss && d.why ? h('p', { class: 'vw-dec__why' }, h('span', { class: 'eyebrow', text: 'Por qué' }), ' ', d.why) : null);
+  }
+
+  // Quién había en la mesa y qué hizo cada uno antes de tu decisión (si el informe guardó la mesa)
+  function decisionTable(d) {
+    const view = PK.UI.viewFromTable && PK.UI.viewFromTable(d);
+    if (!view) return null;
+    return h('div', { class: 'vw-dec__table' }, h('span', { class: 'eyebrow', text: 'La mesa · ' + PK.UI.storyLine(view) }), PK.UI.actionStrip(view));
   }
 
   function mistakesSection(r, idx) {

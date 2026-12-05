@@ -30,13 +30,13 @@
   // ---------- Entrada desde el enrutado ----------
   function show(box) {
     S.box = box;
-    if (S.run && !S.run.done) return; // una tanda en curso se queda como estaba
+    if (S.run && !S.run.done) { doc.body.classList.add('trn-drill'); return; } // una tanda en curso se queda como estaba
     renderLoading('Cargando tu progreso…');
     loadState().then(() => {
       if (!(app().reports || []).length && PK.App.refreshReports) return PK.App.refreshReports();
     }).then(() => { if (!S.run || S.run.done) { S.run = null; renderHome(); } });
   }
-  function hide() { /* la tanda sigue en memoria: al volver se continúa */ }
+  function hide() { doc.body.classList.remove('trn-drill'); /* la tanda sigue en memoria: al volver se continúa */ }
 
   function renderLoading(msg, progress) {
     clear(S.box).append(h('div', { class: 'trn trn--loading' },
@@ -49,6 +49,7 @@
   //  Portada
   // ======================================================================
   function renderHome() {
+    doc.body.classList.remove('trn-drill');
     const st = S.st;
     const Tr = T();
     const rank = Tr.rankOf(st.rating);
@@ -204,15 +205,6 @@
     if (a.type === 'bet') return { text: 'Apuesta ' + fmtChips(a.to), kind: 'bet' };
     return { text: 'Sube a ' + fmtChips(a.to), kind: 'raise' };
   }
-  // Una frase con lo que ha pasado en la calle antes de tu turno
-  function storyOf(view) {
-    const pos = (seat) => (PK.AI.positionName ? PK.AI.positionName(view, seat) : '') || 'Rival';
-    const acts = (view.actions || []).filter((a) => a.street === view.street && a.type !== 'fold' && a.seat !== 0);
-    const verb = (a) => (a.allIn || a.type === 'allin' ? 'va all-in' : a.type === 'call' ? 'paga' : a.type === 'check' ? 'pasa' : a.type === 'bet' ? 'apuesta ' + fmtChips(a.to) : 'sube a ' + fmtChips(a.to));
-    if (!acts.length) return view.street === 'preflop' ? 'Todos se han retirado hasta ti.' : 'Nadie ha apostado todavía.';
-    return acts.map((a) => pos(a.seat) + ' ' + verb(a)).join(' · ') + '.';
-  }
-
   function renderSpot() {
     const run = S.run;
     const spot = run.spots[run.i];
@@ -228,25 +220,29 @@
       h('span', { class: 'tbar__spacer' }),
       h('div', { class: 'tbar__cell trn-run__lvl' }, h('span', { class: 'eyebrow' }, 'Nivel'), h('b', { class: 'num' }, String(S.st.rating))));
 
-    // Escena: la mesa de verdad para manos generadas, o la ficha del error para el repaso
+    // Escena. Ordenador: la mesa grande en los ejercicios generados; en el repaso, la ficha de tu mano con una mesa pequeña al lado.
+    // Móvil: la ficha de tu mano, la línea de acción siempre visible y la mesa completa en «Ver mesa».
+    // Móvil en vertical o en horizontal (pantalla baja): ficha + línea de acción + «Ver mesa»
+    const phone = !!(root.matchMedia && root.matchMedia('(max-width: 760px), (orientation: landscape) and (max-height: 560px)').matches);
+    doc.body.classList.add('trn-drill');
+    const view = spot.review ? UI.viewFromTable(spot.decision) : spot.view;
+    const legacy = spot.review && !view;
+    const stripEl = view ? UI.actionStrip(view) : UI.legacyStrip(spot.position, spot.numPlayers);
     let scene;
-    if (spot.review) scene = reviewScene(spot);
+    if (!spot.review && !phone) scene = miniTable(view, 'trn-scene--big');
     else {
-      const view = spot.view;
-      const ui = P().TableUI(view.players.length);
-      ui.speed = 0.6;
-      const flags = {};
-      for (const a of view.actions || []) if (a.street === view.street || a.type === 'fold') flags[a.seat] = flagOf(a);
-      scene = ui.el;
-      root.requestAnimationFrame(() => ui.paint(view, { flags, acting: 0, dealt: true, hint: false, hidden: false, winners: new Set(), guesses: {} }));
+      const card = spotCard(spot, view);
+      if (phone) scene = h('div', { class: 'trn-scene' }, card, stripEl, view ? h('details', { class: 'trn-mesa' }, h('summary', {}, 'Ver mesa'), miniTable(view)) : null);
+      else scene = h('div', { class: 'trn-scene trn-scene--review' + (legacy ? ' is-legacy' : '') }, card, view ? h('div', { class: 'trn-scene__side' }, h('p', { class: 'eyebrow' }, 'La mesa en ese momento'), miniTable(view, 'trn-mini')) : stripEl);
     }
-    const hero = spot.review ? null : spot.view.players[0];
     const effTxt = spot.effBB ? String(spot.effBB).replace('.', ',') + ' BB' : '';
     const situation = h('div', { class: 'trn-run__sit' },
       h('p', { class: 'trn-run__q' }, '¿Qué haces?'),
       h('p', { class: 'muted' },
-        'Estás en ' + (spot.position || '—') + (effTxt ? ' con ' + effTxt + ' efectivas' : '') + '. ' + (spot.review ? '' : storyOf(spot.view) + ' ') +
+        'Estás en ' + (spot.position || '—') + (effTxt ? ' con ' + effTxt + ' efectivas' : '') + '. ' + (view ? UI.storyLine(view) + ' ' : '') +
         'Bote ' + fmtChips(an.pot) + (an.toCall > 0 ? ' · para pagar ' + fmtChips(an.toCall) + '.' : ' · nadie te obliga a pagar.')));
+    if (!phone && !spot.review) situation.append(stripEl);
+    const hero = spot.review ? null : spot.view.players[0];
     const optsBox = h('div', { class: 'trn-run__opts' }, an.options.map((o, idx) =>
       h('button', { class: 'btn btn--lg trn-opt' + (o.type === 'fold' ? ' btn--fold' : ''), type: 'button', dataset: { key: o.key }, onclick: () => answer(o.key) },
         h('span', { class: 'kbd' }, String(idx + 1)), o.label)));
@@ -262,17 +258,29 @@
     root.scrollTo(0, 0);
   }
 
-  function reviewScene(spot) {
-    const d = spot.decision;
-    const board = d.board || [];
+  // La mesa de verdad (TableUI de app.js) pintada con una vista; en pequeño se reescala sola
+  function miniTable(view, cls) {
+    const ui = P().TableUI(view.players.length);
+    ui.speed = 0.6;
+    const flags = {};
+    for (const a of view.actions || []) if (a.street === view.street || a.type === 'fold') flags[a.seat] = flagOf(a);
+    root.requestAnimationFrame(() => ui.paint(view, { flags, acting: 0, dealt: true, hint: false, hidden: false, winners: new Set(), guesses: {} }));
+    return h('div', { class: 'trn-tablewrap' + (cls ? ' ' + cls : '') }, ui.el);
+  }
+  // Ficha de la mano: tus cartas, el tablero y los datos clave
+  function spotCard(spot, view) {
+    const d = spot.review ? spot.decision : null;
+    const hole = d ? d.hole : spot.view.players[0].hole;
+    const board = d ? d.board || [] : spot.view.board || [];
+    const an = spot.analysis;
     return h('section', { class: 'trn-card' },
-      h('p', { class: 'eyebrow brass' }, 'Error de tu torneo' + (d.handNo ? ' · mano ' + d.handNo : '')),
+      h('p', { class: 'eyebrow brass' }, d ? 'Error de tu torneo' + (d.handNo ? ' · mano ' + d.handNo : '') : 'Tu mano'),
       h('div', { class: 'trn-card__cards' },
-        h('div', {}, h('span', { class: 'eyebrow' }, 'Tu mano'), UI.cardsEl(d.hole, { size: 'lg' })),
+        h('div', {}, h('span', { class: 'eyebrow' }, 'Tu mano'), UI.cardsEl(hole, { size: 'lg' })),
         h('div', {}, h('span', { class: 'eyebrow' }, 'Tablero'), board.length ? UI.cardsEl(board, { size: 'md' }) : h('p', { class: 'trn-card__pre' }, 'Antes del flop'))),
       h('dl', { class: 'trn-card__stats' },
-        kpi('Calle', streetName(d.street)), kpi('Posición', d.position || '—'), kpi('Stack', d.stackBB !== undefined ? String(d.stackBB).replace('.', ',') + ' BB' : '—'),
-        kpi('Bote', fmtChips(d.pot || 0)), kpi('A pagar', d.toCall ? fmtChips(d.toCall) : '—')));
+        kpi('Calle', streetName(spot.street)), kpi('Posición', spot.position || '—'), kpi('Stack', spot.effBB !== undefined && spot.effBB !== null ? String(spot.effBB).replace('.', ',') + ' BB' : '—'),
+        kpi('Bote', fmtChips(an.pot || 0)), kpi('A pagar', an.toCall ? fmtChips(an.toCall) : '—')));
   }
 
   function answer(key) {
@@ -328,6 +336,7 @@
   function finish() {
     const run = S.run;
     run.done = true;
+    doc.body.classList.remove('trn-drill');
     let bonus = 0;
     if (run.kind === 'daily') {
       bonus = T().finishDaily(S.st, run.dailyKey, run.results.map((r) => !!(r && r.correct)));

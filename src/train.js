@@ -280,7 +280,7 @@
         if (!d || !d.options || d.options.length < 2 || !d.hole || d.hole.length < 2) return;
         const id = (r.id || 'r') + ':' + i;
         const rv = (st && st.reviewed[id]) || { n: 0, mastered: false };
-        items.push({ id, decision: d, report: { id: r.id, endedAt: r.endedAt, difficulty: r.difficulty }, mastered: !!rv.mastered, tries: rv.n });
+        items.push({ id, decision: d, report: { id: r.id, endedAt: r.endedAt, difficulty: r.difficulty, numPlayers: r.numPlayers }, mastered: !!rv.mastered, tries: rv.n });
       });
     }
     items.sort((a, b) => (a.mastered - b.mastered) || (b.decision.evLossBB || 0) - (a.decision.evLossBB || 0));
@@ -293,7 +293,7 @@
     const options = d.options.map((o, i) => ({ key: 'o' + i + (o.key ? '-' + o.key : ''), type: o.type, to: o.to, label: o.label, ev: o.ev !== undefined ? o.ev : (o.evBB || 0) * bb, evBB: o.evBB !== undefined ? o.evBB : (o.ev || 0) / bb }));
     const best = options.slice().sort((a, b) => b.ev - a.ev)[0];
     return {
-      id: item.id, review: true, decision: d,
+      id: item.id, review: true, decision: d, numPlayers: item.report && item.report.numPlayers,
       analysis: { options, bestKey: best.key, bestEV: best.ev, bb, pot: d.pot || 0, toCall: d.toCall || 0, hole: d.hole, board: d.board || [], equity: d.equity, potOdds: d.potOdds, requiredEquity: d.potOdds, street: d.street, position: d.position, notes: d.why ? [d.why] : [] },
       street: d.street, position: d.position, toCall: d.toCall || 0, pot: d.pot || 0, bb, effBB: d.stackBB,
       bestKey: best.key, bestType: best.type, leaks: d.leak ? [d.leak] : [], themes: [], difficulty: 2,

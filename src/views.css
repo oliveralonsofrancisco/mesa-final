@@ -477,3 +477,5 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   .vw-gauge__val { font-size: 1.9rem; }
   .vw-cam__eq { padding-inline: 22px 20px; }
 }
+.vw-dec__table { display: grid; gap: 8px; padding: 0 18px 14px; min-width: 0; }
+.vw-dec__table > .eyebrow { text-transform: none; letter-spacing: 0.04em; font-size: 0.82rem; color: var(--ink-2); }

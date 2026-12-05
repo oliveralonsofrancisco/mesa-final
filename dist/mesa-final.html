@@ -1492,6 +1492,8 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   .vw-gauge__val { font-size: 1.9rem; }
   .vw-cam__eq { padding-inline: 22px 20px; }
 }
+.vw-dec__table { display: grid; gap: 8px; padding: 0 18px 14px; min-width: 0; }
+.vw-dec__table > .eyebrow { text-transform: none; letter-spacing: 0.04em; font-size: 0.82rem; color: var(--ink-2); }
 
 /* ==== train.css ==== */
 /* Mesa Final — Entrenar: portada (nivel, reto diario, plan, temas, repaso) y el entrenador de ejercicios */
@@ -1647,6 +1649,80 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
 }
 @media (prefers-reduced-motion: reduce) {
   .trn__shuffle .pk-card, .trn-verdict { animation: none; }
+}
+
+/* ---------- Línea de acción (UI.actionStrip): asientos en orden de juego ---------- */
+.astrip-wrap { display: grid; gap: 6px; min-width: 0; }
+.astrip { list-style: none; margin: 0; padding: 2px 2px 6px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+.astrip__seat {
+  flex: 0 0 auto; display: grid; gap: 1px; min-width: 76px; padding: 7px 10px 8px; border-radius: 8px;
+  background: var(--panel); border: 1px solid var(--line); font-family: var(--f-cond);
+}
+.astrip__pos { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.astrip__stack { font-size: 0.8rem; color: var(--ink-3); }
+.astrip__act { font-size: 0.86rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.astrip__seat.is-hero { border-color: var(--brass); background: linear-gradient(180deg, var(--brass-wash), var(--panel)); box-shadow: 0 0 0 1px var(--brass-lo), 0 0 16px rgba(226, 179, 84, 0.25); }
+.astrip__seat.is-hero .astrip__pos, .astrip__seat.is-hero .astrip__act { color: var(--brass-hi); }
+.astrip__seat.is-aggr { border-color: rgba(255, 159, 77, 0.45); }
+.astrip__seat.is-aggr .astrip__act { color: var(--warn); }
+.astrip__seat.is-call .astrip__act { color: var(--ink); }
+.astrip__seat.is-blind .astrip__act { color: var(--ink-2); }
+.astrip__seat.is-folded { opacity: 0.45; }
+.astrip__seat.is-wait .astrip__act { color: var(--ink-3); font-weight: 500; }
+.astrip.is-legacy .astrip__seat:not(.is-hero) { opacity: 0.55; }
+.astrip__legacy { font-size: var(--t-s); color: var(--ink-3); }
+.trn-run__sit .astrip-wrap { margin-top: 8px; }
+
+/* ---------- Escena del ejercicio ---------- */
+.trn-tablewrap { min-width: 0; }
+.trn-scene { display: grid; gap: 12px; min-width: 0; }
+.trn-scene--review { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 18px; align-items: start; }
+.trn-scene--review.is-legacy { grid-template-columns: minmax(0, 1fr); }
+.trn-scene__side { display: grid; gap: 8px; min-width: 0; }
+.trn-mini .tbl { width: 100%; }
+.trn-mesa { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--booth); }
+.trn-mesa summary { padding: 11px 14px; cursor: pointer; font: 700 0.9rem var(--f-cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+.trn-mesa[open] summary { border-bottom: 1px solid var(--line); }
+.trn-mesa .trn-tablewrap { padding: 10px 6px 14px; }
+@media (max-width: 1100px) {
+  .trn-scene--review { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px), (orientation: landscape) and (max-height: 560px) {
+  /* 6 asientos caben en 360 px sin desplazar; con 7–9 la tira se desliza */
+  .astrip { gap: 4px; }
+  .astrip__seat { flex: 1 0 52px; min-width: 0; padding: 6px 6px 7px; }
+  .astrip__pos { font-size: 0.8rem; letter-spacing: 0.03em; }
+  .astrip__stack { font-size: 0.72rem; }
+  .astrip__act { font-size: 0.74rem; white-space: normal; line-height: 1.1; }
+}
+
+/* Móvil en horizontal: durante una tanda, sin menú lateral (se sale con «Salir») y todo más compacto */
+@media (orientation: landscape) and (max-height: 560px) {
+  body.trn-drill .app { grid-template-columns: minmax(0, 1fr); }
+  body.trn-drill .rail { display: none; }
+  body.trn-drill .stage {
+    padding-block: max(8px, env(safe-area-inset-top, 0px)) 16px;
+    padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+  }
+  .trn-run .tview { gap: 10px; }
+  .trn-run .tview__main { gap: 8px; }
+  .trn-run__bar { padding-block: 4px; }
+  .trn-card { padding: 12px 16px; gap: 10px; }
+  .trn-card > .eyebrow:first-child { display: none; }
+  .trn-card__cards { gap: 18px; }
+  .trn-card .pk-card.size-lg { --cw: 46px; }
+  .trn-card .pk-card.size-md { --cw: 38px; }
+  .trn-card__pre { padding-bottom: 8px; font-size: 0.95rem; }
+  .trn-card__stats { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 8px; }
+  .trn-card__stats dd { font-size: 1rem; }
+  .trn-run__q { font-size: 1.35rem; }
+  .trn-run__sit .muted { font-size: 0.9rem; }
+  .trn-run__opts { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  .trn-opt { min-height: 46px; font-size: 0.95rem; }
+  .trn-verdict { padding: 10px 14px; }
+  .trn-verdict b, .trn-verdict__pts { font-size: 1.25rem; }
+  .trn-scene { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 10px; }
+  .trn-scene > .trn-card { grid-row: span 2; }
 }
 
 </style>
@@ -4042,6 +4118,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
         chosenEV: round(chosenEV, 2), bestEV: round(bestEV, 2), bestLabel: bestOpt.label, bestType: bestOpt.type,
         evLoss: round(evLoss, 2), evLossBB: round(evLoss / bb, 3), correct, leak, hintUsed: this.hintPending,
         options: an.options.map((o) => dropUndef({ key: o.key, type: o.type, to: o.to, label: o.label, ev: round(o.ev, 2), evBB: round(o.evBB, 3) })),
+        table: tableSnapshot(state),
       };
       d.chosenEVBB = round(chosenEV / bb, 3);
       d.bestEVBB = round(bestEV / bb, 3);
@@ -4081,6 +4158,18 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     const others = d.options.filter((o) => !(o.type === d.chosen.type && (o.to === undefined || o.to === d.chosen.to)));
     if (!others.length) return 0;
     return (d.chosenEV - Math.max(...others.map((o) => o.ev))) / d.bb;
+  }
+  // Instantánea compacta de la mesa en el momento de decidir (para repasar el error viendo quién había y qué hizo).
+  // seats: n nombre, pos posición, st stack, b apuesta en la calle, f retirado, ai all-in, o eliminado, ih en la mano, pr perfil visible.
+  // acts: [asiento, calle (p/f/t/r), tipo, fichas añadidas, apuesta total, all-in]
+  function tableSnapshot(v) {
+    if (!v || !Array.isArray(v.players)) return null;
+    const pos = (i) => { try { return (PK.Game && PK.Game.positionName && PK.Game.positionName(v, i)) || ''; } catch (e) { return ''; } };
+    return {
+      v: 1, button: v.button, bb: v.bb, street: v.street,
+      seats: v.players.map((p, i) => dropUndef({ n: p.name, pos: pos(i), st: p.stack, b: p.bet || 0, f: p.folded ? 1 : 0, ai: p.allIn ? 1 : 0, o: p.out ? 1 : 0, ih: p.inHand ? 1 : 0, pr: p.profile || undefined })),
+      acts: (v.actions || []).map((a) => [a.seat, (a.street || 'p')[0], a.type, a.amount || 0, a.to || 0, a.allIn ? 1 : 0]),
+    };
   }
   const slim = (d, margins) => Object.assign({}, d, margins ? { marginBB: round(margin(d), 2) } : {});
 
@@ -4247,7 +4336,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     return g;
   }
 
-  PK.Coach = { Session, buildReport, aggregate, LEAKS, grade, MIN_DECISIONS };
+  PK.Coach = { Session, buildReport, aggregate, LEAKS, grade, MIN_DECISIONS, tableSnapshot };
   if (typeof module !== 'undefined' && module.exports) module.exports = PK.Coach;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -4535,7 +4624,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
         if (!d || !d.options || d.options.length < 2 || !d.hole || d.hole.length < 2) return;
         const id = (r.id || 'r') + ':' + i;
         const rv = (st && st.reviewed[id]) || { n: 0, mastered: false };
-        items.push({ id, decision: d, report: { id: r.id, endedAt: r.endedAt, difficulty: r.difficulty }, mastered: !!rv.mastered, tries: rv.n });
+        items.push({ id, decision: d, report: { id: r.id, endedAt: r.endedAt, difficulty: r.difficulty, numPlayers: r.numPlayers }, mastered: !!rv.mastered, tries: rv.n });
       });
     }
     items.sort((a, b) => (a.mastered - b.mastered) || (b.decision.evLossBB || 0) - (a.decision.evLossBB || 0));
@@ -4548,7 +4637,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     const options = d.options.map((o, i) => ({ key: 'o' + i + (o.key ? '-' + o.key : ''), type: o.type, to: o.to, label: o.label, ev: o.ev !== undefined ? o.ev : (o.evBB || 0) * bb, evBB: o.evBB !== undefined ? o.evBB : (o.ev || 0) / bb }));
     const best = options.slice().sort((a, b) => b.ev - a.ev)[0];
     return {
-      id: item.id, review: true, decision: d,
+      id: item.id, review: true, decision: d, numPlayers: item.report && item.report.numPlayers,
       analysis: { options, bestKey: best.key, bestEV: best.ev, bb, pot: d.pot || 0, toCall: d.toCall || 0, hole: d.hole, board: d.board || [], equity: d.equity, potOdds: d.potOdds, requiredEquity: d.potOdds, street: d.street, position: d.position, notes: d.why ? [d.why] : [] },
       street: d.street, position: d.position, toCall: d.toCall || 0, pot: d.pot || 0, bb, effBB: d.stackBB,
       bestKey: best.key, bestType: best.type, leaks: d.leak ? [d.leak] : [], themes: [], difficulty: 2,
@@ -5137,6 +5226,83 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     return out;
   }
 
+  // ---------- Mesa de una decisión: línea de acción y frase con lo que ha pasado ----------
+  const STREET_KEY = { p: 'preflop', f: 'flop', t: 'turn', r: 'river' };
+  // Reconstruye una vista de mesa (la forma de Game.getView) a partir de la instantánea que guarda el coach (d.table)
+  function viewFromTable(d) {
+    const T = d && d.table;
+    if (!T || !Array.isArray(T.seats)) return null;
+    return {
+      button: T.button, bb: T.bb || d.bb, street: T.street || d.street, board: (d.board || []).slice(), pot: d.pot || 0, handNo: d.handNo,
+      players: T.seats.map((s, i) => ({ seat: i, name: s.n || s.pos || 'Rival', pos: s.pos, stack: s.st || 0, bet: s.b || 0, folded: !!s.f, allIn: !!s.ai, out: !!s.o, inHand: !!s.ih, profile: s.pr || null, isHero: i === 0, hole: i === 0 ? (d.hole || []).slice() : [] })),
+      actions: (T.acts || []).map((a) => ({ seat: a[0], street: STREET_KEY[a[1]] || a[1], type: a[2], amount: a[3], to: a[4], allIn: !!a[5] })),
+    };
+  }
+  const posOf = (view, i) => (view.players[i] && view.players[i].pos) || (PK.Game && PK.Game.positionName ? PK.Game.positionName(view, i) : '') || '';
+  // Asientos vivos en orden de acción de la calle: preflop UTG → … → BTN → SB → BB; después SB → BB → … → BTN
+  function actionOrder(view) {
+    const n = view.players.length, alive = [];
+    for (let k = 0; k < n; k++) { const i = (view.button + k) % n; if (!view.players[i].out) alive.push(i); }
+    if (view.street === 'preflop') return alive.length <= 2 ? alive : alive.slice(3).concat(alive.slice(0, 3));
+    return alive.slice(1).concat(alive.slice(0, 1));
+  }
+  const bbTxt = (chips, bb) => { const x = chips / (bb || 1); return (Math.abs(x) >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toString().replace('.', ',') + ' BB'; };
+  function actText(a, bb) {
+    if (a.type === 'fold') return 'fuera';
+    if (a.type === 'check') return 'pasa';
+    if (a.allIn || a.type === 'allin') return 'all-in ' + bbTxt(a.to || a.amount, bb);
+    if (a.type === 'call') return 'paga ' + bbTxt(a.to || a.amount, bb);
+    if (a.type === 'bet') return 'apuesta ' + bbTxt(a.to, bb);
+    return 'sube a ' + bbTxt(a.to, bb);
+  }
+  // Una tira con los asientos en orden de acción: tu posición en latón, retirados atenuados y lo que hizo cada uno
+  function actionStrip(view, opts = {}) {
+    const bb = view.bb || 1, order = actionOrder(view);
+    const last = {};
+    for (const a of view.actions || []) if (a.street === view.street || a.type === 'fold') last[a.seat] = a;
+    const wrap = h('ol', { class: 'astrip', 'aria-label': 'Orden de acción en esta calle' });
+    let reached = false;
+    for (const i of order) {
+      const p = view.players[i], a = last[i];
+      const hero = i === 0;
+      let txt, kind = '';
+      if (hero) { txt = 'te toca'; kind = 'is-hero'; reached = true; }
+      else if (p.folded || (a && a.type === 'fold')) { txt = 'fuera'; kind = 'is-folded'; }
+      else if (a) { txt = actText(a, bb); kind = a.type === 'raise' || a.type === 'bet' || a.allIn || a.type === 'allin' ? 'is-aggr' : 'is-call'; }
+      else if (p.bet > 0) { txt = 'ciega ' + bbTxt(p.bet, bb); kind = 'is-blind'; }
+      else { txt = reached ? 'por hablar' : 'espera'; kind = 'is-wait'; }
+      wrap.append(h('li', { class: 'astrip__seat ' + kind },
+        h('b', { class: 'astrip__pos' }, hero ? 'Tú · ' + (posOf(view, i) || '—') : posOf(view, i) || '—'),
+        h('span', { class: 'astrip__stack num' }, bbTxt(p.stack + (p.bet || 0), bb)),
+        h('span', { class: 'astrip__act' }, txt)));
+    }
+    if (opts.note) wrap.append(h('li', { class: 'astrip__note' }, opts.note));
+    return h('div', { class: 'astrip-wrap' }, wrap);
+  }
+  // Errores antiguos sin mesa guardada: solo la posición, entre las de una mesa de n jugadores
+  function legacyStrip(position, n) {
+    for (let k = Math.min(9, Math.max(2, n || 6)); k >= 2; k--) {
+      const fake = { button: 0, street: 'preflop', players: Array.from({ length: k }, () => ({ out: false })) };
+      const names = Array.from({ length: k }, (_, i) => (PK.Game && PK.Game.positionName ? PK.Game.positionName(fake, i) : ''));
+      const heroIdx = names.indexOf(position);
+      if (heroIdx < 0) continue;
+      const order = actionOrder(fake);
+      return h('div', { class: 'astrip-wrap' }, h('ol', { class: 'astrip is-legacy', 'aria-label': 'Tu posición en la mesa' },
+        order.map((i) => h('li', { class: 'astrip__seat ' + (i === heroIdx ? 'is-hero' : 'is-wait') },
+          h('b', { class: 'astrip__pos' }, i === heroIdx ? 'Tú · ' + names[i] : names[i]),
+          h('span', { class: 'astrip__act' }, i === heroIdx ? 'te toca' : '¿?')))),
+        h('p', { class: 'astrip__legacy' }, 'Mano anterior a esta función: solo se guardó tu posición, no lo que hicieron los rivales.'));
+    }
+    return null;
+  }
+  // Frase con la acción de la calle antes de tu turno: «UTG sube a 3 BB · CO va all-in 12 BB · SB paga 12 BB»
+  function storyLine(view) {
+    const bb = view.bb || 1;
+    const acts = (view.actions || []).filter((a) => a.street === view.street && a.type !== 'fold' && a.seat !== 0);
+    if (!acts.length) return view.street === 'preflop' ? 'Todos se han retirado hasta ti.' : 'Nadie ha apostado todavía.';
+    return acts.map((a) => (posOf(view, a.seat) || 'Rival') + ' ' + (a.allIn || a.type === 'allin' ? 'va ' : '') + actText(a, bb)).join(' · ') + '.';
+  }
+
   // ---------- Almacenamiento local seguro ----------
   function lsGet(key, def) {
     try { const v = localStorage.getItem(key); return v === null ? def : JSON.parse(v); } catch (e) { return def; }
@@ -5162,6 +5328,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     fmtChips, fmtBB, fmtNum1, pct, signed, ordinal, fmtDate, fmtDuration,
     cardEl, cardsEl, cardName, cardText, cardInline, chipStackEl,
     toast, modal, lineChart, niceTicks, lsGet, lsSet, ICONS, icon,
+    viewFromTable, actionOrder, actionStrip, legacyStrip, storyLine,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -5537,9 +5704,17 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
           stat('Stack', fmtNum1(num(d.stackBB)) + ' BB'),
           stat('Tu equity', fmtPct(d.equity)),
           stat('Necesitabas', num(d.potOdds) > 0 ? fmtPct(d.potOdds) : '—'))),
+      decisionTable(d),
       rows.length ? h('div', { class: 'vw-dec__ev' }, h('span', { class: 'eyebrow', text: 'EV de cada opción, en ciegas grandes' }), evBars(rows)) : null,
       verdictLine(d, miss, chosenTxt, best, lead),
       miss && d.why ? h('p', { class: 'vw-dec__why' }, h('span', { class: 'eyebrow', text: 'Por qué' }), ' ', d.why) : null);
+  }
+
+  // Quién había en la mesa y qué hizo cada uno antes de tu decisión (si el informe guardó la mesa)
+  function decisionTable(d) {
+    const view = PK.UI.viewFromTable && PK.UI.viewFromTable(d);
+    if (!view) return null;
+    return h('div', { class: 'vw-dec__table' }, h('span', { class: 'eyebrow', text: 'La mesa · ' + PK.UI.storyLine(view) }), PK.UI.actionStrip(view));
   }
 
   function mistakesSection(r, idx) {
@@ -7722,13 +7897,13 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   // ---------- Entrada desde el enrutado ----------
   function show(box) {
     S.box = box;
-    if (S.run && !S.run.done) return; // una tanda en curso se queda como estaba
+    if (S.run && !S.run.done) { doc.body.classList.add('trn-drill'); return; } // una tanda en curso se queda como estaba
     renderLoading('Cargando tu progreso…');
     loadState().then(() => {
       if (!(app().reports || []).length && PK.App.refreshReports) return PK.App.refreshReports();
     }).then(() => { if (!S.run || S.run.done) { S.run = null; renderHome(); } });
   }
-  function hide() { /* la tanda sigue en memoria: al volver se continúa */ }
+  function hide() { doc.body.classList.remove('trn-drill'); /* la tanda sigue en memoria: al volver se continúa */ }
 
   function renderLoading(msg, progress) {
     clear(S.box).append(h('div', { class: 'trn trn--loading' },
@@ -7741,6 +7916,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   //  Portada
   // ======================================================================
   function renderHome() {
+    doc.body.classList.remove('trn-drill');
     const st = S.st;
     const Tr = T();
     const rank = Tr.rankOf(st.rating);
@@ -7896,15 +8072,6 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     if (a.type === 'bet') return { text: 'Apuesta ' + fmtChips(a.to), kind: 'bet' };
     return { text: 'Sube a ' + fmtChips(a.to), kind: 'raise' };
   }
-  // Una frase con lo que ha pasado en la calle antes de tu turno
-  function storyOf(view) {
-    const pos = (seat) => (PK.AI.positionName ? PK.AI.positionName(view, seat) : '') || 'Rival';
-    const acts = (view.actions || []).filter((a) => a.street === view.street && a.type !== 'fold' && a.seat !== 0);
-    const verb = (a) => (a.allIn || a.type === 'allin' ? 'va all-in' : a.type === 'call' ? 'paga' : a.type === 'check' ? 'pasa' : a.type === 'bet' ? 'apuesta ' + fmtChips(a.to) : 'sube a ' + fmtChips(a.to));
-    if (!acts.length) return view.street === 'preflop' ? 'Todos se han retirado hasta ti.' : 'Nadie ha apostado todavía.';
-    return acts.map((a) => pos(a.seat) + ' ' + verb(a)).join(' · ') + '.';
-  }
-
   function renderSpot() {
     const run = S.run;
     const spot = run.spots[run.i];
@@ -7920,25 +8087,29 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
       h('span', { class: 'tbar__spacer' }),
       h('div', { class: 'tbar__cell trn-run__lvl' }, h('span', { class: 'eyebrow' }, 'Nivel'), h('b', { class: 'num' }, String(S.st.rating))));
 
-    // Escena: la mesa de verdad para manos generadas, o la ficha del error para el repaso
+    // Escena. Ordenador: la mesa grande en los ejercicios generados; en el repaso, la ficha de tu mano con una mesa pequeña al lado.
+    // Móvil: la ficha de tu mano, la línea de acción siempre visible y la mesa completa en «Ver mesa».
+    // Móvil en vertical o en horizontal (pantalla baja): ficha + línea de acción + «Ver mesa»
+    const phone = !!(root.matchMedia && root.matchMedia('(max-width: 760px), (orientation: landscape) and (max-height: 560px)').matches);
+    doc.body.classList.add('trn-drill');
+    const view = spot.review ? UI.viewFromTable(spot.decision) : spot.view;
+    const legacy = spot.review && !view;
+    const stripEl = view ? UI.actionStrip(view) : UI.legacyStrip(spot.position, spot.numPlayers);
     let scene;
-    if (spot.review) scene = reviewScene(spot);
+    if (!spot.review && !phone) scene = miniTable(view, 'trn-scene--big');
     else {
-      const view = spot.view;
-      const ui = P().TableUI(view.players.length);
-      ui.speed = 0.6;
-      const flags = {};
-      for (const a of view.actions || []) if (a.street === view.street || a.type === 'fold') flags[a.seat] = flagOf(a);
-      scene = ui.el;
-      root.requestAnimationFrame(() => ui.paint(view, { flags, acting: 0, dealt: true, hint: false, hidden: false, winners: new Set(), guesses: {} }));
+      const card = spotCard(spot, view);
+      if (phone) scene = h('div', { class: 'trn-scene' }, card, stripEl, view ? h('details', { class: 'trn-mesa' }, h('summary', {}, 'Ver mesa'), miniTable(view)) : null);
+      else scene = h('div', { class: 'trn-scene trn-scene--review' + (legacy ? ' is-legacy' : '') }, card, view ? h('div', { class: 'trn-scene__side' }, h('p', { class: 'eyebrow' }, 'La mesa en ese momento'), miniTable(view, 'trn-mini')) : stripEl);
     }
-    const hero = spot.review ? null : spot.view.players[0];
     const effTxt = spot.effBB ? String(spot.effBB).replace('.', ',') + ' BB' : '';
     const situation = h('div', { class: 'trn-run__sit' },
       h('p', { class: 'trn-run__q' }, '¿Qué haces?'),
       h('p', { class: 'muted' },
-        'Estás en ' + (spot.position || '—') + (effTxt ? ' con ' + effTxt + ' efectivas' : '') + '. ' + (spot.review ? '' : storyOf(spot.view) + ' ') +
+        'Estás en ' + (spot.position || '—') + (effTxt ? ' con ' + effTxt + ' efectivas' : '') + '. ' + (view ? UI.storyLine(view) + ' ' : '') +
         'Bote ' + fmtChips(an.pot) + (an.toCall > 0 ? ' · para pagar ' + fmtChips(an.toCall) + '.' : ' · nadie te obliga a pagar.')));
+    if (!phone && !spot.review) situation.append(stripEl);
+    const hero = spot.review ? null : spot.view.players[0];
     const optsBox = h('div', { class: 'trn-run__opts' }, an.options.map((o, idx) =>
       h('button', { class: 'btn btn--lg trn-opt' + (o.type === 'fold' ? ' btn--fold' : ''), type: 'button', dataset: { key: o.key }, onclick: () => answer(o.key) },
         h('span', { class: 'kbd' }, String(idx + 1)), o.label)));
@@ -7954,17 +8125,29 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     root.scrollTo(0, 0);
   }
 
-  function reviewScene(spot) {
-    const d = spot.decision;
-    const board = d.board || [];
+  // La mesa de verdad (TableUI de app.js) pintada con una vista; en pequeño se reescala sola
+  function miniTable(view, cls) {
+    const ui = P().TableUI(view.players.length);
+    ui.speed = 0.6;
+    const flags = {};
+    for (const a of view.actions || []) if (a.street === view.street || a.type === 'fold') flags[a.seat] = flagOf(a);
+    root.requestAnimationFrame(() => ui.paint(view, { flags, acting: 0, dealt: true, hint: false, hidden: false, winners: new Set(), guesses: {} }));
+    return h('div', { class: 'trn-tablewrap' + (cls ? ' ' + cls : '') }, ui.el);
+  }
+  // Ficha de la mano: tus cartas, el tablero y los datos clave
+  function spotCard(spot, view) {
+    const d = spot.review ? spot.decision : null;
+    const hole = d ? d.hole : spot.view.players[0].hole;
+    const board = d ? d.board || [] : spot.view.board || [];
+    const an = spot.analysis;
     return h('section', { class: 'trn-card' },
-      h('p', { class: 'eyebrow brass' }, 'Error de tu torneo' + (d.handNo ? ' · mano ' + d.handNo : '')),
+      h('p', { class: 'eyebrow brass' }, d ? 'Error de tu torneo' + (d.handNo ? ' · mano ' + d.handNo : '') : 'Tu mano'),
       h('div', { class: 'trn-card__cards' },
-        h('div', {}, h('span', { class: 'eyebrow' }, 'Tu mano'), UI.cardsEl(d.hole, { size: 'lg' })),
+        h('div', {}, h('span', { class: 'eyebrow' }, 'Tu mano'), UI.cardsEl(hole, { size: 'lg' })),
         h('div', {}, h('span', { class: 'eyebrow' }, 'Tablero'), board.length ? UI.cardsEl(board, { size: 'md' }) : h('p', { class: 'trn-card__pre' }, 'Antes del flop'))),
       h('dl', { class: 'trn-card__stats' },
-        kpi('Calle', streetName(d.street)), kpi('Posición', d.position || '—'), kpi('Stack', d.stackBB !== undefined ? String(d.stackBB).replace('.', ',') + ' BB' : '—'),
-        kpi('Bote', fmtChips(d.pot || 0)), kpi('A pagar', d.toCall ? fmtChips(d.toCall) : '—')));
+        kpi('Calle', streetName(spot.street)), kpi('Posición', spot.position || '—'), kpi('Stack', spot.effBB !== undefined && spot.effBB !== null ? String(spot.effBB).replace('.', ',') + ' BB' : '—'),
+        kpi('Bote', fmtChips(an.pot || 0)), kpi('A pagar', an.toCall ? fmtChips(an.toCall) : '—')));
   }
 
   function answer(key) {
@@ -8020,6 +8203,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   function finish() {
     const run = S.run;
     run.done = true;
+    doc.body.classList.remove('trn-drill');
     let bonus = 0;
     if (run.kind === 'daily') {
       bonus = T().finishDaily(S.st, run.dailyKey, run.results.map((r) => !!(r && r.correct)));
