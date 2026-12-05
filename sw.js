@@ -1,6 +1,6 @@
 /* Mesa Final — service worker: la app funciona sin conexión una vez instalada.
    La página va «red primero» (así llegan las actualizaciones) y el resto «caché primero». */
-const VERSION = '7080eaa611';
+const VERSION = '50585dcdd1';
 const CACHE = 'mesa-final-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './pwa/icon-192-v2.png', './pwa/icon-512-v2.png', './pwa/apple-touch-icon-v2.png'];
 

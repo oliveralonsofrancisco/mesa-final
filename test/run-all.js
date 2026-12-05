@@ -18,13 +18,14 @@ const steps = [
   ['ai', ['test/ai.test.js']],
   ['coach', ['test/coach.test.js']],
   ['train (entrenamiento)', ['test/train.test.js']],
+  ['replay (repetición)', ['test/replay.test.js']],
   ['review-rules (reglas, motor y store)', ['test/review-rules.test.js']],
   ['review-strategy (coach e informe)', ['test/review-strategy.test.js']],
 ];
 if (!noSim) steps.push(['sim (integración, 150 torneos)', ['test/sim.js', '150', '1']]);
 if (!noUI) {
   steps.push(['smoke', ['test/smoke.js']], ['views-preview', ['test/views-preview.js']], ['ui-play (escritorio y móvil)', ['test/ui-play.js']],
-    ['ui-modes', ['test/ui-modes.js']], ['ui-sizes', ['test/ui-sizes.js']], ['ui-cloud', ['test/ui-cloud.js']], ['ui-review (hallazgos de interfaz)', ['test/ui-review.js']], ['ui-landscape (móvil en horizontal)', ['test/ui-landscape.js']], ['ui-train (entrenar)', ['test/ui-train.js']]);
+    ['ui-modes', ['test/ui-modes.js']], ['ui-sizes', ['test/ui-sizes.js']], ['ui-cloud', ['test/ui-cloud.js']], ['ui-review (hallazgos de interfaz)', ['test/ui-review.js']], ['ui-landscape (móvil en horizontal)', ['test/ui-landscape.js']], ['ui-train (entrenar)', ['test/ui-train.js']], ['ui-replay (repetición)', ['test/ui-replay.js']]);
 }
 if (withBots) steps.push(['review-bots (dificultad, estilo y estrategias triviales)', ['test/review-bots.js', 'all', '1']]);
 

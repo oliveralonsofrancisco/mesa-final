@@ -1725,6 +1725,86 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   .trn-scene > .trn-card { grid-row: span 2; }
 }
 
+/* ==== replay.css ==== */
+/* Mesa Final — modo repetición */
+.rp { min-width: 0; }
+.rp--loading, .rp--empty { display: grid; gap: 12px; justify-items: start; padding: 28px; }
+.rp--empty { max-width: 640px; }
+.rp__view { align-items: start; }
+.rp__bar { gap: 8px 20px; }
+.rp__toggles { margin-left: auto; }
+.rp__tog { min-height: 32px; padding: 0 0.8rem; border: 0; border-radius: 7px; background: transparent; color: var(--ink-2); font: 600 0.82rem var(--f-cond); letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; }
+.rp__tog:hover { color: var(--ink); }
+.rp__tog[aria-pressed="true"] { background: var(--raise); color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass-lo); }
+
+/* Equity real en la placa, como el porcentaje de los jugadores en una retransmisión */
+.seat__eq {
+  position: absolute; right: -0.5em; top: -0.95em; z-index: 3; padding: 0.12em 0.55em; border-radius: 999px;
+  background: rgba(6, 8, 10, 0.92); border: 1px solid var(--line-strong); color: var(--ink);
+  font: 700 0.95em var(--f-cond); letter-spacing: 0.02em; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.seat__eq.is-lead { background: linear-gradient(180deg, var(--brass-hi), var(--brass)); border-color: var(--brass); color: var(--on-brass); box-shadow: 0 0 14px rgba(226, 179, 84, 0.55); }
+
+/* Cartas que en la partida estaban ocultas: boca arriba pero oscurecidas, con un ojo tachado */
+.seat.is-xray .seat__cards .pk-card { filter: brightness(0.5) saturate(0.55); box-shadow: inset 0 0 0 999px rgba(6, 8, 10, 0.18), 0 2px 6px rgba(0, 0, 0, 0.5); }
+.seat.is-xray .seat__cards { position: relative; }
+.seat.is-xray .seat__cards::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; translate: -50% -50%; z-index: 2; border-radius: 50%;
+  background: rgba(6, 8, 10, 0.85) center / 14px 14px no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2b354' stroke-width='2' stroke-linecap='round'><path d='M2 12s3.5-7 10-7c2.2 0 4 .7 5.6 1.7M22 12s-3.5 7-10 7c-2.2 0-4-.7-5.6-1.7'/><circle cx='12' cy='12' r='3'/><path d='M3 3l18 18'/></svg>");
+  box-shadow: 0 0 0 1px var(--brass-lo);
+}
+
+.rp__now { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding: 2px 4px 0; }
+.rp__caption { font: 600 clamp(1.05rem, 1.8vw, 1.35rem)/1.3 var(--f-body); color: var(--ink); min-height: 1.3em; }
+.rp__step { color: var(--ink-3); font-size: var(--t-s); letter-spacing: 0.06em; text-transform: uppercase; }
+.rp__scrub { accent-color: var(--brass); width: 100%; }
+.rp__controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.rp__ctl { min-width: 52px; min-height: 46px; font-size: 1.1rem; }
+.rp__play { min-width: 150px; }
+
+.rp__hands { display: grid; gap: 10px; padding-top: 6px; border-top: 1px solid var(--line); }
+.rp__handshead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.rp__handlist { list-style: none; margin: 0; padding: 0 0 6px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+.rp__hand {
+  display: grid; gap: 3px; justify-items: start; min-width: 92px; padding: 8px 10px; border-radius: 8px; cursor: pointer; text-align: left;
+  background: var(--panel); border: 1px solid var(--line); color: var(--ink); font-family: var(--f-cond);
+}
+.rp__hand:hover { border-color: var(--ink-3); }
+.rp__hand.is-now { border-color: var(--brass); box-shadow: 0 0 0 1px var(--brass-lo), 0 0 14px rgba(226, 179, 84, 0.25); }
+.rp__hand.is-out { opacity: 0.5; }
+.rp__hand b { font-size: 1rem; }
+.rp__hand span { font-size: 0.86rem; font-weight: 600; }
+.rp__tag { font-style: normal; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; background: var(--raise); color: var(--ink-2); white-space: nowrap; }
+.rp__tag.is-badbeat, .rp__tag.is-elim { background: var(--bad-wash); color: var(--bad); }
+.rp__tag.is-suckout { background: var(--good-wash); color: var(--good); }
+.rp__tag.is-error { background: var(--warn-wash); color: var(--warn); }
+.rp__nohands { padding: 6px 0; }
+
+.rp__eqs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rp__eqs > div { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-m); background: var(--booth); border: 1px solid var(--line); }
+.rp__eqs .big-num { font-size: 2.2rem; }
+.rp__eqs small { font-size: 0.78rem; line-height: 1.3; }
+
+@media (max-width: 760px) {
+  .rp__toggles { margin-left: 0; width: 100%; }
+  .rp__tog { flex: 1; }
+  .rp__ctl { min-width: 0; flex: 1; }
+  .rp__play { min-width: 0; flex: 2; }
+  .rp .tview { padding-bottom: 20px; }
+}
+/* Móvil en horizontal: sin menú lateral y la mesa a la altura disponible */
+@media (orientation: landscape) and (max-height: 560px) {
+  body.rp-mode[data-view="replay"] .app { grid-template-columns: minmax(0, 1fr); }
+  body.rp-mode[data-view="replay"] .rail { display: none; }
+  body.rp-mode[data-view="replay"] .stage { padding-block: max(8px, env(safe-area-inset-top, 0px)) 16px; padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)); }
+  .rp .tbl { width: min(100%, calc((100dvh - 130px) * 1.78)); aspect-ratio: 1.78 / 1; --rx: 41%; --ry: 36%; --cy: 47%; }
+  .rp .tbl__rail { left: 3%; right: 3%; top: 10%; bottom: 14%; }
+  .rp__ctl { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seat__eq { transition: none; }
+}
+
 </style>
 <div id="app" class="app">
   <nav class="rail" id="rail" aria-label="Secciones"></nav>
@@ -1732,6 +1812,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     <section id="view-lobby" class="view" hidden></section>
     <section id="view-table" class="view" hidden></section>
     <section id="view-train" class="view" hidden></section>
+    <section id="view-replay" class="view" hidden></section>
     <section id="view-report" class="view" hidden></section>
     <section id="view-stats" class="view" hidden></section>
     <section id="view-tools" class="view" hidden></section>
@@ -4660,6 +4741,298 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
+/* ==== replay.js ==== */
+/* Mesa Final — replay.js
+ * Modo repetición: graba cada mano del torneo con TODAS las cartas (Recorder), la reconstruye paso a paso (buildHand),
+ * calcula la equity real de cada jugador con las cartas a la vista (knownEquity) y marca los momentos clave de la
+ * partida (summaries: bad beats, remontadas, errores). Sin DOM: se puede probar en Node.
+ *
+ * Datos grabados (compactos, para la nube y localStorage):
+ *   { v:1, seats:[{n, pr}], decs:[decisión resumida], hands:[{ n, lv, sb, bb, an, btn, st:[stacks], o:[eliminados], h:[[c,c]|0], e:[eventos] }] }
+ * Eventos: ['A',[ante por asiento]] ['P',asiento,fichas,allIn,'s'|'b'] ['H'] reparto ['X',asiento,tipo,fichas,apuestaTotal,allIn]
+ *          ['R',asiento,fichas] devolución ['V',[asientos]] cartas arriba ['S',calle,[cartas]] ['W',[[asiento,mano]]] showdown
+ *          ['T',fichas,[ganadores],mano|null,sinShowdown,{asiento:fichas}] bote ['E',[[asiento,puesto]],{asiento:neto}] fin
+ *          ['D',índice] decisión del héroe (justo antes de su acción)
+ */
+(function (root) {
+  'use strict';
+  const PK = (root.PK = root.PK || {});
+  const E = () => PK.Engine;
+  const round = (x, d = 3) => Math.round(x * 10 ** d) / 10 ** d;
+
+  // ---------- Grabación ----------
+  // Resumen de una decisión del coach (sin la mesa: la repetición ya la tiene)
+  function slimDecision(d) {
+    if (!d) return null;
+    return {
+      street: d.street, eq: d.equity, po: d.potOdds, toCall: d.toCall, pot: d.pot, bb: d.bb, stackBB: d.stackBB, pos: d.position,
+      ch: d.chosen ? { type: d.chosen.type, label: d.chosen.label } : null, best: d.bestLabel, bestType: d.bestType,
+      loss: d.evLossBB || 0, ok: !!d.correct, leak: d.leak || null, why: d.why || '',
+      opts: (d.options || []).map((o) => [o.label, round(o.evBB !== undefined ? o.evBB : (o.ev || 0) / (d.bb || 1), 2), o.type]),
+    };
+  }
+
+  class Recorder {
+    constructor(data) {
+      this.data = data && data.v === 1 ? data : { v: 1, seats: null, decs: [], hands: [] };
+    }
+    static fromJSON(obj) { return new Recorder(obj ? JSON.parse(JSON.stringify(obj)) : null); }
+    toJSON() { return this.data; }
+    get cur() { return this.data.hands[this.data.hands.length - 1]; }
+    push(e) { const c = this.cur; if (c) c.e.push(e); }
+    // ev: el evento que acaba de devolver Tournament.advance()/act(); t: el torneo (su estado ya refleja el evento)
+    event(ev, t) {
+      if (!ev) return;
+      const D = this.data;
+      switch (ev.type) {
+        case 'handStart': {
+          const st = t.getState();
+          if (!D.seats) D.seats = st.players.map((p) => ({ n: p.name, pr: p.profile || null }));
+          D.hands.push({ n: ev.handNo, lv: ev.level, sb: ev.sb, bb: ev.bb, an: ev.ante || 0, btn: ev.button, st: st.players.map((p) => p.stack), o: st.players.map((p) => (p.out ? 1 : 0)), h: null, e: [] });
+          break;
+        }
+        case 'antes': this.push(['A', t.getState().players.map((p) => p.totalIn)]); break;
+        case 'post': this.push(['P', ev.seat, ev.amount, ev.allIn ? 1 : 0, ev.kind === 'sb' ? 's' : 'b']); break;
+        case 'deal': {
+          const c = this.cur;
+          if (c) c.h = t.getState().players.map((p) => (p.hole && p.hole.length === 2 ? p.hole.slice() : 0));
+          this.push(['H']);
+          break;
+        }
+        case 'action': { const a = ev.action; this.push(['X', ev.seat, a.type, a.amount || 0, a.to || 0, a.allIn ? 1 : 0]); break; }
+        case 'return': this.push(['R', ev.seat, ev.amount]); break;
+        case 'reveal': this.push(['V', ev.seats.slice()]); break;
+        case 'street': this.push(['S', ev.street, ev.newCards.slice()]); break;
+        case 'showdown': this.push(['W', ev.hands.map((x) => [x.seat, x.handName])]); break;
+        case 'pot': this.push(['T', ev.amount, ev.winners.slice(), ev.handName || null, ev.uncontested ? 1 : 0, Object.assign({}, ev.shares || {})]); break;
+        case 'handEnd': this.push(['E', ev.eliminated.map((x) => [x.seat, x.place]), Object.assign({}, ev.net)]); break;
+        default: break;
+      }
+    }
+    // Una decisión del héroe registrada por el coach: se enlaza con la acción que viene a continuación
+    decision(d) {
+      const s = slimDecision(d);
+      if (!s) return;
+      this.data.decs.push(s);
+      this.push(['D', this.data.decs.length - 1]);
+    }
+  }
+
+  // ---------- Reconstrucción paso a paso ----------
+  const STREET_ES = { flop: 'Flop', turn: 'Turn', river: 'River' };
+  const cardTxt = (c) => (E().RANKS[c >> 2] === 'T' ? '10' : E().RANKS[c >> 2]) + E().SUIT_SYMBOLS[c & 3];
+  function fmt(n) { return (PK.UI && PK.UI.fmtChips) ? PK.UI.fmtChips(n) : String(n); }
+
+  // Devuelve los fotogramas de una mano: cada uno es una vista de mesa (forma de Game.getView, con TODAS las cartas)
+  // más caption, kind, seat, dec (índice de decisión), winners y visible (asientos cuyas cartas se veían en la partida).
+  function buildHand(data, hi) {
+    const H = data.hands[hi];
+    if (!H) return [];
+    const ps = data.seats.map((s, i) => ({
+      seat: i, name: i === 0 ? 'Tú' : s.n, profile: s.pr, isHero: i === 0, stack: H.st[i], bet: 0, totalIn: 0,
+      folded: false, allIn: false, out: !!H.o[i], inHand: !H.o[i], hole: [], revealed: false, lastAction: null,
+    }));
+    const name = (i) => (i === 0 ? 'Tú' : data.seats[i].n);
+    const v2 = (i, tercera, segunda) => (i === 0 ? segunda : tercera);
+    let board = [], pot = 0, street = 'preflop', dealt = false, swept = false;
+    const actions = [], frames = [];
+    let winners = new Set(), pendingDec = null;
+    const snap = (extra) => frames.push(Object.assign({
+      handNo: H.n, level: H.lv, button: H.btn, bb: H.bb, sb: H.sb, ante: H.an, street, board: board.slice(), pot, dealt,
+      players: ps.map((p) => Object.assign({}, p, { hole: p.hole.slice() })), actions: actions.map((a) => Object.assign({}, a)),
+      winners: new Set(winners), visible: ps.map((p) => p.isHero || p.revealed),
+    }, extra));
+    const sweep = () => { for (const p of ps) p.bet = 0; };
+    snap({ kind: 'start', caption: 'Mano ' + H.n + ' · ciegas ' + fmt(H.sb) + ' / ' + fmt(H.bb) + (H.an ? ' · ante ' + fmt(H.an) : '') + ' · botón: ' + name(H.btn) });
+    for (const e of H.e) {
+      switch (e[0]) {
+        case 'A':
+          e[1].forEach((a, i) => { if (a > 0) { ps[i].stack -= a; ps[i].totalIn += a; pot += a; if (ps[i].stack === 0) ps[i].allIn = true; } });
+          snap({ kind: 'antes', caption: 'Todos ponen el ante (' + fmt(H.an) + ').' });
+          break;
+        case 'P': {
+          const p = ps[e[1]];
+          p.stack -= e[2]; p.bet += e[2]; p.totalIn += e[2]; pot += e[2]; if (e[3]) p.allIn = true;
+          snap({ kind: 'post', seat: e[1], caption: name(e[1]) + ' ' + v2(e[1], 'pone', 'pones') + ' la ciega ' + (e[4] === 's' ? 'pequeña' : 'grande') + ' (' + fmt(e[2]) + ')' + (e[3] ? ', all-in.' : '.') });
+          break;
+        }
+        case 'H':
+          dealt = true;
+          (H.h || []).forEach((h, i) => { if (h) ps[i].hole = h.slice(); });
+          snap({ kind: 'deal', caption: 'Se reparten las cartas.' });
+          break;
+        case 'D':
+          pendingDec = e[1];
+          snap({ kind: 'decision', seat: 0, dec: e[1], acting: 0, caption: 'Te toca decidir.' });
+          break;
+        case 'X': {
+          const [, s, type, amount, to, allIn] = e;
+          const p = ps[s];
+          if (type === 'fold') p.folded = true;
+          else { p.stack -= amount; p.bet = to; p.totalIn += amount; pot += amount; if (allIn) p.allIn = true; }
+          p.lastAction = { type, amount, to };
+          actions.push({ seat: s, street, type, amount, to, allIn: !!allIn });
+          let txt;
+          if (type === 'fold') txt = v2(s, 'se retira', 'te retiras');
+          else if (type === 'check') txt = v2(s, 'pasa', 'pasas');
+          else if (allIn) txt = v2(s, 'va all-in', 'vas all-in') + ' (' + fmt(to) + ')';
+          else if (type === 'call') txt = v2(s, 'paga', 'pagas') + ' ' + fmt(amount);
+          else if (type === 'bet') txt = v2(s, 'apuesta', 'apuestas') + ' ' + fmt(to);
+          else txt = v2(s, 'sube', 'subes') + ' a ' + fmt(to);
+          const dec = s === 0 ? pendingDec : null;
+          if (s === 0) pendingDec = null;
+          snap({ kind: 'action', seat: s, dec, caption: name(s) + ' ' + txt + '.' });
+          break;
+        }
+        case 'R': {
+          const p = ps[e[1]];
+          p.stack += e[2]; p.bet = Math.max(0, p.bet - e[2]); p.totalIn -= e[2]; pot -= e[2];
+          snap({ kind: 'return', seat: e[1], caption: 'Se ' + v2(e[1], 'le devuelven', 'te devuelven') + ' ' + fmt(e[2]) + (e[1] === 0 ? '' : ' a ' + name(e[1])) + ' que nadie igualó.' });
+          break;
+        }
+        case 'V':
+          for (const s of e[1]) ps[s].revealed = true;
+          snap({ kind: 'reveal', caption: 'All-in: se enseñan las cartas.' });
+          break;
+        case 'S':
+          sweep(); board = board.concat(e[2]); street = e[1];
+          for (const p of ps) if (p.lastAction && p.lastAction.type !== 'fold') p.lastAction = null;
+          snap({ kind: 'street', caption: STREET_ES[e[1]] + ': ' + e[2].map(cardTxt).join(' ') });
+          break;
+        case 'W':
+          sweep(); street = 'showdown';
+          for (const [s] of e[1]) ps[s].revealed = true;
+          snap({ kind: 'showdown', caption: 'Showdown: ' + e[1].map(([s, hn]) => name(s) + ' ' + hn.charAt(0).toLowerCase() + hn.slice(1)).join(' · '), hands: e[1] });
+          break;
+        case 'T': {
+          if (!swept) { sweep(); swept = true; }
+          const [, amount, ws, hn, unc, shares] = e;
+          for (const w of ws) ps[w].stack += shares[w] !== undefined ? shares[w] : Math.floor(amount / ws.length);
+          pot -= amount;
+          winners = new Set(ws);
+          const who = ws.map(name).join(' y ');
+          const verb = ws.length > 1 ? 'se reparten' : v2(ws[0], 'gana', 'ganas');
+          snap({ kind: 'pot', winners: new Set(ws), caption: who + ' ' + verb + ' ' + fmt(amount) + (unc ? ' sin enseñar.' : hn ? ' con ' + hn.charAt(0).toLowerCase() + hn.slice(1) + '.' : '.') });
+          break;
+        }
+        case 'E': {
+          for (const [s, place] of e[1]) { ps[s].out = true; ps[s].place = place; }
+          const elim = e[1].map(([s, place]) => name(s) + (s === 0 ? ' quedas' : ' queda') + ' eliminado (' + place + 'º)');
+          const net = e[2] && e[2][0] !== undefined ? e[2][0] : 0;
+          snap({ kind: 'end', net, caption: (elim.length ? elim.join(' · ') + '. ' : '') + 'Fin de la mano' + (net ? ': ' + (net > 0 ? '+' : '−') + fmt(Math.abs(net)) + ' para ti.' : '.') });
+          break;
+        }
+        default: break;
+      }
+    }
+    return frames;
+  }
+
+  // ---------- Equity real (todas las cartas a la vista) ----------
+  // holes: [[c,c], ...] de los que siguen en la mano; devuelve la parte del bote que se lleva cada uno de media (0..1)
+  function knownEquity(holes, board, opts) {
+    opts = opts || {};
+    const n = holes.length;
+    if (n === 0) return [];
+    if (n === 1) return [1];
+    const Eng = E();
+    const used = new Uint8Array(52);
+    for (const h of holes) { used[h[0]] = 1; used[h[1]] = 1; }
+    for (const c of board) used[c] = 1;
+    const deck = [];
+    for (let c = 0; c < 52; c++) if (!used[c]) deck.push(c);
+    const need = 5 - board.length;
+    const eq = new Array(n).fill(0);
+    const cards = new Int32Array(7);
+    const full = board.slice();
+    const scores = new Array(n);
+    let runs = 0;
+    const evalRun = () => {
+      let best = -1, cnt = 0;
+      for (let i = 0; i < n; i++) {
+        cards[0] = holes[i][0]; cards[1] = holes[i][1];
+        for (let k = 0; k < 5; k++) cards[2 + k] = full[k];
+        const s = Eng.evaluate(cards, 7);
+        scores[i] = s;
+        if (s > best) { best = s; cnt = 1; } else if (s === best) cnt++;
+      }
+      for (let i = 0; i < n; i++) if (scores[i] === best) eq[i] += 1 / cnt;
+      runs++;
+    };
+    if (need === 0) evalRun();
+    else if (need === 1) { for (const c of deck) { full[board.length] = c; evalRun(); } }
+    else if (need === 2) {
+      for (let a = 0; a < deck.length; a++) for (let b = a + 1; b < deck.length; b++) { full[board.length] = deck[a]; full[board.length + 1] = deck[b]; evalRun(); }
+    } else {
+      const rng = opts.rng || Eng.makeRng(opts.seed || 12345);
+      const iters = opts.iters || 4000;
+      const work = deck.slice();
+      for (let it = 0; it < iters; it++) {
+        for (let k = 0; k < need; k++) {
+          const j = k + Math.floor(rng() * (work.length - k));
+          const t = work[k]; work[k] = work[j]; work[j] = t;
+          full[board.length + k] = work[k];
+        }
+        evalRun();
+      }
+    }
+    return eq.map((x) => x / runs);
+  }
+  // Equity real de cada asiento en un fotograma (null para quien no está en la mano o ya se retiró)
+  function frameEquity(frame, opts) {
+    const live = frame.players.map((p, i) => i).filter((i) => {
+      const p = frame.players[i];
+      return p.inHand && !p.folded && !p.out && p.hole && p.hole.length === 2;
+    });
+    const out = frame.players.map(() => null);
+    if (!frame.dealt || live.length === 0) return out;
+    const eq = knownEquity(live.map((i) => frame.players[i].hole), frame.board, Object.assign({ seed: 7919 * (frame.handNo || 1) + frame.board.length }, opts));
+    live.forEach((i, k) => { out[i] = eq[k]; });
+    return out;
+  }
+
+  // ---------- Momentos clave de la partida ----------
+  // Por mano: neto del héroe, si se jugó, errores del coach y suerte (bad beat / remontada) según su equity real
+  // en el momento en que dejó de haber decisiones (última acción antes de repartir el resto del tablero).
+  function summaries(data) {
+    return data.hands.map((H, hi) => {
+      const frames = buildHand(data, hi);
+      const last = frames[frames.length - 1] || {};
+      const net = last.net || 0;
+      const decIdx = H.e.filter((e) => e[0] === 'D').map((e) => e[1]);
+      const decs = decIdx.map((i) => data.decs[i]).filter(Boolean);
+      const loss = decs.reduce((a, d) => a + (d.ok ? 0 : d.loss || 0), 0);
+      const tags = [];
+      const heroIn = !!(H.h && H.h[0]);
+      const elim = H.e.some((e) => e[0] === 'E' && e[1].some(([s]) => s === 0));
+      // Fotograma de la última acción: a partir de ahí solo se reparten cartas
+      let luck = null;
+      let lastAct = -1;
+      frames.forEach((f, i) => { if (f.kind === 'action') lastAct = i; });
+      const f = lastAct >= 0 ? frames[lastAct] : null;
+      const heroLive = f && f.players[0].inHand && !f.players[0].folded;
+      const contenders = f ? f.players.filter((p) => p.inHand && !p.folded && !p.out).length : 0;
+      const wentToShowdown = frames.some((x) => x.kind === 'showdown');
+      if (f && heroLive && contenders >= 2 && f.board.length < 5 && wentToShowdown) {
+        const eq = frameEquity(f, { iters: 2500 })[0];
+        const wonMain = frames.some((x) => x.kind === 'pot' && x.winners.has(0));
+        if (eq !== null) {
+          luck = { eq, won: wonMain };
+          if (eq >= 0.7 && !wonMain) tags.push({ key: 'badbeat', label: 'Bad beat' });
+          if (eq <= 0.3 && wonMain) tags.push({ key: 'suckout', label: 'Remontada' });
+        }
+      }
+      if (decs.some((d) => !d.ok)) tags.push({ key: 'error', label: 'Error ' + (loss >= 0.05 ? '−' + (Math.round(loss * 10) / 10).toString().replace('.', ',') + ' BB' : '') });
+      if (elim) tags.push({ key: 'elim', label: 'Eliminado' });
+      return { hi, n: H.n, net, heroIn, played: decs.length > 0, decisions: decs.length, loss: round(loss, 2), tags, luck, bb: H.bb };
+    });
+  }
+
+  PK.Replay = { Recorder, slimDecision, buildHand, knownEquity, frameEquity, summaries };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PK.Replay;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
 /* ==== store.js ==== */
 /* Mesa Final — store.js
  * Persistencia: informes de torneo en la cuenta del usuario (capacidad `db` del artifact, un documento por torneo en
@@ -4671,7 +5044,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   'use strict';
   const PK = (root.PK = root.PK || {});
 
-  const KEYS = { reports: 'mf.reports', settings: 'mf.settings', progress: 'mf.progress', training: 'mf.training' };
+  const KEYS = { reports: 'mf.reports', settings: 'mf.settings', progress: 'mf.progress', training: 'mf.training', replays: 'mf.replays' };
   const MAX_DOC_BYTES = 200 * 1024; // margen bajo el límite de 256 KiB por documento
   // Códigos de error de db tras los que la nube ya no sirve en esta carga de página
   const DEAD_CODES = ['revoked', 'not_granted', 'capability_disabled', 'capability_removed'];
@@ -4779,6 +5152,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     });
   }
   const collection = () => ctx.db.doc('data/users/' + ctx.uid + '/profile').collection('tournaments');
+  const replaysCol = () => ctx.db.doc('data/users/' + ctx.uid + '/profile').collection('replays');
   const trainingDoc = () => ctx.db.doc('data/users/' + ctx.uid + '/profile').collection('training').doc('state');
   // Los ids de documento solo admiten letras, cifras y _ - . ~ : @ +
   const docId = (id) => {
@@ -4922,10 +5296,13 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     async deleteReport(id) {
       Store.epoch++;
       writeLocal(readLocal().filter((r) => r.id !== id));
+      const reps = lsRead(KEYS.replays, {}) || {};
+      if (reps[id]) { delete reps[id]; lsWrite(KEYS.replays, reps); }
       await Store.init();
       if (!cloudReady()) return true;
       try {
         await enqueue(() => cloudCall(() => collection().doc(docId(id)).delete()));
+        await enqueue(() => cloudCall(() => replaysCol().doc(docId(id)).delete())).catch(() => {});
         return true;
       } catch (e) {
         toast('No se ha podido borrar el informe de tu cuenta. Inténtalo de nuevo más tarde.', 'bad');
@@ -4937,19 +5314,50 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     async clearAll() {
       Store.epoch++;
       lsRemove(KEYS.reports);
+      lsRemove(KEYS.replays);
       await Store.init();
       if (!cloudReady()) return true;
       try {
-        // Una sola tarea en la cola: ninguna lectura puede colarse entre la consulta y los borrados
+        // Una sola tarea en la cola: ninguna lectura puede colarse entre la consulta y los borrados. Con los informes se van sus repeticiones.
         await enqueue(async () => {
-          const snap = await cloudCall(() => collection().get());
-          for (const d of snap.docs) await cloudCall(() => collection().doc(d.id).delete());
+          for (const col of [collection(), replaysCol()]) {
+            const snap = await cloudCall(() => col.get());
+            for (const d of snap.docs) await cloudCall(() => col.doc(d.id).delete());
+          }
         });
         return true;
       } catch (e) {
         toast('No se han podido borrar todos los informes de tu cuenta. Inténtalo de nuevo más tarde.', 'bad');
         return false;
       }
+    },
+
+    // Repetición de un torneo (todas las manos con sus cartas): un documento por torneo en la nube y las 8 últimas en local
+    async saveReplay(id, data) {
+      const res = { local: false, cloud: false };
+      if (!id || !data) return res;
+      const all = lsRead(KEYS.replays, {}) || {};
+      all[id] = Object.assign({}, data, { savedAt: Date.now() });
+      const keep = Object.keys(all).sort((a, b) => (all[b].savedAt || 0) - (all[a].savedAt || 0)).slice(0, 8);
+      const trimmed = {};
+      for (const k of keep) trimmed[k] = all[k];
+      res.local = lsWrite(KEYS.replays, trimmed);
+      await Store.init();
+      if (cloudReady() && byteSize(data) < MAX_DOC_BYTES) {
+        try { await enqueue(() => cloudCall(() => replaysCol().doc(docId(id)).set(clone(data)), { silent: true })); res.cloud = true; } catch (e) { /* queda la copia local */ }
+      }
+      return res;
+    },
+    async getReplay(id) {
+      if (!id) return null;
+      const local = (lsRead(KEYS.replays, {}) || {})[id] || null;
+      if (local) return clone(local);
+      await Store.init();
+      if (!cloudReady()) return null;
+      try {
+        const snap = await enqueue(() => cloudCall(() => replaysCol().doc(docId(id)).get()));
+        return snap && snap.exists ? clone(snap.data()) : null;
+      } catch (e) { return null; }
     },
 
     // Progreso de entrenamiento (nivel, racha, reto diario): un documento por persona, en la nube y en local.
@@ -5493,7 +5901,8 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
       styleSection(r, idx),
       rivalsSection(r, idx),
       h('footer', { class: 'vw-actions' },
-        h('button', { type: 'button', class: 'btn btn--primary btn--lg', onclick: () => opts.onPlayAgain && opts.onPlayAgain() }, 'Jugar otro torneo'),
+        report.hasReplay && opts.onReplay ? h('button', { type: 'button', class: 'btn btn--primary btn--lg', onclick: () => opts.onReplay() }, 'Ver la partida') : null,
+        h('button', { type: 'button', class: 'btn btn--' + (report.hasReplay && opts.onReplay ? 'ghost' : 'primary') + ' btn--lg', onclick: () => opts.onPlayAgain && opts.onPlayAgain() }, 'Jugar otro torneo'),
         h('button', { type: 'button', class: 'btn btn--ghost btn--lg', onclick: () => opts.onStats && opts.onStats() }, 'Ver estadísticas'))));
   }
 
@@ -6551,15 +6960,16 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   }
   function route() {
     const id = (location.hash || '#jugar').slice(1);
-    const r = ROUTES.find((x) => x.id === id) || ROUTES[0];
+    const replay = id === 'repeticion' && !!PK.ReplayUI;
+    const r = replay ? { id: 'repeticion', view: 'view-replay' } : ROUTES.find((x) => x.id === id) || ROUTES[0];
     App.route = r.id;
     const target = r.id === 'jugar' ? (App.run ? 'view-table' : 'view-lobby') : r.view;
-    ['view-lobby', 'view-table', 'view-train', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
+    ['view-lobby', 'view-table', 'view-train', 'view-replay', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
     doc.body.dataset.view = target.replace('view-', '');
     lockLandscape(target === 'view-table');
     setDrawer(null); // al cambiar de sección se cierran el menú y el coach desplegables
     doc.querySelectorAll('.rail__item').forEach((b) => {
-      if (b.dataset.route === r.id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      if (b.dataset.route === (replay ? 'informe' : r.id)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       const badge = $('.badge', b);
       const live = b.dataset.route === 'jugar' && App.run && r.id !== 'jugar';
       if (live && !badge) b.append(h('span', { class: 'badge', title: 'Torneo en curso' }));
@@ -6569,6 +6979,8 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     if (r.id === 'informe') renderReportView();
     if (r.id === 'estadisticas') renderStatsView();
     if (r.id === 'herramientas') renderToolsView();
+    if (replay) PK.ReplayUI.show($('#view-replay'), App.replayReport || App.report);
+    else if (PK.ReplayUI && PK.ReplayUI.hide) PK.ReplayUI.hide();
     if (r.id === 'entrenar' && PK.TrainUI) PK.TrainUI.show($('#view-train'));
     else if (PK.TrainUI && PK.TrainUI.hide) PK.TrainUI.hide();
     root.scrollTo(0, 0);
@@ -6596,7 +7008,8 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
         h('button', { class: 'btn btn--primary', type: 'button', onclick: () => go('jugar') }, 'Jugar un torneo')));
       return;
     }
-    viewInto(box, 'renderReport', App.report, { onPlayAgain: () => { App.run = null; go('jugar'); }, onStats: () => go('estadisticas'), global: App.global });
+    viewInto(box, 'renderReport', App.report, { onPlayAgain: () => { App.run = null; go('jugar'); }, onStats: () => go('estadisticas'), global: App.global,
+      onReplay: PK.ReplayUI ? () => { App.replayReport = App.report; go('repeticion'); } : null });
   }
   function renderStatsView() {
     const box = $('#view-stats');
@@ -6624,6 +7037,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
       if (App.reports.length && PK.Coach && PK.Coach.aggregate) { try { App.global = PK.Coach.aggregate(App.reports); } catch (e) { App.global = null; } }
       updateLobbyStats();
       if (App.route === 'estadisticas') renderStatsView();
+      if (App.route === 'informe') renderReportView(); // al recargar en #informe, los informes llegan después del primer pintado
     }).catch(() => {});
   }
 
@@ -7081,7 +7495,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     try {
       const S = PK.Coach.Session;
       const session = typeof S.fromJSON === 'function' ? S.fromJSON(p.session) : Object.assign(new S(p.sessionOpts), p.session || {});
-      launch({ config: p.config, sessionOpts: p.sessionOpts, session, tournamentJSON: p.tournament, coachMode: p.coachMode || 'siempre', guesses: p.guesses || {}, startedAt: p.startedAt, nDecisions: p.nDecisions });
+      launch({ config: p.config, sessionOpts: p.sessionOpts, session, tournamentJSON: p.tournament, coachMode: p.coachMode || 'siempre', guesses: p.guesses || {}, startedAt: p.startedAt, nDecisions: p.nDecisions, replay: p.replay || null });
     } catch (err) {
       console.error(err);
       store().clearProgress();
@@ -7102,6 +7516,8 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     const aiRng = PK.Engine.makeRng((o.config.seed ^ 0x51ed270b) + (o.tournamentJSON ? 7919 * (o.tournamentJSON.handNo || 1) : 0));
     const hooks = { decide: (view, seat) => PK.AI.decide(view, seat, { rng: aiRng, difficulty: o.config.difficulty }) };
     run.t = o.tournamentJSON ? PK.Game.Tournament.fromJSON(o.tournamentJSON, hooks) : new PK.Game.Tournament(o.config, hooks);
+    // Grabación de la partida para el modo repetición (con todas las cartas; solo se enseñan al terminar)
+    run.rec = PK.Replay ? PK.Replay.Recorder.fromJSON(o.replay || null) : null;
     App.run = run;
     const v = run.t.getView(0);
     run.names = v.players.map((p) => p.name);
@@ -7549,6 +7965,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
       while (!run.dead) {
         const ev = run.t.advance();
         if (!ev) break;
+        if (run.rec) { try { run.rec.event(ev, run.t); } catch (e) { console.error(e); } }
         await onEvent(run, ev);
         if (ev.type === 'tournamentEnd') break;
       }
@@ -7726,6 +8143,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
       if (!run.analysis) run.analysis = analyze(run, view);
       let dec = null;
       if (run.analysis) { try { dec = run.session.recordDecision(run.analysis, action, view); run.nDecisions++; } catch (err) { console.error(err); } }
+      if (run.rec) { try { if (dec) run.rec.decision(dec); run.rec.event(result, t); } catch (err) { console.error(err); } }
       run.lastDec = dec;
       if (action.type === 'fold') run.boost = 3; // tras retirarte la mano pasa deprisa; Espacio o «Avanzar» la aceleran aún más
       // El aviso de la jugada va en la línea de información de la barra de acciones (no sobre la mesa, donde tapaba al rótulo del ganador y a las fichas)
@@ -7752,6 +8170,7 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
       v: 1, savedAt: Date.now(), config: run.config, tournament: run.t.toJSON(), session, sessionOpts: run.sessionOpts,
       startedAt: run.startedAt, guesses: run.guesses, coachMode: run.coachMode, nDecisions: run.nDecisions,
       handNo: v.handNo, level: v.level, remaining: v.remaining, numPlayers: v.numPlayers, heroStack: v.players[0].stack, difficulty: run.config.difficulty,
+      replay: run.rec ? run.rec.toJSON() : null,
     };
     try { store().saveProgress(data); } catch (e) { /* sin persistencia */ }
   }
@@ -7766,6 +8185,11 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
     let report = null;
     try {
       report = PK.Coach.buildReport(state, run.session, { endedAt: new Date().toISOString(), abandoned: !!abandoned, guesses: run.guesses });
+      const rec = run.rec && run.rec.toJSON();
+      if (rec && rec.hands && rec.hands.length) {
+        report.hasReplay = true;
+        Promise.resolve(store().saveReplay(report.id, rec)).catch(() => {});
+      }
       Promise.resolve(store().saveReport(report)).catch(() => {});
       App.report = report;
       App.reports = [report].concat(App.reports.filter((r) => r.id !== report.id));
@@ -8264,6 +8688,283 @@ body.two-color .vw-key[data-suit="c"] { color: var(--dk-s); }
   });
 
   PK.TrainUI = { show, hide };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+/* ==== replay-ui.js ==== */
+/* Mesa Final — replay-ui.js: el modo repetición (DOM).
+ * Vuelve atrás en el tiempo por las manos de un torneo ya terminado: paso a paso o en reproducción automática,
+ * con las cartas de los rivales (oscurecidas si en la partida no se veían), la equity real de cada uno estilo
+ * retransmisión de TV y el coach desglosando cada decisión tuya. No se puede cambiar nada: solo mirar.
+ */
+(function (root) {
+  'use strict';
+  const PK = (root.PK = root.PK || {});
+  const doc = root.document;
+  const UI = PK.UI;
+  const { h, clear, fmtChips, pct, signed } = UI;
+  const P = () => (PK.App && PK.App.parts) || {};
+  const RP = () => PK.Replay;
+
+  const S = {
+    box: null, report: null, data: null, sums: null, hi: 0, fi: 0, frames: [], playing: false, timer: null,
+    xray: true, edge: true, filter: 'all', ui: null, eq: new Map(), dom: null, active: false,
+  };
+  const STREET = { preflop: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River', showdown: 'Showdown' };
+  const lsGet = (k, d) => UI.lsGet(k, d);
+
+  // ---------- Entrada desde el enrutado ----------
+  function show(box, report) {
+    S.box = box;
+    S.active = true;
+    doc.body.classList.add('rp-mode');
+    if (!report) { renderEmpty('Abre un informe y pulsa «Ver la partida».'); return; }
+    if (S.report && S.report.id === report.id && S.data) { render(); return; }
+    S.report = report; S.data = null; S.sums = null; S.eq.clear(); S.hi = 0; S.fi = 0;
+    S.xray = lsGet('mf.rp.xray', true); S.edge = lsGet('mf.rp.edge', true);
+    clear(box).append(h('div', { class: 'rp rp--loading' }, h('p', { class: 'eyebrow' }, 'Cargando la partida…')));
+    Promise.resolve(PK.Store.getReplay(report.id)).catch(() => null).then((data) => {
+      if (S.report !== report) return;
+      if (!data || !data.hands || !data.hands.length) { renderEmpty('Este torneo no tiene repetición: solo se graban los torneos jugados desde que existe esta función.'); return; }
+      S.data = data;
+      S.sums = RP().summaries(data);
+      // Empieza en la primera mano con un error tuyo o un momento clave; si no hay, en la primera que jugaste
+      const first = S.sums.find((s) => s.tags.some((t) => t.key === 'error' || t.key === 'badbeat' || t.key === 'suckout')) || S.sums.find((s) => s.played) || S.sums[0];
+      openHand(first.hi, 0);
+    });
+  }
+  function hide() {
+    S.active = false;
+    stop();
+    doc.body.classList.remove('rp-mode');
+  }
+  function renderEmpty(msg) {
+    clear(S.box).append(h('div', { class: 'rp rp--empty panel' },
+      h('p', { class: 'eyebrow brass' }, 'Repetición'), h('h2', {}, 'Nada que repetir'), h('p', { class: 'muted' }, msg),
+      h('button', { class: 'btn btn--primary', type: 'button', onclick: back }, 'Volver al informe')));
+  }
+  function back() {
+    stop();
+    if (PK.App && PK.App.state && S.report) PK.App.state.report = S.report;
+    PK.App.go('informe');
+  }
+
+  // ---------- Navegación ----------
+  function openHand(hi, fi) {
+    S.hi = Math.max(0, Math.min(S.data.hands.length - 1, hi));
+    S.frames = RP().buildHand(S.data, S.hi);
+    S.fi = fi === 'end' ? S.frames.length - 1 : Math.max(0, Math.min(S.frames.length - 1, fi || 0));
+    render();
+  }
+  function step(d) {
+    const nf = S.fi + d;
+    if (nf < 0) { if (S.hi > 0) openHand(S.hi - 1, 'end'); return; }
+    if (nf >= S.frames.length) { if (S.hi < S.data.hands.length - 1) openHand(S.hi + 1, 0); else stop(); return; }
+    S.fi = nf;
+    paintFrame();
+  }
+  // Reproducción automática: más pausa en lo importante (calles, decisiones, botes)
+  const DELAY = { start: 900, antes: 500, post: 500, deal: 900, action: 950, decision: 2200, street: 1300, reveal: 1200, showdown: 1700, pot: 1800, return: 800, end: 1600 };
+  function play() {
+    if (S.playing) { stop(); return; }
+    S.playing = true;
+    syncControls();
+    tick();
+  }
+  function tick() {
+    if (!S.playing || !S.active) return;
+    const f = S.frames[S.fi];
+    S.timer = setTimeout(() => {
+      if (!S.playing) return;
+      if (S.fi >= S.frames.length - 1 && S.hi >= S.data.hands.length - 1) { stop(); return; }
+      step(1);
+      tick();
+    }, root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1400 : DELAY[(f && f.kind) || 'action'] || 900);
+  }
+  function stop() {
+    S.playing = false;
+    if (S.timer) clearTimeout(S.timer);
+    S.timer = null;
+    syncControls();
+  }
+
+  // ---------- Pantalla ----------
+  function render() {
+    stop();
+    const data = S.data;
+    const H = data.hands[S.hi];
+    const date = S.report && S.report.endedAt ? UI.fmtDate(S.report.endedAt) : '';
+    const tog = (label, on, fn, title) => h('button', { class: 'rp__tog', type: 'button', 'aria-pressed': on ? 'true' : 'false', title, onclick: fn }, label);
+    const bar = h('div', { class: 'tbar rp__bar' },
+      h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: back }, '← Informe'),
+      h('div', { class: 'tbar__cell' }, h('span', { class: 'eyebrow' }, 'Repetición' + (date ? ' · ' + date : '')), h('b', { class: 'num rp__handno' })),
+      h('span', { class: 'tbar__spacer' }),
+      h('div', { class: 'seg rp__toggles', role: 'group', 'aria-label': 'Qué enseñar' },
+        tog('Cartas de los rivales', S.xray, () => { S.xray = !S.xray; UI.lsSet('mf.rp.xray', S.xray); render(); }, 'Ver las cartas que en la partida estaban ocultas (salen oscurecidas)'),
+        tog('Equity real', S.edge, () => { S.edge = !S.edge; UI.lsSet('mf.rp.edge', S.edge); render(); }, 'Probabilidad de ganar de cada jugador con todas las cartas a la vista')));
+    const ui = P().TableUI(H.st.length);
+    ui.speed = 0.55;
+    S.ui = ui;
+    // Placa: añade el rótulo de equity real a cada asiento
+    ui.seats.forEach((Seat) => { Seat.eq = h('span', { class: 'seat__eq num', hidden: true }); Seat.plate.append(Seat.eq); });
+    const caption = h('p', { class: 'rp__caption', 'aria-live': 'polite' });
+    const stepTxt = h('span', { class: 'rp__step num' });
+    const scrub = h('input', { type: 'range', class: 'rp__scrub', min: '0', max: String(S.frames.length - 1), value: String(S.fi), 'aria-label': 'Paso de la mano', oninput: (e) => { stop(); S.fi = +e.target.value; paintFrame(); } });
+    const btn = (label, title, fn, cls) => h('button', { class: 'btn ' + (cls || '') + ' rp__ctl', type: 'button', title, 'aria-label': title, onclick: fn }, label);
+    const playBtn = btn('Reproducir', 'Reproducir o pausar (Espacio)', play, 'btn--primary rp__play');
+    const controls = h('div', { class: 'rp__controls' },
+      btn('⏮', 'Mano anterior (Mayús + ←)', () => { stop(); openHand(S.hi - 1, 0); }),
+      btn('◀', 'Paso anterior (←)', () => { stop(); step(-1); }),
+      playBtn,
+      btn('▶', 'Paso siguiente (→)', () => { stop(); step(1); }),
+      btn('⏭', 'Mano siguiente (Mayús + →)', () => { stop(); openHand(S.hi + 1, 0); }));
+    const side = h('aside', { class: 'coach panel rp__coach', 'aria-label': 'El coach' });
+    const hands = handsList();
+    S.dom = { bar, caption, stepTxt, scrub, playBtn, side, hands };
+    clear(S.box).append(h('div', { class: 'rp' },
+      h('div', { class: 'tview rp__view' },
+        h('div', { class: 'tview__main' }, bar, ui.el,
+          h('div', { class: 'rp__now' }, caption, stepTxt), scrub, controls, hands),
+        side)));
+    root.requestAnimationFrame(paintFrame);
+  }
+
+  function handsList() {
+    const filters = [['all', 'Todas'], ['played', 'Jugadas por ti'], ['error', 'Con error'], ['key', 'Momentos clave']];
+    const list = S.sums.filter((s) => S.filter === 'all' || (S.filter === 'played' && s.played) || (S.filter === 'error' && s.tags.some((t) => t.key === 'error')) || (S.filter === 'key' && s.tags.some((t) => t.key !== 'error')));
+    return h('section', { class: 'rp__hands' },
+      h('div', { class: 'rp__handshead' }, h('span', { class: 'eyebrow' }, 'Manos de la partida'),
+        h('div', { class: 'seg', role: 'group', 'aria-label': 'Filtrar manos' }, filters.map(([k, label]) =>
+          h('button', { type: 'button', 'aria-pressed': S.filter === k ? 'true' : 'false', onclick: () => { S.filter = k; const n = handsList(); S.dom.hands.replaceWith(n); S.dom.hands = n; } }, label)))),
+      list.length ? h('ol', { class: 'rp__handlist' }, list.map((s) => h('li', {},
+        h('button', { type: 'button', class: 'rp__hand' + (s.hi === S.hi ? ' is-now' : '') + (s.heroIn ? '' : ' is-out'), onclick: () => openHand(s.hi, 0) },
+          h('b', { class: 'num' }, '#' + s.n),
+          h('span', { class: 'num ' + (s.net > 0 ? 'good' : s.net < 0 ? 'bad' : 'dim') }, s.net ? (s.net > 0 ? '+' : '−') + fmtChips(Math.abs(s.net)) : '±0'),
+          s.tags.map((t) => h('em', { class: 'rp__tag is-' + t.key }, t.label)))))) : h('p', { class: 'muted rp__nohands' }, 'Ninguna mano con este filtro.'));
+  }
+
+  function flagOf(a) {
+    if (a.type === 'fold') return { text: 'Retirado', kind: 'fold' };
+    if (a.type === 'check') return { text: 'Pasa', kind: 'check' };
+    if (a.allIn || a.type === 'allin') return { text: 'All-in ' + fmtChips(a.to || a.amount), kind: 'allin' };
+    if (a.type === 'call') return { text: 'Paga ' + fmtChips(a.amount), kind: 'call' };
+    if (a.type === 'bet') return { text: 'Apuesta ' + fmtChips(a.to), kind: 'bet' };
+    return { text: 'Sube a ' + fmtChips(a.to), kind: 'raise' };
+  }
+  function equityAt(fi) {
+    const key = S.hi + ':' + fi;
+    if (!S.eq.has(key)) S.eq.set(key, RP().frameEquity(S.frames[fi], { iters: 4000 }));
+    return S.eq.get(key);
+  }
+
+  function paintFrame() {
+    const f = S.frames[S.fi];
+    if (!f || !S.ui) return;
+    const H = S.data.hands[S.hi];
+    // Cartas: con «Cartas de los rivales» se ven todas (las ocultas en la partida, oscurecidas); sin ello, solo las que se vieron
+    const view = Object.assign({}, f, { players: f.players.map((p, i) => Object.assign({}, p, { hole: S.xray || f.visible[i] ? p.hole : [] })) });
+    const flags = {};
+    for (const a of f.actions || []) if (a.street === f.street || a.type === 'fold') flags[a.seat] = flagOf(a);
+    const acting = f.kind === 'decision' ? 0 : f.kind === 'action' ? f.seat : -1;
+    S.ui.paint(view, { flags, acting, dealt: f.dealt, hint: false, hidden: false, winners: f.winners || new Set(), guesses: {} });
+    // Oscurecer las cartas que en la partida no se veían
+    S.ui.seats.forEach((Seat, i) => Seat.el.classList.toggle('is-xray', S.xray && i > 0 && f.dealt && !f.visible[i] && f.players[i].hole.length === 2 && !f.players[i].folded));
+    // Equity real en cada placa
+    const eqs = S.edge && f.dealt ? equityAt(S.fi) : null;
+    const live = eqs ? eqs.filter((x) => x !== null).length : 0;
+    const best = eqs ? Math.max(...eqs.map((x) => (x === null ? -1 : x))) : -1;
+    S.ui.seats.forEach((Seat, i) => {
+      const x = eqs ? eqs[i] : null;
+      const showIt = x !== null && x !== undefined && live >= 2 && f.kind !== 'end';
+      Seat.eq.hidden = !showIt;
+      if (showIt) {
+        Seat.eq.textContent = pct(x);
+        Seat.eq.className = 'seat__eq num' + (x === best ? ' is-lead' : '');
+      }
+    });
+    // Rótulo del ganador
+    if (f.kind === 'pot') { const w = [...f.winners]; S.ui.banner && S.ui.banner(w.map((s) => (s === 0 ? 'Tú' : S.data.seats[s].n)).join(' y '), f.caption, w.includes(0) ? 'hero' : ''); }
+    else if (S.ui.clearBanner) S.ui.clearBanner();
+    // Textos y controles
+    const d = S.dom;
+    d.caption.textContent = f.caption;
+    d.stepTxt.textContent = (STREET[f.street] || '') + ' · paso ' + (S.fi + 1) + ' de ' + S.frames.length;
+    d.scrub.max = String(S.frames.length - 1);
+    d.scrub.value = String(S.fi);
+    d.bar.querySelector('.rp__handno').textContent = 'Mano ' + H.n + ' · ' + (S.hi + 1) + ' de ' + S.data.hands.length;
+    d.hands.querySelectorAll('.rp__hand').forEach((b) => b.classList.toggle('is-now', b.querySelector('b').textContent === '#' + H.n));
+    // La mano actual a la vista dentro de su lista, sin mover la página
+    const cur = d.hands.querySelector('.rp__hand.is-now');
+    const list = d.hands.querySelector('.rp__handlist');
+    if (cur && list) {
+      const li = cur.parentElement;
+      if (li.offsetLeft < list.scrollLeft || li.offsetLeft + li.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollLeft = li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2;
+    }
+    renderSide(f);
+    syncControls();
+  }
+
+  // El coach: tu decisión desglosada (la de este paso o la última de la mano hasta aquí) o el resumen de la mano
+  function renderSide(f) {
+    const side = clear(S.dom.side);
+    const head = (title) => h('div', { class: 'coach__head' }, h('div', {}, h('p', { class: 'eyebrow' }, 'El coach'), h('h3', {}, title)), UI.icon('coach'));
+    let decIdx = null, decFi = -1;
+    for (let i = S.fi; i >= 0; i--) { const x = S.frames[i]; if (x.dec !== null && x.dec !== undefined) { decIdx = x.dec; decFi = i; break; } }
+    const sum = S.sums[S.hi];
+    if (decIdx === null) {
+      side.append(head(sum.heroIn ? (sum.played ? 'Mano ' + sum.n : 'Sin decisiones tuyas aún') : 'No jugabas esta mano'));
+      side.append(h('p', { class: 'coach__empty' }, sum.played ? 'Avanza hasta tu turno para ver la decisión desglosada.' : sum.heroIn ? 'Te retiraste sin decidir nada relevante o la mano acabó antes de tu turno.' : 'Estabas eliminado o fuera de esta mano.'));
+      legend(side);
+      return;
+    }
+    const d = S.data.decs[decIdx];
+    const bb = d.bb || 1;
+    side.append(head('Tu decisión · ' + (STREET[d.street] || '')));
+    const loss = d.loss || 0;
+    const kind = d.ok ? 'good' : loss < 1 ? 'warn' : 'bad';
+    side.append(h('div', { class: 'coach__verdict is-' + kind },
+      h('span', { class: 'eyebrow' }, 'Elegiste: ' + ((d.ch && d.ch.label) || '—')),
+      h('b', {}, d.ok ? (loss < 0.05 ? 'Óptima' : 'Correcta') : signed(-loss, 1) + ' BB respecto a la óptima · ' + (d.best || ''))));
+    // Equity del coach (lo que podías saber) frente a la real (con todas las cartas)
+    const real = equityAt(decFi > 0 ? decFi : S.fi)[0];
+    side.append(h('section', { class: 'rp__eqs' },
+      h('div', {}, h('span', { class: 'eyebrow' }, 'Tu equity estimada'), h('b', { class: 'big-num' }, pct(d.eq || 0)), h('small', { class: 'muted' }, 'contra los rangos: lo que podías saber')),
+      h('div', {}, h('span', { class: 'eyebrow' }, 'Tu equity real'), h('b', { class: 'big-num brass' }, real === null || real === undefined ? '—' : pct(real)), h('small', { class: 'muted' }, 'con todas las cartas a la vista'))));
+    const an = {
+      options: d.opts.map((o, i) => ({ key: 'o' + i, label: o[0], evBB: o[1], type: o[2] })), bb,
+      pot: d.pot, toCall: d.toCall, equity: d.eq, requiredEquity: d.po, potOdds: d.po,
+    };
+    const bestI = an.options.reduce((bi, o, i, arr) => (o.evBB > arr[bi].evBB ? i : bi), 0);
+    an.bestKey = 'o' + bestI;
+    if (d.toCall > 0) side.append(P().coachOdds(an));
+    side.append(P().coachEv(an, { chosen: d.ch, chosenEV: ((an.options.find((o) => o.label === (d.ch && d.ch.label)) || {}).evBB || 0) * bb }));
+    if (d.why) side.append(h('section', { class: 'coach__sec' }, h('h4', {}, 'Por qué'), h('p', { class: 'coach__small' }, d.why)));
+    side.append(h('p', { class: 'coach__small muted' }, 'La decisión se juzga con lo que podías saber. Que luego ganaras o perdieras la mano es la suerte de las cartas.'));
+  }
+  function legend(side) {
+    side.append(h('section', { class: 'coach__sec rp__legend' },
+      h('h4', {}, 'Cómo leer la repetición'),
+      h('ul', { class: 'coach__notes' },
+        h('li', {}, 'Las cartas oscurecidas no se veían durante la partida. Las normales se enseñaron en el showdown o eran tuyas.'),
+        h('li', {}, 'El porcentaje de cada placa es la equity real: la probabilidad de ganar de cada jugador con todas las cartas a la vista. Quien va por delante sale en latón.'),
+        h('li', {}, 'Bad beat: ibas al 70 % o más y perdiste. Remontada: ibas al 30 % o menos y ganaste.'))));
+  }
+  function syncControls() {
+    if (!S.dom) return;
+    S.dom.playBtn.textContent = S.playing ? 'Pausa' : 'Reproducir';
+    S.dom.playBtn.setAttribute('aria-pressed', S.playing ? 'true' : 'false');
+  }
+
+  // Teclado: ← → pasos, Mayús + ← → manos, Espacio reproduce o pausa
+  doc.addEventListener('keydown', (e) => {
+    if (!S.active || !S.data || !S.box || S.box.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') && e.target.type !== 'range') return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); if (e.shiftKey) openHand(S.hi + 1, 0); else step(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); if (e.shiftKey) openHand(S.hi - 1, 0); else step(-1); }
+    else if (e.key === ' ') { e.preventDefault(); play(); }
+  });
+
+  PK.ReplayUI = { show, hide };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

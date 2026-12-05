@@ -73,8 +73,10 @@ async function playAndAbandon(page) {
   await playAndAbandon(page);
   await page.waitForTimeout(500);
   const docs = await cloudDocs(page);
-  check(docs.length === 1 && /^data\/users\/u_test1\/profile\/tournaments\/[A-Za-z0-9_\-.~:@+]+$/.test(docs[0]), 'el informe está en la nube en data/users/<uid>/profile/tournaments/<id> (' + docs.join(', ') + ')');
-  const saved = await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('mock.cloud') || '{}'); const k = Object.keys(d)[0]; return k ? { score: d[k].score, abandoned: d[k].abandoned, id: d[k].id, size: JSON.stringify(d[k]).length } : null; });
+  const tdocs = docs.filter((d) => /\/profile\/tournaments\//.test(d));
+  check(tdocs.length === 1 && /^data\/users\/u_test1\/profile\/tournaments\/[A-Za-z0-9_\-.~:@+]+$/.test(tdocs[0]), 'el informe está en la nube en data/users/<uid>/profile/tournaments/<id> (' + docs.join(', ') + ')');
+  check(docs.some((d) => /\/profile\/replays\//.test(d)), 'la repetición del torneo también está en la nube');
+  const saved = await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('mock.cloud') || '{}'); const k = Object.keys(d).find((x) => x.includes('/tournaments/')); return k ? { score: d[k].score, abandoned: d[k].abandoned, id: d[k].id, size: JSON.stringify(d[k]).length } : null; });
   check(saved && Number.isInteger(saved.score) && saved.abandoned === true && saved.size < 262144, 'el documento es el informe completo y cabe en 256 KiB (' + (saved && saved.size) + ' bytes)');
 
   // La copia local desaparece (otro dispositivo, navegador nuevo): los datos tienen que volver de la nube

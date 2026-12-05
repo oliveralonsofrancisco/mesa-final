@@ -20,6 +20,12 @@ de cada jugada; al terminar, un informe evalúa tus decisiones y las suma a tus 
   - **temas**: preflop, push/fold, pagar o retirarse, proyectos, valor y river;
   - **repaso de los errores** más caros de tus torneos;
   - **nivel** de Novato a Leyenda, que sube con los aciertos y baja con los errores.
+- **Modo repetición.** Desde el informe, «Ver la partida» devuelve el torneo mano a mano. Puedes ir paso a paso o en
+  reproducción automática y ver:
+  - las cartas de los rivales, oscurecidas si en la partida estaban ocultas;
+  - la equity real de cada jugador en su placa, como en una retransmisión de TV;
+  - el coach desglosando cada decisión, con tu equity estimada frente a la real;
+  - las manos con error, los bad beats y las remontadas marcados.
 - **Informe final.** Nota de A+ a E, precisión, BB perdidas frente al juego óptimo, gráfico de fichas, fugas, tus
   errores más caros con el porqué de cada uno y tu estilo (VPIP, PFR, AF). La nota mide tus decisiones, no la suerte.
 - **Estadísticas globales.** Torneos, victorias, ITM, ROI, nota media, tendencias e historial.
@@ -43,6 +49,7 @@ JavaScript sin dependencias ni frameworks. `node build.js` lo junta todo en un �
 | `src/ai.js` | Bots (perfil = estilo, skill = calidad) y el análisis de EV del coach |
 | `src/coach.js` | Registro de decisiones, informe final, fugas y estadísticas agregadas |
 | `src/train.js`, `src/train-ui.js` | Modo entrenamiento: generador de ejercicios, corrección, nivel, reto diario, plan y repaso |
+| `src/replay.js`, `src/replay-ui.js` | Modo repetición: grabación de cada mano con todas las cartas, reconstrucción paso a paso, equity real y momentos clave |
 | `src/store.js` | Guardado (localStorage, o la base de datos del artifact en claude.ai) |
 | `src/ui-kit.js`, `src/views.js`, `src/app.js` | Interfaz: mesa, lobby, coach, informe, estadísticas, herramientas |
 | `src/sw.js`, `manifest.webmanifest`, `pwa/` | App instalable (PWA): service worker sin conexión, manifiesto e iconos (`node pwa/make-icons.js`) |
@@ -51,7 +58,7 @@ JavaScript sin dependencias ni frameworks. `node build.js` lo junta todo en un �
 ```sh
 npm install        # solo hace falta para las pruebas de interfaz (playwright-core)
 npm run build      # genera index.html, sw.js y dist/
-npm test           # 20 baterías: motor, reglas, bots, coach, simulación de 150 torneos e interfaz
+npm test           # 22 baterías: motor, reglas, bots, coach, simulación de 150 torneos e interfaz
 ```
 
 Las pruebas de interfaz usan Chromium headless. Si no está en la ruta por defecto de Playwright, indícala con

@@ -157,7 +157,8 @@
       styleSection(r, idx),
       rivalsSection(r, idx),
       h('footer', { class: 'vw-actions' },
-        h('button', { type: 'button', class: 'btn btn--primary btn--lg', onclick: () => opts.onPlayAgain && opts.onPlayAgain() }, 'Jugar otro torneo'),
+        report.hasReplay && opts.onReplay ? h('button', { type: 'button', class: 'btn btn--primary btn--lg', onclick: () => opts.onReplay() }, 'Ver la partida') : null,
+        h('button', { type: 'button', class: 'btn btn--' + (report.hasReplay && opts.onReplay ? 'ghost' : 'primary') + ' btn--lg', onclick: () => opts.onPlayAgain && opts.onPlayAgain() }, 'Jugar otro torneo'),
         h('button', { type: 'button', class: 'btn btn--ghost btn--lg', onclick: () => opts.onStats && opts.onStats() }, 'Ver estadísticas'))));
   }
 

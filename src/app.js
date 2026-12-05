@@ -102,15 +102,16 @@
   }
   function route() {
     const id = (location.hash || '#jugar').slice(1);
-    const r = ROUTES.find((x) => x.id === id) || ROUTES[0];
+    const replay = id === 'repeticion' && !!PK.ReplayUI;
+    const r = replay ? { id: 'repeticion', view: 'view-replay' } : ROUTES.find((x) => x.id === id) || ROUTES[0];
     App.route = r.id;
     const target = r.id === 'jugar' ? (App.run ? 'view-table' : 'view-lobby') : r.view;
-    ['view-lobby', 'view-table', 'view-train', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
+    ['view-lobby', 'view-table', 'view-train', 'view-replay', 'view-report', 'view-stats', 'view-tools'].forEach((v) => { const el = doc.getElementById(v); if (el) el.hidden = v !== target; });
     doc.body.dataset.view = target.replace('view-', '');
     lockLandscape(target === 'view-table');
     setDrawer(null); // al cambiar de sección se cierran el menú y el coach desplegables
     doc.querySelectorAll('.rail__item').forEach((b) => {
-      if (b.dataset.route === r.id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      if (b.dataset.route === (replay ? 'informe' : r.id)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       const badge = $('.badge', b);
       const live = b.dataset.route === 'jugar' && App.run && r.id !== 'jugar';
       if (live && !badge) b.append(h('span', { class: 'badge', title: 'Torneo en curso' }));
@@ -120,6 +121,8 @@
     if (r.id === 'informe') renderReportView();
     if (r.id === 'estadisticas') renderStatsView();
     if (r.id === 'herramientas') renderToolsView();
+    if (replay) PK.ReplayUI.show($('#view-replay'), App.replayReport || App.report);
+    else if (PK.ReplayUI && PK.ReplayUI.hide) PK.ReplayUI.hide();
     if (r.id === 'entrenar' && PK.TrainUI) PK.TrainUI.show($('#view-train'));
     else if (PK.TrainUI && PK.TrainUI.hide) PK.TrainUI.hide();
     root.scrollTo(0, 0);
@@ -147,7 +150,8 @@
         h('button', { class: 'btn btn--primary', type: 'button', onclick: () => go('jugar') }, 'Jugar un torneo')));
       return;
     }
-    viewInto(box, 'renderReport', App.report, { onPlayAgain: () => { App.run = null; go('jugar'); }, onStats: () => go('estadisticas'), global: App.global });
+    viewInto(box, 'renderReport', App.report, { onPlayAgain: () => { App.run = null; go('jugar'); }, onStats: () => go('estadisticas'), global: App.global,
+      onReplay: PK.ReplayUI ? () => { App.replayReport = App.report; go('repeticion'); } : null });
   }
   function renderStatsView() {
     const box = $('#view-stats');
@@ -175,6 +179,7 @@
       if (App.reports.length && PK.Coach && PK.Coach.aggregate) { try { App.global = PK.Coach.aggregate(App.reports); } catch (e) { App.global = null; } }
       updateLobbyStats();
       if (App.route === 'estadisticas') renderStatsView();
+      if (App.route === 'informe') renderReportView(); // al recargar en #informe, los informes llegan después del primer pintado
     }).catch(() => {});
   }
 
@@ -632,7 +637,7 @@
     try {
       const S = PK.Coach.Session;
       const session = typeof S.fromJSON === 'function' ? S.fromJSON(p.session) : Object.assign(new S(p.sessionOpts), p.session || {});
-      launch({ config: p.config, sessionOpts: p.sessionOpts, session, tournamentJSON: p.tournament, coachMode: p.coachMode || 'siempre', guesses: p.guesses || {}, startedAt: p.startedAt, nDecisions: p.nDecisions });
+      launch({ config: p.config, sessionOpts: p.sessionOpts, session, tournamentJSON: p.tournament, coachMode: p.coachMode || 'siempre', guesses: p.guesses || {}, startedAt: p.startedAt, nDecisions: p.nDecisions, replay: p.replay || null });
     } catch (err) {
       console.error(err);
       store().clearProgress();
@@ -653,6 +658,8 @@
     const aiRng = PK.Engine.makeRng((o.config.seed ^ 0x51ed270b) + (o.tournamentJSON ? 7919 * (o.tournamentJSON.handNo || 1) : 0));
     const hooks = { decide: (view, seat) => PK.AI.decide(view, seat, { rng: aiRng, difficulty: o.config.difficulty }) };
     run.t = o.tournamentJSON ? PK.Game.Tournament.fromJSON(o.tournamentJSON, hooks) : new PK.Game.Tournament(o.config, hooks);
+    // Grabación de la partida para el modo repetición (con todas las cartas; solo se enseñan al terminar)
+    run.rec = PK.Replay ? PK.Replay.Recorder.fromJSON(o.replay || null) : null;
     App.run = run;
     const v = run.t.getView(0);
     run.names = v.players.map((p) => p.name);
@@ -1100,6 +1107,7 @@
       while (!run.dead) {
         const ev = run.t.advance();
         if (!ev) break;
+        if (run.rec) { try { run.rec.event(ev, run.t); } catch (e) { console.error(e); } }
         await onEvent(run, ev);
         if (ev.type === 'tournamentEnd') break;
       }
@@ -1277,6 +1285,7 @@
       if (!run.analysis) run.analysis = analyze(run, view);
       let dec = null;
       if (run.analysis) { try { dec = run.session.recordDecision(run.analysis, action, view); run.nDecisions++; } catch (err) { console.error(err); } }
+      if (run.rec) { try { if (dec) run.rec.decision(dec); run.rec.event(result, t); } catch (err) { console.error(err); } }
       run.lastDec = dec;
       if (action.type === 'fold') run.boost = 3; // tras retirarte la mano pasa deprisa; Espacio o «Avanzar» la aceleran aún más
       // El aviso de la jugada va en la línea de información de la barra de acciones (no sobre la mesa, donde tapaba al rótulo del ganador y a las fichas)
@@ -1303,6 +1312,7 @@
       v: 1, savedAt: Date.now(), config: run.config, tournament: run.t.toJSON(), session, sessionOpts: run.sessionOpts,
       startedAt: run.startedAt, guesses: run.guesses, coachMode: run.coachMode, nDecisions: run.nDecisions,
       handNo: v.handNo, level: v.level, remaining: v.remaining, numPlayers: v.numPlayers, heroStack: v.players[0].stack, difficulty: run.config.difficulty,
+      replay: run.rec ? run.rec.toJSON() : null,
     };
     try { store().saveProgress(data); } catch (e) { /* sin persistencia */ }
   }
@@ -1317,6 +1327,11 @@
     let report = null;
     try {
       report = PK.Coach.buildReport(state, run.session, { endedAt: new Date().toISOString(), abandoned: !!abandoned, guesses: run.guesses });
+      const rec = run.rec && run.rec.toJSON();
+      if (rec && rec.hands && rec.hands.length) {
+        report.hasReplay = true;
+        Promise.resolve(store().saveReplay(report.id, rec)).catch(() => {});
+      }
       Promise.resolve(store().saveReport(report)).catch(() => {});
       App.report = report;
       App.reports = [report].concat(App.reports.filter((r) => r.id !== report.id));

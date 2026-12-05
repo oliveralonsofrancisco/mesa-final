@@ -2,8 +2,8 @@
 const fs = require('fs');
 const path = require('path');
 const src = (f) => fs.readFileSync(path.join(__dirname, 'src', f), 'utf8');
-const CSS = ['tokens.css', 'table.css', 'views.css', 'train.css'];
-const JS = ['engine.js', 'ai.js', 'game.js', 'coach.js', 'train.js', 'store.js', 'ui-kit.js', 'views.js', 'app.js', 'train-ui.js'];
+const CSS = ['tokens.css', 'table.css', 'views.css', 'train.css', 'replay.css'];
+const JS = ['engine.js', 'ai.js', 'game.js', 'coach.js', 'train.js', 'replay.js', 'store.js', 'ui-kit.js', 'views.js', 'app.js', 'train-ui.js', 'replay-ui.js'];
 const css = CSS.filter((f) => fs.existsSync(path.join(__dirname, 'src', f))).map((f) => `/* ==== ${f} ==== */\n` + src(f)).join('\n');
 const js = JS.filter((f) => fs.existsSync(path.join(__dirname, 'src', f))).map((f) => `/* ==== ${f} ==== */\n` + src(f)).join('\n;\n').replace(/<\/script/gi, '<\\/script');
 let html = src('index.html').replace('/*@@CSS@@*/', () => css).replace('/*@@JS@@*/', () => js);

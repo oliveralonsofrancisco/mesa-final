@@ -8,7 +8,7 @@
   'use strict';
   const PK = (root.PK = root.PK || {});
 
-  const KEYS = { reports: 'mf.reports', settings: 'mf.settings', progress: 'mf.progress', training: 'mf.training' };
+  const KEYS = { reports: 'mf.reports', settings: 'mf.settings', progress: 'mf.progress', training: 'mf.training', replays: 'mf.replays' };
   const MAX_DOC_BYTES = 200 * 1024; // margen bajo el límite de 256 KiB por documento
   // Códigos de error de db tras los que la nube ya no sirve en esta carga de página
   const DEAD_CODES = ['revoked', 'not_granted', 'capability_disabled', 'capability_removed'];
@@ -116,6 +116,7 @@
     });
   }
   const collection = () => ctx.db.doc('data/users/' + ctx.uid + '/profile').collection('tournaments');
+  const replaysCol = () => ctx.db.doc('data/users/' + ctx.uid + '/profile').collection('replays');
   const trainingDoc = () => ctx.db.doc('data/users/' + ctx.uid + '/profile').collection('training').doc('state');
   // Los ids de documento solo admiten letras, cifras y _ - . ~ : @ +
   const docId = (id) => {
@@ -259,10 +260,13 @@
     async deleteReport(id) {
       Store.epoch++;
       writeLocal(readLocal().filter((r) => r.id !== id));
+      const reps = lsRead(KEYS.replays, {}) || {};
+      if (reps[id]) { delete reps[id]; lsWrite(KEYS.replays, reps); }
       await Store.init();
       if (!cloudReady()) return true;
       try {
         await enqueue(() => cloudCall(() => collection().doc(docId(id)).delete()));
+        await enqueue(() => cloudCall(() => replaysCol().doc(docId(id)).delete())).catch(() => {});
         return true;
       } catch (e) {
         toast('No se ha podido borrar el informe de tu cuenta. Inténtalo de nuevo más tarde.', 'bad');
@@ -274,19 +278,50 @@
     async clearAll() {
       Store.epoch++;
       lsRemove(KEYS.reports);
+      lsRemove(KEYS.replays);
       await Store.init();
       if (!cloudReady()) return true;
       try {
-        // Una sola tarea en la cola: ninguna lectura puede colarse entre la consulta y los borrados
+        // Una sola tarea en la cola: ninguna lectura puede colarse entre la consulta y los borrados. Con los informes se van sus repeticiones.
         await enqueue(async () => {
-          const snap = await cloudCall(() => collection().get());
-          for (const d of snap.docs) await cloudCall(() => collection().doc(d.id).delete());
+          for (const col of [collection(), replaysCol()]) {
+            const snap = await cloudCall(() => col.get());
+            for (const d of snap.docs) await cloudCall(() => col.doc(d.id).delete());
+          }
         });
         return true;
       } catch (e) {
         toast('No se han podido borrar todos los informes de tu cuenta. Inténtalo de nuevo más tarde.', 'bad');
         return false;
       }
+    },
+
+    // Repetición de un torneo (todas las manos con sus cartas): un documento por torneo en la nube y las 8 últimas en local
+    async saveReplay(id, data) {
+      const res = { local: false, cloud: false };
+      if (!id || !data) return res;
+      const all = lsRead(KEYS.replays, {}) || {};
+      all[id] = Object.assign({}, data, { savedAt: Date.now() });
+      const keep = Object.keys(all).sort((a, b) => (all[b].savedAt || 0) - (all[a].savedAt || 0)).slice(0, 8);
+      const trimmed = {};
+      for (const k of keep) trimmed[k] = all[k];
+      res.local = lsWrite(KEYS.replays, trimmed);
+      await Store.init();
+      if (cloudReady() && byteSize(data) < MAX_DOC_BYTES) {
+        try { await enqueue(() => cloudCall(() => replaysCol().doc(docId(id)).set(clone(data)), { silent: true })); res.cloud = true; } catch (e) { /* queda la copia local */ }
+      }
+      return res;
+    },
+    async getReplay(id) {
+      if (!id) return null;
+      const local = (lsRead(KEYS.replays, {}) || {})[id] || null;
+      if (local) return clone(local);
+      await Store.init();
+      if (!cloudReady()) return null;
+      try {
+        const snap = await enqueue(() => cloudCall(() => replaysCol().doc(docId(id)).get()));
+        return snap && snap.exists ? clone(snap.data()) : null;
+      } catch (e) { return null; }
     },
 
     // Progreso de entrenamiento (nivel, racha, reto diario): un documento por persona, en la nube y en local.
