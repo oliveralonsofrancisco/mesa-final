@@ -651,3 +651,36 @@
   .install { flex-wrap: wrap; }
   .install__actions { flex-direction: row; width: 100%; justify-content: flex-end; }
 }
+
+/* ======================================================================
+   Ordenador: la mesa aprovecha la pantalla
+   ====================================================================== */
+.tbar__exam { align-self: center; }
+/* Modo examen: en el ordenador sin cabina del coach (solo era un aviso) y la mesa se queda con todo el ancho;
+   en el móvil la etiqueta no cabe en la barra superior y el aviso sigue debajo de la mesa */
+.tview--exam .abar__eq { display: none; }
+@media (min-width: 761px) and (min-height: 561px) {
+  .tview--exam .coach, .tview--exam .coach__close { display: none; }
+}
+@media (max-width: 760px), (orientation: landscape) and (max-height: 560px) {
+  .tbar__exam { display: none; }
+}
+@media (min-width: 1180px) {
+  .tview.tview--exam { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 761px) and (min-height: 561px) {
+  /* --fit-h lo calcula app.js con el alto libre real */
+  .tview[style*="--fit-h"] .tbl { width: min(100%, max(520px, calc(var(--fit-h) * 1.8))); }
+  /* La barra de acciones mide lo mismo con y sin turno: así la mesa no cambia de tamaño entre manos */
+  .abar.is-wait .abar__raise-box { display: grid; visibility: hidden; }
+}
+/* Portátiles (poca altura): barras más compactas para darle alto a la mesa */
+@media (min-width: 761px) and (min-height: 561px) and (max-height: 950px) {
+  .stage { padding-block: 14px 28px; }
+  .tbar { padding-block: 6px; }
+  .tbar__cell b { font-size: 1.12rem; }
+  .abar { gap: 8px; padding: 10px 14px 12px; }
+  .abar__top { min-height: 24px; }
+  .abar .btn--lg { min-height: 50px; font-size: 1.15rem; }
+  .abar__note { margin-top: -2px; }
+}

@@ -679,12 +679,14 @@
     ui.speed = run.speed;
     ui.onGuess = (seat) => cycleGuess(run, seat);
     run.ui = ui;
+    const exam = run.coachMode === 'examen'; // sin coach: la mesa se queda con todo el ancho
     const cell = (key, label, opt) => [h('div', { class: 'tbar__cell' + (opt ? ' tbar__cell--opt' : '') }, h('span', { class: 'eyebrow' }, label), h('b', { class: 'num', 'data-k': key }))];
     const tbar = h('div', { class: 'tbar' },
       h('button', { class: 'tbar__land tbar__menu', type: 'button', 'aria-label': 'Menú', onclick: () => setDrawer('menu') }, h('span'), h('span'), h('span')),
       cell('hand', 'Mano', true), cell('level', 'Nivel'), cell('blinds', 'Ciegas'), cell('next', 'Sube en'), cell('left', 'Quedan'), cell('rank', 'En fichas', true),
       h('span', { class: 'tbar__spacer' }),
-      h('button', { class: 'btn btn--sm tbar__land tbar__coach', type: 'button', 'aria-label': 'Abrir la cabina del coach', onclick: () => setDrawer('coach') }, icon('coach'), h('span', {}, 'Coach')),
+      exam ? h('span', { class: 'pill pill--brass tbar__exam', title: 'Sin ayuda durante la partida: cada decisión se evalúa y la verás en el informe final.' }, 'Modo examen') : null,
+      exam ? null : h('button', { class: 'btn btn--sm tbar__land tbar__coach', type: 'button', 'aria-label': 'Abrir la cabina del coach', onclick: () => setDrawer('coach') }, icon('coach'), h('span', {}, 'Coach')),
       h('button', { class: 'btn btn--ghost btn--sm tbar__quit', type: 'button', onclick: () => confirmAbandon(run) }, 'Abandonar'));
     const rotate = UI.lsGet('mf.rotateHint', true) ? h('div', { class: 'rotate-hint', role: 'note' },
       h('span', { class: 'rotate-hint__icon', 'aria-hidden': 'true' }),
@@ -693,10 +695,14 @@
     const bar = buildActionBar(run);
     const hist = h('details', { class: 'hist panel' }, h('summary', {}, 'Historial de la mano'), h('div', { class: 'hist__body' }));
     const coach = h('aside', { class: 'coach panel', 'aria-label': 'Cabina del coach', tabindex: '0' });
-    run.dom = { tbar, bar, hist: $('.hist__body', hist), coach, histBox: hist };
+    const tview = h('div', { class: 'tview' + (exam ? ' tview--exam' : '') });
+    run.dom = { tbar, bar, hist: $('.hist__body', hist), coach, histBox: hist, tview };
     const coachClose = h('button', { class: 'coach__close', type: 'button', 'aria-label': 'Cerrar el coach', onclick: () => setDrawer(null) }, '×');
-    clear(box).append(h('div', { class: 'tview' }, h('div', { class: 'tview__main' }, rotate, tbar, ui.el, bar.el, hist), h('div', { class: 'coach-wrap' }, coachClose, coach)),
-      h('div', { class: 'drawer-scrim', onclick: () => setDrawer(null) }));
+    tview.append(h('div', { class: 'tview__main' }, rotate, tbar, ui.el, bar.el, hist), h('div', { class: 'coach-wrap' }, coachClose, coach));
+    clear(box).append(tview, h('div', { class: 'drawer-scrim', onclick: () => setDrawer(null) }));
+    root.requestAnimationFrame(() => fitTable(run));
+    if (root.ResizeObserver) new ResizeObserver(() => fitTable(run)).observe(bar.el);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => fitTable(run));
     renderCoach(run);
   }
 
@@ -735,6 +741,19 @@
     const b = doc.body;
     cls(b, 'drawer-menu', which === 'menu');
     cls(b, 'drawer-coach', which === 'coach');
+  }
+  // Ordenador: la mesa crece hasta ocupar el alto que dejan libre la barra superior y la de acciones
+  // (en pantallas grandes manda el ancho, así que allí no cambia nada). Móvil: lo resuelve el CSS.
+  function fitTable(run) {
+    const tv = run && !run.dead && run.dom && run.dom.tview;
+    if (!tv || !tv.isConnected) return;
+    if (landscape() || mq('(max-width: 760px)')) { tv.style.removeProperty('--fit-h'); return; }
+    const st = getComputedStyle($('#stage'));
+    // La barra de acciones mide más en tu turno: se usa la mayor altura vista, para que la mesa no cambie de tamaño entre manos
+    run.abarMax = Math.max(run.abarMax || 0, run.dom.bar.el.offsetHeight);
+    const used = run.dom.tbar.offsetHeight + run.abarMax + 12 * 2 + 16;
+    const avail = root.innerHeight - parseFloat(st.paddingTop) - used;
+    tv.style.setProperty('--fit-h', Math.max(300, Math.round(avail)) + 'px');
   }
   function onOrientation() {
     if (!landscape()) setDrawer(null);
@@ -1366,6 +1385,7 @@
     buildRail();
     buildLobby();
     root.addEventListener('hashchange', route);
+    root.addEventListener('resize', () => { if (App.run) { App.run.abarMax = 0; fitTable(App.run); } });
     if (root.matchMedia) {
       const m = root.matchMedia(LANDSCAPE_Q);
       if (m.addEventListener) m.addEventListener('change', onOrientation); else if (m.addListener) m.addListener(onOrientation);

@@ -12,7 +12,7 @@ const check = (ok, msg) => { console.log((ok ? '  ok    ' : '  FALLO ') + msg); 
 
 // initScript: código que se ejecuta antes que la página (p. ej. para simular window.claude)
 async function open(browser, viewport, initScript) {
-  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: Number(process.env.DPR) || 1 });
   if (initScript) await ctx.addInitScript(initScript);
   const page = await ctx.newPage();
   const errors = [];

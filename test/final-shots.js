@@ -6,7 +6,7 @@ const path = require('path');
 const H = require('./ui-helpers.js');
 const { chromium, EXE, DIST, open, check, waitState, goTo, playTournament } = H;
 
-const shot = (page, name, full) => page.screenshot({ path: path.join(DIST, 'final-' + name + '.png'), fullPage: !!full });
+const shot = (page, name, full) => page.screenshot({ path: path.join(process.env.SHOTS_DIR || DIST, 'final-' + name + '.png'), fullPage: !!full });
 const pressed = (page, group, text) => page.click(`[aria-label="${group}"] button:has-text("${text}")`);
 
 // Juega pagando lo mínimo hasta un turno con una apuesta delante y cartas en el tablero (o, si no llega, la primera con apuesta delante)
